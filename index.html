@@ -5,43 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>英文字根字首學習 APP</title>
+  <title>英文字根字首字尾大全 APP</title>
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --primary: #38bdf8;
-      --accent: #34d399;
-      --warn: #fbbf24;
+      --primary: #38bdf8;   /* 字根色：天藍 */
+      --prefix: #fbbf24;    /* 字首色：琥珀黃 */
+      --suffix: #c084fc;    /* 字尾色：淡紫 */
+      --accent: #34d399;    /* 中文義色：翡翠綠 */
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 96px; }
     header {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(10px);
       position: sticky; top: 0; z-index: 10;
-      padding: 14px 18px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    header h1 { font-size: 1.15rem; color: var(--primary); letter-spacing: 0.5px; }
+    header h1 { font-size: 1.08rem; color: var(--primary); letter-spacing: 0.4px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer;
+      padding: 6px 11px; border-radius: 20px; font-size: 0.82rem; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: #0f172a; font-weight: bold; border-color: var(--primary); }
-    .container { max-width: 760px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 780px; margin: 0 auto; padding: 16px; }
+    .legend {
+      display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted);
+      background: rgba(30, 41, 59, 0.7); padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .dot-p { color: var(--prefix); font-weight: 700; }
+    .dot-r { color: var(--primary); font-weight: 700; }
+    .dot-s { color: var(--suffix); font-weight: 700; }
     .stats-bar {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;
+      font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; gap: 6px;
     }
     .search-bar {
       width: 100%; padding: 12px 16px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-size: 1rem; margin-bottom: 12px; outline: none;
+      font-size: 0.98rem; margin-bottom: 10px; outline: none;
     }
     .search-bar:focus { border-color: var(--primary); }
     .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
@@ -52,32 +61,43 @@
     .chip.active { background: rgba(56, 189, 248, 0.2); color: var(--primary); border-color: var(--primary); }
     .root-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; margin-bottom: 16px;
+      padding: 16px; margin-bottom: 14px;
     }
-    .root-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .root-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
-    .root-meaning { font-size: 0.98rem; color: var(--accent); font-weight: 600; }
-    .origin-badge { font-size: 0.75rem; background: #0f172a; color: var(--muted); padding: 3px 8px; border-radius: 8px; margin-left: 6px; }
+    .root-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .root-title { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .root-meaning { font-size: 0.96rem; color: var(--accent); font-weight: 600; }
+    .origin-badge { font-size: 0.74rem; background: #0f172a; color: var(--muted); padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
     .word-item {
-      background: rgba(15, 23, 42, 0.65); border-radius: 12px; padding: 12px 14px;
-      margin-top: 10px; border-left: 3px solid var(--primary);
+      background: rgba(15, 23, 42, 0.65); border-radius: 12px; padding: 11px 14px;
+      margin-top: 9px; border-left: 3px solid var(--primary);
     }
     .word-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .word-text { font-size: 1.12rem; font-weight: 700; color: #fff; }
+    .word-text { font-size: 1.1rem; font-weight: 700; color: #fff; }
     .speak-btn {
       background: rgba(56, 189, 248, 0.15); color: var(--primary); border: none;
-      padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
     }
     .del-btn {
       background: rgba(248, 113, 113, 0.15); color: #f87171; border: none;
-      padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; margin-left: 4px;
+      padding: 5px 8px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; margin-left: 4px;
     }
     .blocks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .block { background: #273549; padding: 4px 9px; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; }
-    .block.highlight { background: rgba(52, 211, 153, 0.2); color: var(--accent); font-weight: bold; }
-    .word-meaning { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 4px; }
-    .example { font-size: 0.84rem; color: var(--muted); font-style: italic; cursor: pointer; }
+    .block { padding: 4px 9px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    .b-prefix { background: rgba(251, 191, 36, 0.16); color: var(--prefix); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .b-root   { background: rgba(56, 189, 248, 0.18); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .b-suffix { background: rgba(192, 132, 252, 0.16); color: var(--suffix); border: 1px solid rgba(192, 132, 252, 0.35); }
+    .word-meaning { font-size: 0.94rem; color: #e2e8f0; margin-bottom: 4px; }
+    .example { font-size: 0.83rem; color: var(--muted); font-style: italic; cursor: pointer; }
     .tag { display: inline-block; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-left: 6px; }
+
+    /* Affix Cards */
+    .affix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .affix-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .affix-code { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .affix-code.p { color: var(--prefix); }
+    .affix-code.s { color: var(--suffix); }
+    .affix-mean { font-size: 0.92rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .affix-ex { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
     /* Form */
     .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
@@ -113,19 +133,27 @@
 <body>
 
 <header>
-  <h1>字根字首積木 APP</h1>
+  <h1>字根字首字尾大全 APP</h1>
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('learn', this)">字根圖鑑</button>
-    <button class="tab-btn" onclick="switchTab('add', this)">+ 新增筆記</button>
+    <button class="tab-btn active" onclick="switchTab('roots', this)">50組字根</button>
+    <button class="tab-btn" onclick="switchTab('prefixes', this)">24組字首</button>
+    <button class="tab-btn" onclick="switchTab('suffixes', this)">24組字尾</button>
+    <button class="tab-btn" onclick="switchTab('add', this)">+ 筆記</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">隨堂測驗</button>
   </div>
 </header>
 
 <div class="container">
-  <!-- 學習模式 -->
-  <div id="learn-view">
+  <!-- 50 組字根分頁 -->
+  <div id="roots-view">
+    <div class="legend">
+      <span>積木顏色：</span>
+      <span class="dot-p">■ 字首 (Prefix)</span>
+      <span class="dot-r">■ 字根 (Root)</span>
+      <span class="dot-s">■ 字尾 (Suffix)</span>
+    </div>
     <div class="stats-bar" id="statsBar"></div>
-    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字根、單字或中文意思 (例: spect, 檢查, 傳輸)..." oninput="renderCards()" />
+    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字首、字根、字尾、單字或中文意思..." oninput="renderRoots()" />
     <div class="filter-row">
       <div class="chip active" onclick="setTag('ALL', this)">全部</div>
       <div class="chip" onclick="setTag('TOEIC', this)">多益高頻</div>
@@ -136,17 +164,29 @@
     <div id="cardList"></div>
   </div>
 
-  <!-- 新增單字筆記模式 -->
+  <!-- 24 組字首分頁 -->
+  <div id="prefixes-view" class="hidden">
+    <input type="text" id="prefixSearch" class="search-bar" placeholder="搜尋字首或意思 (例: trans, 橫越, 相反)..." oninput="renderAffixes('prefix')" />
+    <div id="prefixList" class="affix-grid"></div>
+  </div>
+
+  <!-- 24 組字尾分頁 -->
+  <div id="suffixes-view" class="hidden">
+    <input type="text" id="suffixSearch" class="search-bar" placeholder="搜尋字尾或詞性/意思 (例: tion, able, 名詞, 形容詞)..." oninput="renderAffixes('suffix')" />
+    <div id="suffixList" class="affix-grid"></div>
+  </div>
+
+  <!-- 新增自訂單字筆記 -->
   <div id="add-view" class="hidden">
     <div class="form-card">
-      <h2 style="font-size:1.1rem; color:var(--primary);">新增自訂單字 / 字根筆記</h2>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">資料會自動保存在目前這台裝置的瀏覽器中。</p>
+      <h2 style="font-size:1.1rem; color:var(--primary);">新增自訂單字（字首＋字根＋字尾）</h2>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">可在拆解區塊標示 P:字首、R:字根、S:字尾，例如：<code>P:con (共同), R:struct (建造), S:ion (名)</code></p>
       <div class="form-grid">
-        <input id="fRoot" class="inp" placeholder="所屬字根 (例: spect)" />
-        <input id="fRootMeaning" class="inp" placeholder="字根意思 (例: 看)" />
-        <input id="fWord" class="inp" placeholder="英文單字 (例: aspect)" />
-        <input id="fMeaning" class="inp" placeholder="中文意思 (例: 方面、面向)" />
-        <input id="fBlocks" class="inp" placeholder="拆解區塊，用逗號分開 (例: a (向), spect (看))" />
+        <input id="fRoot" class="inp" placeholder="所屬字根 (例: struct)" />
+        <input id="fRootMeaning" class="inp" placeholder="字根意思 (例: 建造)" />
+        <input id="fWord" class="inp" placeholder="英文單字 (例: reconstruction)" />
+        <input id="fMeaning" class="inp" placeholder="中文意思 (例: 重建)" />
+        <input id="fBlocks" class="inp" placeholder="P:字首, R:字根, S:字尾 (逗號分開)" />
         <select id="fTag" class="sel">
           <option value="Custom">我的筆記</option>
           <option value="TOEIC">多益高頻</option>
@@ -154,13 +194,13 @@
           <option value="Tech">科技 / 機台</option>
         </select>
       </div>
-      <input id="fEx" class="inp" style="margin-top:10px;" placeholder="英文例句 (選填，例: Consider every aspect of the issue.)" />
+      <input id="fEx" class="inp" style="margin-top:10px;" placeholder="英文例句 (選填)" />
       <button class="save-btn" onclick="addCustomWord()">儲存到字根圖鑑</button>
     </div>
     <div id="customList"></div>
   </div>
 
-  <!-- 測驗模式 -->
+  <!-- 隨堂測驗 -->
   <div id="quiz-view" class="hidden">
     <div class="quiz-box">
       <div class="quiz-sub" id="quizScore">得分：0 / 0</div>
@@ -173,177 +213,331 @@
 </div>
 
 <script>
-const DEFAULT_ROOTS = [
-  {
-    root: "spect / spic", meaning: "看 (look, see)", origin: "Latin",
-    words: [
-      { word: "inspect", blocks: ["in (向內)", "spect (看)"], meaning: "檢查、視察", tag: "Tech", ex: "The operator must inspect the wafer alignment." },
-      { word: "prospect", blocks: ["pro (向前)", "spect (看)"], meaning: "前景、展望、潛在客戶", tag: "TOEIC", ex: "The company has bright prospects this year." },
-      { word: "retrospect", blocks: ["retro (向後)", "spect (看)"], meaning: "回顧、追溯", tag: "Daily", ex: "In retrospect, relocating was the right choice." },
-      { word: "conspicuous", blocks: ["con (共同)", "spic (看)", "uous (的)"], meaning: "顯眼的、引人注目的", tag: "TOEIC", ex: "The warning sign on the machine is very conspicuous." }
-    ]
-  },
-  {
-    root: "struct", meaning: "建造、結構 (build)", origin: "Latin",
-    words: [
-      { word: "construct", blocks: ["con (共同)", "struct (建造)"], meaning: "建造、構成", tag: "TOEIC", ex: "They plan to construct a new testing facility." },
-      { word: "instruct", blocks: ["in (向內)", "struct (建造)"], meaning: "指導、命令、教學", tag: "Tech", ex: "Follow the manual to instruct the laser system." },
-      { word: "obstruct", blocks: ["ob (逆、擋)", "struct (建造)"], meaning: "阻礙、堵塞", tag: "TOEIC", ex: "Do not obstruct the emergency exit." }
-    ]
-  },
-  {
-    root: "port", meaning: "拿、運、港口 (carry)", origin: "Latin",
-    words: [
-      { word: "transport", blocks: ["trans (橫越)", "port (運)"], meaning: "運輸、交通", tag: "TOEIC", ex: "Public transport here is very convenient." },
-      { word: "portable", blocks: ["port (拿)", "able (能夠)"], meaning: "可攜式的、輕便的", tag: "Daily", ex: "This portable charger fits in my pocket." },
-      { word: "import", blocks: ["im (向內)", "port (運)"], meaning: "進口、匯入", tag: "TOEIC", ex: "We import precision parts from Japan." }
-    ]
-  },
-  {
-    root: "tract", meaning: "拉、抽 (pull, draw)", origin: "Latin",
-    words: [
-      { word: "extract", blocks: ["ex (向外)", "tract (拉)"], meaning: "提取、萃取、摘錄", tag: "Tech", ex: "We extract data logs from the equipment daily." },
-      { word: "contract", blocks: ["con (共同)", "tract (拉)"], meaning: "合約、收縮", tag: "TOEIC", ex: "Please sign the contract before Friday." },
-      { word: "distract", blocks: ["dis (分開)", "tract (拉)"], meaning: "使分心", tag: "Daily", ex: "Loud noises can distract you from work." }
-    ]
-  },
-  {
-    root: "mit / miss", meaning: "送、發射 (send)", origin: "Latin",
-    words: [
-      { word: "transmit", blocks: ["trans (橫越)", "mit (送)"], meaning: "傳輸、發送訊號", tag: "Tech", ex: "The sensor transmits real-time pressure data." },
-      { word: "submit", blocks: ["sub (在下方)", "mit (送)"], meaning: "提交、呈遞", tag: "TOEIC", ex: "Submit your maintenance report by 5 PM." },
-      { word: "dismiss", blocks: ["dis (離開)", "miss (送)"], meaning: "解散、駁回、解僱", tag: "TOEIC", ex: "The manager dismissed the minor error." }
-    ]
-  },
-  {
-    root: "press", meaning: "壓 (press)", origin: "Latin",
-    words: [
-      { word: "compress", blocks: ["com (共同)", "press (壓)"], meaning: "壓縮", tag: "Tech", ex: "Compressed air is used to clean the lens." },
-      { word: "express", blocks: ["ex (向外)", "press (壓)"], meaning: "表達、快遞", tag: "Daily", ex: "He expressed his gratitude clearly." },
-      { word: "impress", blocks: ["im (向內)", "press (壓)"], meaning: "使印象深刻", tag: "Daily", ex: "Her English fluency impressed everyone." }
-    ]
-  },
-  {
-    root: "vert / vers", meaning: "轉 (turn)", origin: "Latin",
-    words: [
-      { word: "convert", blocks: ["con (共同)", "vert (轉)"], meaning: "轉換、變換", tag: "Tech", ex: "This module converts AC power to DC." },
-      { word: "reverse", blocks: ["re (向後)", "verse (轉)"], meaning: "反轉、倒車、相反的", tag: "Daily", ex: "Put the car in reverse carefully." },
-      { word: "versatile", blocks: ["vers (轉)", "atile (易於)"], meaning: "多才多藝的、多用途的", tag: "TOEIC", ex: "It is a versatile tool for daily repairs." }
-    ]
-  },
-  {
-    root: "tain / ten", meaning: "握、持、保持 (hold)", origin: "Latin",
-    words: [
-      { word: "maintain", blocks: ["main (手)", "tain (持)"], meaning: "保養、維持、維修", tag: "Tech", ex: "Engineers maintain the laser marking machines." },
-      { word: "contain", blocks: ["con (共同)", "tain (持)"], meaning: "包含、容納", tag: "TOEIC", ex: "The box contains spare optical lenses." },
-      { word: "obtain", blocks: ["ob (向)", "tain (持)"], meaning: "獲得、取得", tag: "TOEIC", ex: "You need approval to obtain access." }
-    ]
-  },
-  {
-    root: "duct / duc", meaning: "引導、管 (lead)", origin: "Latin",
-    words: [
-      { word: "conduct", blocks: ["con (共同)", "duct (引導)"], meaning: "進行、傳導、指揮", tag: "Tech", ex: "Copper conducts heat and electricity well." },
-      { word: "deduce", blocks: ["de (向下)", "duce (引導)"], meaning: "推論、演繹", tag: "TOEIC", ex: "We deduced the root cause from the error log." },
-      { word: "introduce", blocks: ["intro (向內)", "duce (引導)"], meaning: "引進、介紹", tag: "Daily", ex: "They introduced a new inspection workflow." }
-    ]
-  },
-  {
-    root: "scrib / script", meaning: "寫、刻 (write)", origin: "Latin",
-    words: [
-      { word: "describe", blocks: ["de (完全)", "scribe (寫)"], meaning: "描述、形容", tag: "Daily", ex: "Can you describe the abnormal alarm?" },
-      { word: "subscribe", blocks: ["sub (在下方)", "scribe (寫)"], meaning: "訂閱、同意", tag: "TOEIC", ex: "I subscribe to several English newsletters." },
-      { word: "manuscript", blocks: ["manu (手)", "script (寫)"], meaning: "手稿、原稿", tag: "TOEIC", ex: "She revised the manuscript twice." }
-    ]
-  },
-  {
-    root: "rupt", meaning: "破、裂 (break)", origin: "Latin",
-    words: [
-      { word: "interrupt", blocks: ["inter (在...之間)", "rupt (破)"], meaning: "打斷、中斷", tag: "Daily", ex: "Do not interrupt the process mid-cycle." },
-      { word: "erupt", blocks: ["e (向外)", "rupt (破)"], meaning: "爆發、噴發", tag: "Daily", ex: "Applause erupted after the presentation." },
-      { word: "bankrupt", blocks: ["bank (銀行)", "rupt (破)"], meaning: "破產的", tag: "TOEIC", ex: "The poorly managed firm went bankrupt." }
-    ]
-  },
-  {
-    root: "fer", meaning: "帶來、承載 (bring, bear)", origin: "Latin",
-    words: [
-      { word: "transfer", blocks: ["trans (橫越)", "fer (帶)"], meaning: "轉移、調動、轉帳", tag: "TOEIC", ex: "Data transfers smoothly over the network." },
-      { word: "refer", blocks: ["re (回)", "fer (帶)"], meaning: "參考、提及、轉介", tag: "Tech", ex: "Refer to the SOP before adjusting parameters." },
-      { word: "prefer", blocks: ["pre (在前)", "fer (帶)"], meaning: "更喜歡、寧願", tag: "Daily", ex: "I prefer working quietly on my own." }
-    ]
-  },
-  {
-    root: "spir", meaning: "呼吸、氣息 (breathe)", origin: "Latin",
-    words: [
-      { word: "inspire", blocks: ["in (向內)", "spir (氣息)"], meaning: "激勵、啟發", tag: "Daily", ex: "Good music can inspire new lyrics." },
-      { word: "expire", blocks: ["ex (向外)", "spir (氣息)"], meaning: "到期、期滿、斷氣", tag: "TOEIC", ex: "Check when the software license expires." },
-      { word: "conspire", blocks: ["con (共同)", "spir (氣息)"], meaning: "共謀、陰謀", tag: "TOEIC", ex: "Events conspired to delay the shipment." }
-    ]
-  },
-  {
-    root: "vid / vis", meaning: "看、影像 (see, view)", origin: "Latin",
-    words: [
-      { word: "visible", blocks: ["vis (看)", "ible (能...的)"], meaning: "看得見的、明顯的", tag: "Tech", ex: "Make sure the alignment mark is visible." },
-      { word: "revise", blocks: ["re (再)", "vise (看)"], meaning: "修訂、修改", tag: "TOEIC", ex: "We need to revise the shift checklist." },
-      { word: "supervise", blocks: ["super (在上)", "vise (看)"], meaning: "監督、管理", tag: "TOEIC", ex: "Senior staff supervise new trainees." }
-    ]
-  },
-  {
-    root: "voc / vok", meaning: "聲音、呼喚 (voice, call)", origin: "Latin",
-    words: [
-      { word: "vocal", blocks: ["voc (聲音)", "al (的)"], meaning: "嗓音的、發聲的、直言的", tag: "Daily", ex: "Practice vocal control when recording singing." },
-      { word: "invoke", blocks: ["in (向內)", "voke (呼喚)"], meaning: "呼叫、援引、祈求", tag: "Tech", ex: "The script invokes a function automatically." },
-      { word: "provoke", blocks: ["pro (向前)", "voke (呼喚)"], meaning: "挑釁、激起", tag: "Daily", ex: "His blunt remark provoked a debate." }
-    ]
-  },
-  {
-    root: "ject", meaning: "投、擲 (throw)", origin: "Latin",
-    words: [
-      { word: "reject", blocks: ["re (回)", "ject (投)"], meaning: "拒絕、退回、剔除", tag: "Tech", ex: "AOI rejects defective units automatically." },
-      { word: "project", blocks: ["pro (向前)", "ject (投)"], meaning: "專案、計畫、投影", tag: "TOEIC", ex: "This project requires careful scheduling." },
-      { word: "inject", blocks: ["in (向內)", "ject (投)"], meaning: "注入、注射", tag: "Tech", ex: "Gas is injected into the chamber." }
-    ]
-  },
-  {
-    root: "pend / pens", meaning: "懸掛、秤重、花費 (hang, weigh)", origin: "Latin",
-    words: [
-      { word: "suspend", blocks: ["sus (在下)", "pend (懸)"], meaning: "暫停、懸掛", tag: "Tech", ex: "Suspend operation if abnormal vibration occurs." },
-      { word: "compensate", blocks: ["com (完全)", "pens (秤/補償)"], meaning: "補償、彌補", tag: "TOEIC", ex: "Overtime pay compensates for extra hours." },
-      { word: "depend", blocks: ["de (向下)", "pend (懸)"], meaning: "依靠、取決於", tag: "Daily", ex: "Results depend on consistent practice." }
-    ]
-  },
-  {
-    root: "pos / posit", meaning: "放、放置 (place, put)", origin: "Latin",
-    words: [
-      { word: "dispose", blocks: ["dis (分開)", "pose (放)"], meaning: "處理、丟棄、配置", tag: "Tech", ex: "Dispose of scrap materials properly." },
-      { word: "deposit", blocks: ["de (下)", "posit (放)"], meaning: "存款、押金、沉積", tag: "TOEIC", ex: "I deposited the bonus into my savings account." },
-      { word: "compose", blocks: ["com (共同)", "pose (放)"], meaning: "創作、組成、使鎮定", tag: "Daily", ex: "She composed a calm melody on guitar." }
-    ]
-  },
-  {
-    root: "fac / fect / fic", meaning: "做、製造 (make, do)", origin: "Latin",
-    words: [
-      { word: "efficient", blocks: ["ef (出)", "fic (做)", "ient (的)"], meaning: "有效率的", tag: "TOEIC", ex: "A clear workflow makes work more efficient." },
-      { word: "defect", blocks: ["de (偏離)", "fect (做)"], meaning: "缺陷、瑕疵", tag: "Tech", ex: "Check for surface defects under bright light." },
-      { word: "satisfy", blocks: ["satis (足夠)", "fy (使...化)"], meaning: "使滿意、符合", tag: "TOEIC", ex: "The output satisfies all quality specs." }
-    ]
-  },
-  {
-    root: "sist", meaning: "站立、支撐 (stand)", origin: "Latin",
-    words: [
-      { word: "persist", blocks: ["per (貫穿)", "sist (站)"], meaning: "堅持不懈、持續存在", tag: "Daily", ex: "Persist with daily study and you will improve." },
-      { word: "assist", blocks: ["as (向)", "sist (站)"], meaning: "協助、幫助", tag: "TOEIC", ex: "Senior engineers assist with tough alarms." },
-      { word: "resist", blocks: ["re (反)", "sist (站)"], meaning: "抵抗、抗拒、耐...的", tag: "Tech", ex: "This coating resists high temperatures." }
-    ]
-  }
+// 積木格式：[類型 "P"|"R"|"S", 顯示文字]
+const ROOT_DATA = [
+  { root: "spect / spic", meaning: "看 (look, see)", origin: "Latin", words: [
+    { word: "inspection", blocks: [["P","in (向內)"],["R","spect (看)"],["S","ion (名)"]], meaning: "檢查、視察", tag: "Tech", ex: "Run a visual inspection on the wafer." },
+    { word: "prospective", blocks: [["P","pro (向前)"],["R","spect (看)"],["S","ive (的)"]], meaning: "未來的、潛在的", tag: "TOEIC", ex: "We met prospective clients this week." },
+    { word: "retrospective", blocks: [["P","retro (向後)"],["R","spect (看)"],["S","ive (的)"]], meaning: "回顧性的、追溯的", tag: "Daily", ex: "It was a retrospective review of the year." }
+  ]},
+  { root: "struct", meaning: "建造、結構 (build)", origin: "Latin", words: [
+    { word: "reconstruction", blocks: [["P","re (再)"],["P","con (共同)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "重建、修復", tag: "TOEIC", ex: "Reconstruction of the line took two weeks." },
+    { word: "instructional", blocks: [["P","in (向內)"],["R","struct (建造)"],["S","ional (的)"]], meaning: "教學的、指導性的", tag: "Tech", ex: "Read the instructional guide before startup." },
+    { word: "obstruction", blocks: [["P","ob (擋住)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "障礙物、阻塞", tag: "Tech", ex: "Clear any obstruction near the sensor." }
+  ]},
+  { root: "port", meaning: "拿、運、港口 (carry)", origin: "Latin", words: [
+    { word: "transportation", blocks: [["P","trans (橫越)"],["R","port (運)"],["S","ation (名)"]], meaning: "運輸、交通系統", tag: "TOEIC", ex: "Transportation costs rose slightly." },
+    { word: "portable", blocks: [["R","port (拿)"],["S","able (可...的)"]], meaning: "可攜式的、輕便的", tag: "Daily", ex: "Keep a portable power bank handy." },
+    { word: "importation", blocks: [["P","im (向內)"],["R","port (運)"],["S","ation (名)"]], meaning: "進口、輸入", tag: "TOEIC", ex: "Importation of raw materials is tracked." }
+  ]},
+  { root: "tract", meaning: "拉、抽 (pull, draw)", origin: "Latin", words: [
+    { word: "extraction", blocks: [["P","ex (向外)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "提取、萃取、摘錄", tag: "Tech", ex: "Log extraction finishes in ten seconds." },
+    { word: "contractor", blocks: [["P","con (共同)"],["R","tract (拉)"],["S","or (人/物)"]], meaning: "承包商、合約商", tag: "TOEIC", ex: "The contractor arrived on schedule." },
+    { word: "distraction", blocks: [["P","dis (分開)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "分心的事物", tag: "Daily", ex: "Turn off alerts to avoid distraction." }
+  ]},
+  { root: "mit / miss", meaning: "送、發射 (send)", origin: "Latin", words: [
+    { word: "transmission", blocks: [["P","trans (橫越)"],["R","miss (送)"],["S","ion (名)"]], meaning: "傳輸、傳送、變速箱", tag: "Tech", ex: "Signal transmission remains stable." },
+    { word: "submission", blocks: [["P","sub (在下)"],["R","miss (送)"],["S","ion (名)"]], meaning: "提交、呈遞、屈服", tag: "TOEIC", ex: "The submission deadline is Friday." },
+    { word: "dismissal", blocks: [["P","dis (離開)"],["R","miss (送)"],["S","al (名)"]], meaning: "解僱、駁回、解散", tag: "TOEIC", ex: "The proposal faced prompt dismissal." }
+  ]},
+  { root: "press", meaning: "壓 (press)", origin: "Latin", words: [
+    { word: "compression", blocks: [["P","com (共同)"],["R","press (壓)"],["S","ion (名)"]], meaning: "壓縮、壓緊", tag: "Tech", ex: "Check air compression before running." },
+    { word: "expression", blocks: [["P","ex (向外)"],["R","press (壓)"],["S","ion (名)"]], meaning: "表達、表情、詞句", tag: "Daily", ex: "Tone adds warmth to expression." },
+    { word: "impressive", blocks: [["P","im (向內)"],["R","press (壓)"],["S","ive (令人...的)"]], meaning: "令人印象深刻的", tag: "Daily", ex: "That was an impressive recovery." }
+  ]},
+  { root: "vert / vers", meaning: "轉 (turn)", origin: "Latin", words: [
+    { word: "conversion", blocks: [["P","con (共同)"],["R","vers (轉)"],["S","ion (名)"]], meaning: "轉換、變換", tag: "Tech", ex: "Power conversion efficiency is high." },
+    { word: "reversible", blocks: [["P","re (向後)"],["R","vers (轉)"],["S","ible (可...的)"]], meaning: "可逆的、雙面可穿的", tag: "Tech", ex: "Use a reversible setting for testing." },
+    { word: "versatility", blocks: [["R","vers (轉)"],["S","atility (性/能力)"]], meaning: "多功能性、適應力", tag: "TOEIC", ex: "Versatility is a key strength here." }
+  ]},
+  { root: "tain / ten", meaning: "握、持、保持 (hold)", origin: "Latin", words: [
+    { word: "maintenance", blocks: [["P","main (手)"],["R","tain (持)"],["S","ance (名)"]], meaning: "保養、維護、維修", tag: "Tech", ex: "Preventive maintenance reduces downtime." },
+    { word: "container", blocks: [["P","con (共同)"],["R","tain (持)"],["S","er (物)"]], meaning: "容器、貨櫃", tag: "TOEIC", ex: "Place parts inside a clean container." },
+    { word: "retention", blocks: [["P","re (留住)"],["R","ten (持)"],["S","ion (名)"]], meaning: "保留、留存率、記憶力", tag: "TOEIC", ex: "Talent retention matters to every plant." }
+  ]},
+  { root: "duct / duc", meaning: "引導、管 (lead)", origin: "Latin", words: [
+    { word: "conductivity", blocks: [["P","con (共同)"],["R","duct (引導)"],["S","ivity (性)"]], meaning: "導電性、導熱性", tag: "Tech", ex: "Thermal conductivity affects heat dissipation." },
+    { word: "deduction", blocks: [["P","de (向下)"],["R","duc (引導)"],["S","tion (名)"]], meaning: "推論、扣除額", tag: "TOEIC", ex: "Tax deduction rules were updated." },
+    { word: "introduction", blocks: [["P","intro (向內)"],["R","duc (引導)"],["S","tion (名)"]], meaning: "引進、介紹、緒論", tag: "Daily", ex: "The introduction of automation helped." }
+  ]},
+  { root: "scrib / script", meaning: "寫、刻 (write)", origin: "Latin", words: [
+    { word: "description", blocks: [["P","de (完全)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "描述、說明", tag: "Tech", ex: "Update the alarm description clearly." },
+    { word: "subscription", blocks: [["P","sub (在下)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "訂閱、會費", tag: "TOEIC", ex: "Annual subscription saves money." },
+    { word: "prescription", blocks: [["P","pre (預先)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "處方、藥方、規定", tag: "Daily", ex: "Follow the doctor's prescription." }
+  ]},
+  { root: "rupt", meaning: "破、裂 (break)", origin: "Latin", words: [
+    { word: "interruption", blocks: [["P","inter (在中間)"],["R","rupt (破)"],["S","ion (名)"]], meaning: "中斷、打斷", tag: "Tech", ex: "Avoid power interruption during calibration." },
+    { word: "eruption", blocks: [["P","e (向外)"],["R","rupt (破)"],["S","ion (名)"]], meaning: "爆發、噴發", tag: "Daily", ex: "Cheers followed the announcement." },
+    { word: "bankruptcy", blocks: [["R","bank (銀)"],["R","rupt (破)"],["S","cy (狀態)"]], meaning: "破產", tag: "TOEIC", ex: "The firm filed for bankruptcy." }
+  ]},
+  { root: "fer", meaning: "帶來、承載 (bring, bear)", origin: "Latin", words: [
+    { word: "transferable", blocks: [["P","trans (橫越)"],["R","fer (帶)"],["S","able (可...的)"]], meaning: "可轉移的、可轉讓的", tag: "TOEIC", ex: "Analytical skills are transferable." },
+    { word: "reference", blocks: [["P","re (回)"],["R","fer (帶)"],["S","ence (名)"]], meaning: "參考、依據、推薦信", tag: "Tech", ex: "Use this manual as a reference." },
+    { word: "preferential", blocks: [["P","pre (在前)"],["R","fer (帶)"],["S","ential (的)"]], meaning: "優惠的、偏愛的", tag: "TOEIC", ex: "Members receive preferential rates." }
+  ]},
+  { root: "spir", meaning: "呼吸、氣息 (breathe)", origin: "Latin", words: [
+    { word: "inspiration", blocks: [["P","in (向內)"],["R","spir (氣息)"],["S","ation (名)"]], meaning: "靈感、啟發", tag: "Daily", ex: "A quiet walk brings inspiration." },
+    { word: "expiration", blocks: [["P","ex (向外)"],["R","spir (氣息)"],["S","ation (名)"]], meaning: "到期、期滿、呼氣", tag: "TOEIC", ex: "Check the expiration date first." },
+    { word: "conspiracy", blocks: [["P","con (共同)"],["R","spir (氣息)"],["S","acy (名)"]], meaning: "陰謀、共謀", tag: "Daily", ex: "It was just a coincidence, not a conspiracy." }
+  ]},
+  { root: "vid / vis", meaning: "看、影像 (see, view)", origin: "Latin", words: [
+    { word: "visibility", blocks: [["R","vis (看)"],["S","ibility (性/能見度)"]], meaning: "能見度、透明度、曝光度", tag: "Tech", ex: "Good lighting improves camera visibility." },
+    { word: "revision", blocks: [["P","re (再)"],["R","vis (看)"],["S","ion (名)"]], meaning: "修訂、校對、版本", tag: "TOEIC", ex: "Save this as revision two." },
+    { word: "supervision", blocks: [["P","super (在上)"],["R","vis (看)"],["S","ion (名)"]], meaning: "監督、指導", tag: "TOEIC", ex: "Work under proper supervision." }
+  ]},
+  { root: "voc / vok", meaning: "聲音、呼喚 (voice, call)", origin: "Latin", words: [
+    { word: "vocabulary", blocks: [["R","voc (聲音/詞)"],["S","abulary (名)"]], meaning: "詞彙、字彙量", tag: "Daily", ex: "Build vocabulary through context." },
+    { word: "invocation", blocks: [["P","in (向內)"],["R","voc (呼喚)"],["S","ation (名)"]], meaning: "呼叫、祈求、援引", tag: "Tech", ex: "Check the script invocation log." },
+    { word: "provocative", blocks: [["P","pro (向前)"],["R","voc (呼喚)"],["S","ative (的)"]], meaning: "挑釁的、發人深省的", tag: "Daily", ex: "That was a provocative question." }
+  ]},
+  { root: "ject", meaning: "投、擲 (throw)", origin: "Latin", words: [
+    { word: "rejection", blocks: [["P","re (回)"],["R","ject (投)"],["S","ion (名)"]], meaning: "拒絕、退回、剔除", tag: "Tech", ex: "Keep rejection rate below target." },
+    { word: "projection", blocks: [["P","pro (向前)"],["R","ject (投)"],["S","ion (名)"]], meaning: "預測、投影、推算", tag: "TOEIC", ex: "Sales projection looks steady." },
+    { word: "injection", blocks: [["P","in (向內)"],["R","ject (投)"],["S","ion (名)"]], meaning: "注入、注射", tag: "Tech", ex: "Gas injection stays constant." }
+  ]},
+  { root: "pend / pens", meaning: "懸掛、秤重、花費 (hang, weigh)", origin: "Latin", words: [
+    { word: "suspension", blocks: [["P","sus (在下)"],["R","pens (懸)"],["S","ion (名)"]], meaning: "暫停、懸吊、停職", tag: "Tech", ex: "System suspension is temporary." },
+    { word: "compensation", blocks: [["P","com (完全)"],["R","pens (秤/補償)"],["S","ation (名)"]], meaning: "補償、薪資報酬", tag: "TOEIC", ex: "Compensation includes base and overtime." },
+    { word: "independence", blocks: [["P","in (不)"],["P","de (下)"],["R","pend (懸/靠)"],["S","ence (名)"]], meaning: "獨立、自主", tag: "Daily", ex: "Independence gives you real freedom." }
+  ]},
+  { root: "pos / posit", meaning: "放、放置 (place, put)", origin: "Latin", words: [
+    { word: "disposal", blocks: [["P","dis (分開)"],["R","pos (放)"],["S","al (名)"]], meaning: "處理、丟棄、支配權", tag: "Tech", ex: "Follow waste disposal rules." },
+    { word: "composition", blocks: [["P","com (共同)"],["R","posit (放)"],["S","ion (名)"]], meaning: "組成、成分、作曲", tag: "Daily", ex: "Material composition is verified." },
+    { word: "position", blocks: [["R","posit (放)"],["S","ion (名)"]], meaning: "位置、職位、立場", tag: "TOEIC", ex: "Verify the stage position first." }
+  ]},
+  { root: "fac / fect / fic", meaning: "做、製造 (make, do)", origin: "Latin", words: [
+    { word: "efficiency", blocks: [["P","ef (出)"],["R","fic (做)"],["S","iency (名)"]], meaning: "效率、效能", tag: "Tech", ex: "Improve equipment efficiency." },
+    { word: "defective", blocks: [["P","de (偏離)"],["R","fect (做)"],["S","ive (的)"]], meaning: "有瑕疵的、故障的", tag: "Tech", ex: "Quarantine any defective sample." },
+    { word: "satisfaction", blocks: [["R","satis (足)"],["R","fac (做)"],["S","tion (名)"]], meaning: "滿意、滿足", tag: "TOEIC", ex: "Customer satisfaction is vital." }
+  ]},
+  { root: "sist", meaning: "站立、支撐 (stand)", origin: "Latin", words: [
+    { word: "persistence", blocks: [["P","per (貫穿)"],["R","sist (站)"],["S","ence (名)"]], meaning: "堅持、毅力、持續", tag: "Daily", ex: "Persistence pays off over time." },
+    { word: "assistance", blocks: [["P","as (向)"],["R","sist (站)"],["S","ance (名)"]], meaning: "協助、援助", tag: "TOEIC", ex: "Call if you need assistance." },
+    { word: "resistance", blocks: [["P","re (反)"],["R","sist (站)"],["S","ance (名)"]], meaning: "阻力、電阻、抗拒", tag: "Tech", ex: "Heat resistance meets spec." }
+  ]},
+  { root: "ag / act", meaning: "行動、做 (do, drive)", origin: "Latin", words: [
+    { word: "activation", blocks: [["R","act (行動)"],["S","ivation (名)"]], meaning: "啟動、啟用、活化", tag: "Tech", ex: "Activation succeeded without error." },
+    { word: "transaction", blocks: [["P","trans (橫越)"],["R","act (行動)"],["S","ion (名)"]], meaning: "交易、業務", tag: "TOEIC", ex: "Review each transaction carefully." },
+    { word: "reaction", blocks: [["P","re (反)"],["R","act (行動)"],["S","ion (名)"]], meaning: "反應、化學反應", tag: "Tech", ex: "System reaction time is fast." }
+  ]},
+  { root: "cap / cept / ceive", meaning: "拿、抓、接受 (take, seize)", origin: "Latin", words: [
+    { word: "capacity", blocks: [["R","capac (容納)"],["S","ity (名)"]], meaning: "容量、產能、能力", tag: "TOEIC", ex: "Production capacity is high." },
+    { word: "interception", blocks: [["P","inter (在中間)"],["R","cept (抓)"],["S","ion (名)"]], meaning: "攔截、截取", tag: "Daily", ex: "Early interception prevents loss." },
+    { word: "perception", blocks: [["P","per (完全)"],["R","cep (拿)"],["S","tion (名)"]], meaning: "察覺、認知、觀感", tag: "TOEIC", ex: "Public perception shifts gradually." }
+  ]},
+  { root: "ced / cess", meaning: "走、讓步 (go, yield)", origin: "Latin", words: [
+    { word: "excessive", blocks: [["P","ex (超出)"],["R","cess (走)"],["S","ive (過度的)"]], meaning: "過度的、過分的", tag: "Tech", ex: "Avoid excessive vibration or heat." },
+    { word: "processor", blocks: [["P","pro (向前)"],["R","cess (走)"],["S","or (物/人)"]], meaning: "處理器、加工者", tag: "Tech", ex: "The processor handles data fast." },
+    { word: "accessibility", blocks: [["P","ac (向)"],["R","cess (走)"],["S","ibility (性)"]], meaning: "可及性、無障礙、易取得", tag: "TOEIC", ex: "Data accessibility is improved." }
+  ]},
+  { root: "cid / cis", meaning: "切、剪 (cut)", origin: "Latin", words: [
+    { word: "precision", blocks: [["P","pre (在前)"],["R","cis (切)"],["S","ion (名)"]], meaning: "精確、精密、精準度", tag: "Tech", ex: "High precision is required here." },
+    { word: "decision", blocks: [["P","de (定)"],["R","cis (切)"],["S","ion (名)"]], meaning: "決定、決策", tag: "TOEIC", ex: "Make a calm decision." },
+    { word: "incisive", blocks: [["P","in (向內)"],["R","cis (切)"],["S","ive (尖銳的)"]], meaning: "敏銳的、一針見血的", tag: "Daily", ex: "Her analysis is incisive." }
+  ]},
+  { root: "clud / clus", meaning: "關閉、封閉 (close, shut)", origin: "Latin", words: [
+    { word: "conclusion", blocks: [["P","con (完全)"],["R","clus (關)"],["S","ion (名)"]], meaning: "結論、結束", tag: "TOEIC", ex: "Draw a conclusion from facts." },
+    { word: "exclusion", blocks: [["P","ex (向外)"],["R","clus (關)"],["S","ion (名)"]], meaning: "排除、排斥", tag: "TOEIC", ex: "Exclusion criteria are listed." },
+    { word: "exclusive", blocks: [["P","ex (向外)"],["R","clus (關)"],["S","ive (獨有的)"]], meaning: "獨家的、排外的、專屬的", tag: "TOEIC", ex: "This offer is exclusive." }
+  ]},
+  { root: "cord", meaning: "心 (heart)", origin: "Latin", words: [
+    { word: "recording", blocks: [["P","re (再)"],["R","cord (心/記)"],["S","ing (名)"]], meaning: "錄音、錄影、記錄", tag: "Daily", ex: "Listen to the vocal recording." },
+    { word: "accordance", blocks: [["P","ac (向)"],["R","cord (心)"],["S","ance (名)"]], meaning: "一致、符合", tag: "TOEIC", ex: "In accordance with SOP." },
+    { word: "cordial", blocks: [["R","cord (心)"],["S","ial (的)"]], meaning: "熱誠的、友善的", tag: "Daily", ex: "They gave a cordial welcome." }
+  ]},
+  { root: "cred", meaning: "相信 (believe, trust)", origin: "Latin", words: [
+    { word: "credibility", blocks: [["R","cred (相信)"],["S","ibility (性)"]], meaning: "可信度、公信力", tag: "TOEIC", ex: "Accuracy builds credibility." },
+    { word: "incredibly", blocks: [["P","in (不)"],["R","cred (相信)"],["S","ibly (副詞)"]], meaning: "難以置信地、極為", tag: "Daily", ex: "It is incredibly clear." },
+    { word: "credential", blocks: [["R","cred (相信)"],["S","ential (憑證/名)"]], meaning: "證書、資格、憑證", tag: "TOEIC", ex: "Verify login credentials." }
+  ]},
+  { root: "cur / curr", meaning: "跑、流動 (run, flow)", origin: "Latin", words: [
+    { word: "currently", blocks: [["R","curr (跑/流)"],["S","ently (目前地)"]], meaning: "目前、現今", tag: "TOEIC", ex: "The line is currently running." },
+    { word: "occurrence", blocks: [["P","oc (向)"],["R","curr (跑)"],["S","ence (名)"]], meaning: "發生、事件", tag: "Tech", ex: "Log every occurrence of alarm." },
+    { word: "recurrent", blocks: [["P","re (再)"],["R","curr (跑)"],["S","ent (的)"]], meaning: "反覆發作的、週期性的", tag: "Tech", ex: "Fix the recurrent issue." }
+  ]},
+  { root: "dic / dict", meaning: "說、宣告 (say, speak)", origin: "Latin", words: [
+    { word: "prediction", blocks: [["P","pre (預先)"],["R","dict (說)"],["S","ion (名)"]], meaning: "預測、預報", tag: "TOEIC", ex: "Prediction matches the trend." },
+    { word: "indication", blocks: [["P","in (向內)"],["R","dic (說/指)"],["S","ation (名)"]], meaning: "跡象、顯示、指示", tag: "Tech", ex: "No indication of fault found." },
+    { word: "contradiction", blocks: [["P","contra (反)"],["R","dict (說)"],["S","ion (名)"]], meaning: "矛盾、反駁", tag: "Daily", ex: "There is a contradiction here." }
+  ]},
+  { root: "equ", meaning: "相等、平均 (equal)", origin: "Latin", words: [
+    { word: "equality", blocks: [["R","equal (相等)"],["S","ity (名)"]], meaning: "平等、相等", tag: "Daily", ex: "Equal treatment builds trust." },
+    { word: "adequately", blocks: [["P","ad (向)"],["R","equ (相等)"],["S","ately (適當地)"]], meaning: "足夠地、適當地", tag: "Tech", ex: "Cool the module adequately." },
+    { word: "equivalence", blocks: [["P","equi (相等)"],["R","val (價值)"],["S","ence (名)"]], meaning: "等價、相等性", tag: "Tech", ex: "Check functional equivalence." }
+  ]},
+  { root: "fin", meaning: "結束、邊界 (end, limit)", origin: "Latin", words: [
+    { word: "definition", blocks: [["P","de (明確)"],["R","fin (界限)"],["S","ition (名)"]], meaning: "定義、清晰度", tag: "Tech", ex: "High definition improves inspection." },
+    { word: "finalization", blocks: [["R","fin (結束)"],["S","alization (名)"]], meaning: "定案、完成", tag: "TOEIC", ex: "Finalization is set for Friday." },
+    { word: "refinement", blocks: [["P","re (再)"],["R","fin (精煉)"],["S","ement (名)"]], meaning: "改進、精煉、提純", tag: "Tech", ex: "Parameter refinement worked well." }
+  ]},
+  { root: "flu / flux", meaning: "流、流動 (flow)", origin: "Latin", words: [
+    { word: "fluctuation", blocks: [["R","fluctu (流)"],["S","ation (名)"]], meaning: "波動、漲跌", tag: "TOEIC", ex: "Voltage fluctuation is minor." },
+    { word: "fluency", blocks: [["R","flu (流)"],["S","ency (名)"]], meaning: "流利、流暢度", tag: "Daily", ex: "Speaking fluency grows daily." },
+    { word: "superfluous", blocks: [["P","super (過度)"],["R","flu (流)"],["S","ous (的)"]], meaning: "多餘的、過剩的", tag: "Daily", ex: "Remove superfluous steps." }
+  ]},
+  { root: "form", meaning: "形狀、塑造 (shape)", origin: "Latin", words: [
+    { word: "transformation", blocks: [["P","trans (轉變)"],["R","form (形狀)"],["S","ation (名)"]], meaning: "轉變、改造、轉型", tag: "TOEIC", ex: "Digital transformation continues." },
+    { word: "uniformity", blocks: [["P","uni (單一)"],["R","form (形狀)"],["S","ity (名)"]], meaning: "均勻性、一致性", tag: "Tech", ex: "Thickness uniformity is critical." },
+    { word: "information", blocks: [["P","in (向內)"],["R","form (形狀)"],["S","ation (名)"]], meaning: "資訊、情報", tag: "TOEIC", ex: "Verify information before acting." }
+  ]},
+  { root: "grad / gress", meaning: "步、走、等級 (step, go)", origin: "Latin", words: [
+    { word: "progression", blocks: [["P","pro (向前)"],["R","gress (走)"],["S","ion (名)"]], meaning: "進展、演進、級數", tag: "Daily", ex: "Steady progression is encouraging." },
+    { word: "gradual", blocks: [["R","grad (步/級)"],["S","ual (的)"]], meaning: "逐漸的、循序漸進的", tag: "Daily", ex: "Improvement is gradual." },
+    { word: "regression", blocks: [["P","re (向後)"],["R","gress (走)"],["S","ion (名)"]], meaning: "退步、倒退、迴歸", tag: "Tech", ex: "Run a regression check after edit." }
+  ]},
+  { root: "graph / gram", meaning: "寫、畫、圖表 (write, draw)", origin: "Greek", words: [
+    { word: "graphical", blocks: [["R","graph (畫)"],["S","ical (的)"]], meaning: "圖表的、繪圖的", tag: "Tech", ex: "Use a graphical view for trends." },
+    { word: "biography", blocks: [["R","bio (生命)"],["R","graph (寫)"],["S","y (名)"]], meaning: "傳記", tag: "Daily", ex: "I read a biography on好讀." },
+    { word: "programmatic", blocks: [["P","pro (向前)"],["R","gram (寫)"],["S","matic (的)"]], meaning: "程式化的、計畫性的", tag: "Tech", ex: "Use a programmatic approach." }
+  ]},
+  { root: "greg", meaning: "群體 (flock, group)", origin: "Latin", words: [
+    { word: "aggregation", blocks: [["P","ag (向)"],["R","greg (群)"],["S","ation (名)"]], meaning: "聚集、總計", tag: "TOEIC", ex: "Data aggregation runs hourly." },
+    { word: "segregation", blocks: [["P","se (分開)"],["R","greg (群)"],["S","ation (名)"]], meaning: "隔離、區分", tag: "Tech", ex: "Keep defect segregation clear." },
+    { word: "congregation", blocks: [["P","con (共同)"],["R","greg (群)"],["S","ation (名)"]], meaning: "集會、會眾", tag: "Daily", ex: "A crowd gathered outside." }
+  ]},
+  { root: "habit / hibit", meaning: "擁有、居住、持有 (have, hold)", origin: "Latin", words: [
+    { word: "inhibition", blocks: [["P","in (阻)"],["R","hibit (持有)"],["S","ion (名)"]], meaning: "抑制、壓抑、拘束", tag: "Daily", ex: "Sing without inhibition." },
+    { word: "exhibition", blocks: [["P","ex (向外)"],["R","hibit (持有)"],["S","ion (名)"]], meaning: "展覽、展示", tag: "TOEIC", ex: "The exhibition opens next month." },
+    { word: "inhabitant", blocks: [["P","in (在內)"],["R","habit (居住)"],["S","ant (人)"]], meaning: "居民、棲息者", tag: "Daily", ex: "Local inhabitants know the area." }
+  ]},
+  { root: "join / junct", meaning: "連接、結合 (join)", origin: "Latin", words: [
+    { word: "conjunction", blocks: [["P","con (共同)"],["R","junct (連接)"],["S","ion (名)"]], meaning: "連接詞、結合", tag: "Daily", ex: "Join clauses with conjunctions." },
+    { word: "disjointed", blocks: [["P","dis (分開)"],["R","join (連接)"],["S","ted (的)"]], meaning: "脫節的、零散的", tag: "Daily", ex: "Avoid disjointed notes." },
+    { word: "adjunct", blocks: [["P","ad (附)"],["R","junct (連接)"]], meaning: "附加物、兼任的、輔助的", tag: "TOEIC", ex: "A helpful adjunct to the tool." }
+  ]},
+  { root: "lect / leg", meaning: "挑選、收集、讀 (choose, gather, read)", origin: "Latin", words: [
+    { word: "selection", blocks: [["P","se (挑)"],["R","lec (選)"],["S","tion (名)"]], meaning: "選擇、挑選、精選集", tag: "Tech", ex: "Confirm recipe selection first." },
+    { word: "eligibility", blocks: [["R","elig (挑選)"],["S","ibility (資格)"]], meaning: "資格、合適性", tag: "TOEIC", ex: "Check eligibility requirements." },
+    { word: "collection", blocks: [["P","col (共同)"],["R","lec (收集)"],["S","tion (名)"]], meaning: "收集、收藏品", tag: "Daily", ex: "A growing vocabulary collection." }
+  ]},
+  { root: "log / logue", meaning: "詞、言論、邏輯 (word, speech, reason)", origin: "Greek", words: [
+    { word: "logical", blocks: [["R","log (邏輯)"],["S","ical (的)"]], meaning: "合乎邏輯的、合理的", tag: "Tech", ex: "Follow a logical sequence." },
+    { word: "monologue", blocks: [["P","mono (單一)"],["R","logue (言論)"]], meaning: "獨白、長篇演說", tag: "Daily", ex: "Keep explanations brief, not a monologue." },
+    { word: "apologetic", blocks: [["P","apo (辯解)"],["R","log (言論)"],["S","etic (的)"]], meaning: "道歉的、愧疚的", tag: "Daily", ex: "He sounded apologetic for being late." }
+  ]},
+  { root: "migr", meaning: "遷移、移動 (move, shift)", origin: "Latin", words: [
+    { word: "migration", blocks: [["R","migrat (遷移)"],["S","ion (名)"]], meaning: "遷移、移居、資料轉移", tag: "Tech", ex: "File migration is complete." },
+    { word: "emigration", blocks: [["P","e (向外)"],["R","migrat (遷移)"],["S","ion (名)"]], meaning: "移居國外", tag: "Daily", ex: "Emigration trends shift over time." },
+    { word: "migratory", blocks: [["R","migrat (遷移)"],["S","ory (的)"]], meaning: "遷移的、候鳥般的", tag: "Daily", ex: "Migratory birds travel far." }
+  ]},
+  { root: "mov / mot", meaning: "移動 (move)", origin: "Latin", words: [
+    { word: "removal", blocks: [["P","re (移開)"],["R","mov (移動)"],["S","al (名)"]], meaning: "移除、消除、搬遷", tag: "Tech", ex: "Safe removal protects the lens." },
+    { word: "promotion", blocks: [["P","pro (向前)"],["R","mot (移動)"],["S","ion (名)"]], meaning: "晉升、促銷、推廣", tag: "TOEIC", ex: "Promotion requires solid results." },
+    { word: "motivation", blocks: [["R","motiv (動機/動)"],["S","ation (名)"]], meaning: "動機、動力、幹勁", tag: "Daily", ex: "Clear goals boost motivation." }
+  ]},
+  { root: "nat", meaning: "出生、天性 (born, birth)", origin: "Latin", words: [
+    { word: "nationality", blocks: [["R","nat (出生/國)"],["S","ionality (名)"]], meaning: "國籍、民族性", tag: "TOEIC", ex: "State your nationality on the form." },
+    { word: "natural", blocks: [["R","nat (天性)"],["S","ural (的)"]], meaning: "自然的、天生的", tag: "Daily", ex: "Natural phrasing sounds smoother." },
+    { word: "supernatural", blocks: [["P","super (超越)"],["R","nat (自然)"],["S","ural (的)"]], meaning: "超自然的", tag: "Daily", ex: "It is a supernatural fantasy story." }
+  ]},
+  { root: "pel / puls", meaning: "推、驅動 (drive, push)", origin: "Latin", words: [
+    { word: "compulsion", blocks: [["P","com (強力)"],["R","puls (推)"],["S","ion (名)"]], meaning: "強迫、衝動、強制", tag: "Daily", ex: "No compulsion to rush." },
+    { word: "propulsion", blocks: [["P","pro (向前)"],["R","puls (推)"],["S","ion (名)"]], meaning: "推進、驅動力", tag: "Tech", ex: "Propulsion drives forward motion." },
+    { word: "impulsive", blocks: [["P","im (向內)"],["R","puls (推)"],["S","ive (衝動的)"]], meaning: "衝動的、易衝動的", tag: "Daily", ex: "Avoid impulsive decisions." }
+  ]},
+  { root: "ply / plic", meaning: "摺疊、重疊、編織 (fold, weave)", origin: "Latin", words: [
+    { word: "application", blocks: [["P","ap (向)"],["R","plic (摺/貼上)"],["S","ation (名)"]], meaning: "應用、申請、應用程式", tag: "TOEIC", ex: "Submit your application online." },
+    { word: "duplication", blocks: [["R","duplic (複製)"],["S","ation (名)"]], meaning: "複製、重複", tag: "Tech", ex: "Avoid duplication of records." },
+    { word: "complication", blocks: [["P","com (共同)"],["R","plic (糾纏)"],["S","ation (名)"]], meaning: "複雜化、併發症、難題", tag: "Daily", ex: "Keep setup free of complications." }
+  ]},
+  { root: "seq / sec", meaning: "跟隨、連續 (follow)", origin: "Latin", words: [
+    { word: "sequence", blocks: [["R","sequ (跟隨)"],["S","ence (名)"]], meaning: "順序、序列、連續", tag: "Tech", ex: "Check the operating sequence." },
+    { word: "subsequent", blocks: [["P","sub (隨後)"],["R","sequ (跟隨)"],["S","ent (的)"]], meaning: "隨後的、接下來的", tag: "TOEIC", ex: "Subsequent steps ran smoothly." },
+    { word: "consecutive", blocks: [["P","con (連續)"],["R","secut (跟隨)"],["S","ive (連續的)"]], meaning: "連續的、連貫的", tag: "TOEIC", ex: "Two consecutive days on shift." }
+  ]},
+  { root: "sta / stat", meaning: "站、立、穩定 (stand, firm)", origin: "Latin", words: [
+    { word: "stabilization", blocks: [["R","stabil (穩定)"],["S","ization (名)"]], meaning: "穩定化、穩固", tag: "Tech", ex: "Wait for laser stabilization." },
+    { word: "stationary", blocks: [["R","station (站/定)"],["S","ary (靜止的)"]], meaning: "靜止的、固定的", tag: "Tech", ex: "Keep the part stationary." },
+    { word: "statement", blocks: [["R","state (陳述/立)"],["S","ment (名)"]], meaning: "聲明、陳述、帳單", tag: "TOEIC", ex: "Read the monthly statement." }
+  ]},
+  { root: "strain / strict", meaning: "拉緊、束縛 (draw tight, bind)", origin: "Latin", words: [
+    { word: "restriction", blocks: [["P","re (限制)"],["R","strict (束縛)"],["S","ion (名)"]], meaning: "限制、約束", tag: "TOEIC", ex: "Follow safety access restrictions." },
+    { word: "constraint", blocks: [["P","con (共同/緊)"],["R","straint (拉緊)"]], meaning: "限制、約束條件", tag: "Tech", ex: "Time is a major constraint." },
+    { word: "strictly", blocks: [["R","strict (嚴格)"],["S","ly (副詞)"]], meaning: "嚴格地、完全地", tag: "Tech", ex: "Strictly follow the SOP." }
+  ]},
+  { root: "tact / tang", meaning: "接觸 (touch)", origin: "Latin", words: [
+    { word: "contact", blocks: [["P","con (共同)"],["R","tact (接觸)"]], meaning: "接觸、聯絡、接點", tag: "Tech", ex: "Check electrical contact points." },
+    { word: "tangible", blocks: [["R","tang (接觸)"],["S","ible (可觸及的)"]], meaning: "有形的、確實的、可感知的", tag: "TOEIC", ex: "We saw tangible progress." },
+    { word: "intact", blocks: [["P","in (不)"],["R","tact (接觸/損)"]], meaning: "完好無損的、完整的", tag: "Tech", ex: "Keep the seal intact." }
+  ]},
+  { root: "tens / tend / tent", meaning: "伸展、張力 (stretch)", origin: "Latin", words: [
+    { word: "extension", blocks: [["P","ex (向外)"],["R","tens (伸展)"],["S","ion (名)"]], meaning: "延伸、擴展、分機", tag: "TOEIC", ex: "Dial extension 204." },
+    { word: "attention", blocks: [["P","at (向)"],["R","ten (伸/專注)"],["S","tion (名)"]], meaning: "注意力、關注", tag: "Daily", ex: "Pay attention to small details." },
+    { word: "intensive", blocks: [["P","in (加強)"],["R","tens (伸展/緊)"],["S","ive (強化的)"]], meaning: "密集的、強化的、集約的", tag: "TOEIC", ex: "An intensive training session." }
+  ]},
+  { root: "therm", meaning: "熱 (heat)", origin: "Greek", words: [
+    { word: "thermal", blocks: [["R","therm (熱)"],["S","al (的)"]], meaning: "熱的、熱量的", tag: "Tech", ex: "Thermal drift affects focus." },
+    { word: "thermometer", blocks: [["R","therm (熱)"],["R","meter (測量)"]], meaning: "溫度計", tag: "Daily", ex: "Check room temperature." },
+    { word: "exothermic", blocks: [["P","exo (向外)"],["R","therm (熱)"],["S","ic (的)"]], meaning: "放熱的", tag: "Tech", ex: "An exothermic reaction releases heat." }
+  ]},
+  { root: "val / vail", meaning: "強壯、價值 (strong, worth)", origin: "Latin", words: [
+    { word: "validation", blocks: [["R","valid (有效/強)"],["S","ation (名)"]], meaning: "驗證、確認、生效", tag: "Tech", ex: "Complete parameter validation." },
+    { word: "evaluation", blocks: [["P","e (出)"],["R","valu (價值)"],["S","ation (名)"]], meaning: "評估、評價", tag: "TOEIC", ex: "Performance evaluation is fair." },
+    { word: "availability", blocks: [["R","avail (有用/強)"],["S","ibility (可用性)"]], meaning: "可用性、有空、供貨狀況", tag: "TOEIC", ex: "Check spare part availability." }
+  ]}
 ];
 
-const STORAGE_KEY = "sam_custom_vocab_v1";
+const PREFIX_DATA = [
+  { code: "pre-", mean: "在...之前、預先", ex: "predict (預測), prepare (準備), preview (預覽)" },
+  { code: "re-", mean: "再、回、向後、反", ex: "review (複習), return (返回), reverse (反轉)" },
+  { code: "un- / in- / im- / ir- / il-", mean: "不、無、相反（依首字變形）", ex: "unable (不能), incorrect (不正確), impossible (不可能), irregular (不規則), illegal (非法)" },
+  { code: "dis-", mean: "否定、分開、相反、去除", ex: "disable (停用), disagree (不同意), distribute (分發)" },
+  { code: "trans-", mean: "橫越、轉變、從一處到另一處", ex: "transport (運輸), transform (轉變), transmit (傳輸)" },
+  { code: "inter-", mean: "在...之間、互相", ex: "interrupt (中斷), interact (互動), internal/external對比" },
+  { code: "intra- / intro-", mean: "在內部、向內", ex: "intranet (內網), introduce (引進/介紹)" },
+  { code: "sub-", mean: "在下方、次要、低於", ex: "submit (提交), subway (地鐵), subordinate (下屬)" },
+  { code: "super- / sur-", mean: "在上方、超越、過度", ex: "supervise (監督), upgrade/upward對比, surface (表面)" },
+  { code: "pro-", mean: "向前、支持、預先", ex: "progress (進展), promote (晉升/推廣), project (專案)" },
+  { code: "con- / com- / col- / cor-", mean: "共同、一起、完全", ex: "construct (建造), compress (壓縮), collect (收集), correct (正確)" },
+  { code: "ex- / e- / ef-", mean: "向外、超出、前任", ex: "extract (提取), emit (發射), efficient (有效率的)" },
+  { code: "de-", mean: "向下、減少、去除、明確", ex: "decrease (減少), defect (缺陷), define (定義)" },
+  { code: "ab- / abs-", mean: "離開、偏離、相反", ex: "abnormal (異常的), absent (缺席的), abstract (抽象的)" },
+  { code: "ad- / ac- / af- / ap- / as- / at-", mean: "向、朝向、加強（同化後字首字母）", ex: "adjust (調整), access (存取), assist (協助), attach (附加)" },
+  { code: "anti-", mean: "反對、抗、防止", ex: "antibacterial (抗菌的), antivirus (防毒)" },
+  { code: "auto-", mean: "自動、自己", ex: "automatic (自動的), autonomy (自治/自主)" },
+  { code: "bi- / di-", mean: "二、雙", ex: "bilateral (雙邊的), duplicate (雙倍/複製)" },
+  { code: "co-", mean: "共同、一起", ex: "cooperate (合作), coordinate (協調)" },
+  { code: "extra-", mean: "額外的、超出範圍的", ex: "extraordinary (非凡的), extra (額外的)" },
+  { code: "fore-", mean: "在前、預先", ex: "forecast (預測), forehead (額頭)" },
+  { code: "mal-", mean: "惡劣的、不良的、錯誤的", ex: "malfunction (故障), malpractice (失職/舞弊)" },
+  { code: "mis-", mean: "錯誤地、不當地", ex: "misunderstand (誤解), mistake (錯誤)" },
+  { code: "post-", mean: "在...之後、後", ex: "postpone (延期), post-test (後測)" }
+];
+
+const SUFFIX_DATA = [
+  { code: "-tion / -sion / -ion", mean: "【名詞】行為、過程、結果", ex: "inspection (檢查), conversion (轉換), action (行動)" },
+  { code: "-ment", mean: "【名詞】行為、狀態、結果或物", ex: "adjustment (調整), equipment (設備), statement (聲明)" },
+  { code: "-ness", mean: "【名詞】性質、狀態、程度", ex: "readiness (準備度), sharpness (清晰度), kindness (友善)" },
+  { code: "-ity / -ty", mean: "【名詞】性質、狀態、能力", ex: "capacity (產能/容量), stability (穩定性), safety (安全)" },
+  { code: "-ance / -ence", mean: "【名詞】行為、狀態、性質", ex: "maintenance (保養), tolerance (公差/容忍), reference (參考)" },
+  { code: "-er / -or / -ar / -ant / -ent", mean: "【名詞】做...的人或事物/工具", ex: "operator (操作員), sensor (感測器), assistant (助手)" },
+  { code: "-ee", mean: "【名詞】接受動作的人", ex: "employee (員工), trainee (受訓者)" },
+  { code: "-ist", mean: "【名詞/形容詞】從事...的人、...主義者", ex: "specialist (專家), scientist (科學家)" },
+  { code: "-ism", mean: "【名詞】主義、制度、現象", ex: "mechanism (機制), optimism (樂觀)" },
+  { code: "-able / -ible", mean: "【形容詞】能夠被...的、適合...的", ex: "portable (可攜式的), visible (看得見的), reliable (可靠的)" },
+  { code: "-al / -ial", mean: "【形容詞/名詞】...的、與...有關的", ex: "thermal (熱的), industrial (工業的), manual (手冊/手動的)" },
+  { code: "-ive / -ative / -itive", mean: "【形容詞】具有...性質的、傾向...的", ex: "defective (有瑕疵的), productive (多產的), sensitive (敏感的)" },
+  { code: "-ous / -ious / -eous", mean: "【形容詞】充滿...的、具有...特徵的", ex: "conspicuous (顯眼的), continuous (連續的), serious (嚴重的)" },
+  { code: "-ful", mean: "【形容詞】充滿...的、有...性質的", ex: "helpful (有幫助的), careful (小心的)" },
+  { code: "-less", mean: "【形容詞】沒有...的、無...的", ex: "harmless (無害的), wireless (無線的), endless (無止盡的)" },
+  { code: "-ic / -ical", mean: "【形容詞】...的、與...相關的", ex: "automatic (自動的), logical (合乎邏輯的), physical (實體的/物理的)" },
+  { code: "-ary / -ory", mean: "【形容詞/名詞】與...有關的、場所/事物", ex: "temporary (暫時的), mandatory (強制的), factory (工廠)" },
+  { code: "-ate", mean: "【動詞/形容詞/名詞】使...化、處於...狀態的", ex: "activate (啟動), calibrate (校準), duplicate (複製/雙重的)" },
+  { code: "-ize / -ise", mean: "【動詞】使...化、...化", ex: "optimize (最佳化), standardize (標準化), stabilize (穩定化)" },
+  { code: "-ify / -fy", mean: "【動詞】使成為...、...化", ex: "verify (驗證), clarify (釐清), simplify (簡化)" },
+  { code: "-en", mean: "【動詞/形容詞】使變...、由...製成的", ex: "strengthen (加強), tighten (旋緊/拉緊), wooden (木製的)" },
+  { code: "-ly", mean: "【副詞/形容詞】...地、每...", ex: "accurately (精確地), daily (每日的/每日地)" },
+  { code: "-ward(s)", mean: "【副詞/形容詞】向...方向", ex: "forward (向前), upward (向上), downward (向下)" },
+  { code: "-wise", mean: "【副詞/形容詞】以...方式、就...而言", ex: "clockwise (順時針), step-by-step / lengthwise (縱向地)" }
+];
+
+const STORAGE_KEY = "sam_custom_vocab_v2";
 let customWords = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let currentTag = "ALL";
 let score = 0, total = 0, currentAnswer = "";
 
 function getMergedRoots() {
-  const map = new Map(DEFAULT_ROOTS.map(r => [r.root.toLowerCase(), {
+  const map = new Map(ROOT_DATA.map(r => [r.root.toLowerCase(), {
     ...r,
     words: [...r.words]
   }]));
@@ -372,6 +566,14 @@ function getMergedRoots() {
   return Array.from(map.values());
 }
 
+function renderBlockChip(b) {
+  const type = Array.isArray(b) ? b[0] : "R";
+  const label = Array.isArray(b) ? b[1] : String(b);
+  const cls = type === "P" ? "b-prefix" : (type === "S" ? "b-suffix" : "b-root");
+  const tagText = type === "P" ? "[首] " : (type === "S" ? "[尾] " : "[根] ");
+  return `<span class="block ${cls}">${tagText}${label}</span>`;
+}
+
 function speak(text) {
   if (!text || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
@@ -385,10 +587,10 @@ function setTag(tag, el) {
   currentTag = tag;
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   el.classList.add("active");
-  renderCards();
+  renderRoots();
 }
 
-function renderCards() {
+function renderRoots() {
   const kw = document.getElementById("searchInput").value.trim().toLowerCase();
   const list = document.getElementById("cardList");
   const allRoots = getMergedRoots();
@@ -399,11 +601,13 @@ function renderCards() {
   allRoots.forEach(item => {
     const matchedWords = item.words.filter(w => {
       const tagOk = currentTag === "ALL" || w.tag === currentTag;
+      const blockText = (w.blocks || []).map(b => Array.isArray(b) ? b[1] : b).join(" ").toLowerCase();
       const kwOk = !kw ||
         item.root.toLowerCase().includes(kw) ||
         item.meaning.toLowerCase().includes(kw) ||
         w.word.toLowerCase().includes(kw) ||
-        w.meaning.toLowerCase().includes(kw);
+        w.meaning.toLowerCase().includes(kw) ||
+        blockText.includes(kw);
       return tagOk && kwOk;
     });
 
@@ -433,7 +637,7 @@ function renderCards() {
             </div>
           </div>
           <div class="blocks">
-            ${(w.blocks || []).map(b => `<span class="block">${b}</span>`).join("")}
+            ${(w.blocks || []).map(renderBlockChip).join("")}
           </div>
           <div class="word-meaning">${w.meaning}</div>
           ${w.ex ? `<div class="example" onclick="speak('${w.ex.replace(/'/g, "\\'")}')">💬 ${w.ex}</div>` : ""}
@@ -444,11 +648,42 @@ function renderCards() {
   });
 
   document.getElementById("statsBar").textContent =
-    `共 ${allRoots.length} 組字根｜目前顯示 ${shownWordsCount} 個單字（自訂筆記：${customWords.length} 筆）`;
+    `字根 ${allRoots.length} 組｜字首 24 組｜字尾 24 組｜顯示 ${shownWordsCount} 個單字`;
 
   if (shownWordsCount === 0) {
-    list.innerHTML = `<div class="root-card" style="text-align:center; color:var(--muted);">找不到符合條件的字根或單字</div>`;
+    list.innerHTML = `<div class="root-card" style="text-align:center; color:var(--muted);">找不到符合條件的字根、字首、字尾或單字</div>`;
   }
+}
+
+function renderAffixes(kind) {
+  const isPrefix = kind === "prefix";
+  const kw = (document.getElementById(isPrefix ? "prefixSearch" : "suffixSearch").value || "").trim().toLowerCase();
+  const data = isPrefix ? PREFIX_DATA : SUFFIX_DATA;
+  const box = document.getElementById(isPrefix ? "prefixList" : "suffixList");
+
+  const filtered = data.filter(d =>
+    !kw || d.code.toLowerCase().includes(kw) || d.mean.toLowerCase().includes(kw) || d.ex.toLowerCase().includes(kw)
+  );
+
+  box.innerHTML = filtered.map(d => `
+    <div class="affix-card">
+      <div class="affix-code ${isPrefix ? "p" : "s"}">${d.code}</div>
+      <div class="affix-mean">${d.mean}</div>
+      <div class="affix-ex">${d.ex}</div>
+    </div>
+  `).join("");
+}
+
+function parseCustomBlocks(raw, fallbackRoot) {
+  if (!raw) return fallbackRoot ? [["R", fallbackRoot]] : [];
+  return raw.split(/[,，]/).map(part => {
+    const s = part.trim();
+    if (!s) return null;
+    if (/^p\s*[:：]/i.test(s)) return ["P", s.replace(/^p\s*[:：]\s*/i, "")];
+    if (/^s\s*[:：]/i.test(s)) return ["S", s.replace(/^s\s*[:：]\s*/i, "")];
+    if (/^r\s*[:：]/i.test(s)) return ["R", s.replace(/^r\s*[:：]\s*/i, "")];
+    return ["R", s];
+  }).filter(Boolean);
 }
 
 function addCustomWord() {
@@ -465,9 +700,7 @@ function addCustomWord() {
     return;
   }
 
-  const blocks = blocksRaw
-    ? blocksRaw.split(/[,，]/).map(s => s.trim()).filter(Boolean)
-    : (root ? [root] : []);
+  const blocks = parseCustomBlocks(blocksRaw, root);
 
   customWords.unshift({
     root: root || "自訂字根",
@@ -485,7 +718,7 @@ function addCustomWord() {
   });
 
   renderCustomList();
-  renderCards();
+  renderRoots();
   alert("已儲存到你的字根圖鑑！");
 }
 
@@ -493,7 +726,7 @@ function deleteCustom(index) {
   customWords.splice(index, 1);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(customWords));
   renderCustomList();
-  renderCards();
+  renderRoots();
 }
 
 function renderCustomList() {
@@ -517,9 +750,11 @@ function renderCustomList() {
 function switchTab(tab, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-  document.getElementById("learn-view").classList.toggle("hidden", tab !== "learn");
-  document.getElementById("add-view").classList.toggle("hidden", tab !== "add");
-  document.getElementById("quiz-view").classList.toggle("hidden", tab !== "quiz");
+  ["roots", "prefixes", "suffixes", "add", "quiz"].forEach(v => {
+    document.getElementById(v + "-view").classList.toggle("hidden", v !== tab);
+  });
+  if (tab === "prefixes") renderAffixes("prefix");
+  if (tab === "suffixes") renderAffixes("suffix");
   if (tab === "add") renderCustomList();
   if (tab === "quiz") nextQuestion();
 }
@@ -540,8 +775,8 @@ function nextQuestion() {
   const options = [currentAnswer, ...distractors].sort(() => 0.5 - Math.random());
 
   document.getElementById("quizQuestion").textContent = target.word;
-  document.getElementById("quizHint").textContent =
-    target.blocks && target.blocks.length ? `拆解提示：${target.blocks.join(" + ")}` : "";
+  const hintText = (target.blocks || []).map(b => Array.isArray(b) ? b[1] : b).join(" + ");
+  document.getElementById("quizHint").textContent = hintText ? `拆解提示：${hintText}` : "";
   speak(target.word);
 
   const optBox = document.getElementById("quizOptions");
@@ -570,7 +805,7 @@ function checkAnswer(btn, chosen) {
   document.getElementById("nextQuizBtn").classList.remove("hidden");
 }
 
-renderCards();
+renderRoots();
 </script>
 </body>
 </html>
