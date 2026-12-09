@@ -14,6 +14,7 @@
       --prefix: #fbbf24;
       --suffix: #c084fc;
       --accent: #34d399;
+      --ipa: #93c5fd;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
@@ -75,6 +76,7 @@
     .word-item.mastered { border-left-color: var(--accent); opacity: 0.86; }
     .word-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .word-text { font-size: 1.08rem; font-weight: 700; color: #fff; }
+    .ipa-text { font-size: 0.88rem; color: var(--ipa); margin-left: 6px; font-weight: 400; }
     .btn-group { display: flex; align-items: center; gap: 5px; }
     .speak-btn {
       background: rgba(56, 189, 248, 0.15); color: var(--primary); border: none;
@@ -162,7 +164,6 @@
 </header>
 
 <div class="container">
-  <!-- 100 組字根 -->
   <div id="roots-view">
     <div class="toolbar">
       <div>
@@ -174,7 +175,7 @@
       <button class="speed-btn" id="speedBtn" onclick="toggleSpeed()">語速：正常 (0.92x)</button>
     </div>
     <div class="stats-bar" id="statsBar"></div>
-    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字首、字根、字尾、單字或中文意思..." oninput="renderRoots()" />
+    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字首、字根、字尾、單字、音標或中文意思..." oninput="renderRoots()" />
     <div class="filter-row">
       <div class="chip active" onclick="setTag('ALL', this)">全部</div>
       <div class="chip" onclick="setTag('UNMASTERED', this)">待加強</div>
@@ -187,19 +188,16 @@
     <div id="cardList"></div>
   </div>
 
-  <!-- 42 組字首 -->
   <div id="prefixes-view" class="hidden">
     <input type="text" id="prefixSearch" class="search-bar" placeholder="搜尋 42 組字首或意思 (例: trans, 橫越, 相反, 微)..." oninput="renderAffixes('prefix')" />
     <div id="prefixList" class="affix-grid"></div>
   </div>
 
-  <!-- 40 組字尾 -->
   <div id="suffixes-view" class="hidden">
     <input type="text" id="suffixSearch" class="search-bar" placeholder="搜尋 40 組字尾或詞性 (例: tion, able, 名詞, 動詞, 形容詞)..." oninput="renderAffixes('suffix')" />
     <div id="suffixList" class="affix-grid"></div>
   </div>
 
-  <!-- 新增筆記與備份 -->
   <div id="add-view" class="hidden">
     <div class="form-card">
       <h2 style="font-size:1.08rem; color:var(--primary);">新增自訂單字（字首＋字根＋字尾）</h2>
@@ -208,6 +206,7 @@
         <input id="fRoot" class="inp" placeholder="所屬字根 (例: trieve)" />
         <input id="fRootMeaning" class="inp" placeholder="字根意思 (例: 尋找)" />
         <input id="fWord" class="inp" placeholder="英文單字 (例: retrieval)" />
+        <input id="fIpa" class="inp" placeholder="音標 (選填，例: /rɪˈtriːvl/)" />
         <input id="fMeaning" class="inp" placeholder="中文意思 (例: 檢索、取回)" />
         <input id="fBlocks" class="inp" placeholder="P:字首, R:字根, S:字尾 (逗號分開)" />
         <select id="fTag" class="sel">
@@ -229,7 +228,6 @@
     <div id="customList"></div>
   </div>
 
-  <!-- 隨堂測驗 -->
   <div id="quiz-view" class="hidden">
     <div class="quiz-box">
       <div class="quiz-mode-row">
@@ -237,4 +235,40 @@
         <button class="chip" id="qmZhToEn" onclick="setQuizMode('ZH2EN')">看中文選英文</button>
       </div>
       <div class="quiz-sub" id="quizScore">得分：0 / 0</div>
-      <div class="quiz-
+      <div class="quiz-q" id="quizQuestion">載入中...</div>
+      <div class="quiz-sub" id="quizHint"></div>
+      <div class="options" id="quizOptions"></div>
+      <button class="next-btn hidden" id="nextQuizBtn" onclick="nextQuestion()">下一題 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROOT_DATA = [
+  { root: "spect / spic", meaning: "看 (look, see)", origin: "Latin", words: [
+    { word: "inspection", ipa: "/ɪnˈspɛkʃən/", blocks: [["P","in (向內)"],["R","spect (看)"],["S","ion (名)"]], meaning: "檢查、視察", tag: "Tech", ex: "Run a visual inspection on the wafer." },
+    { word: "retrospect", ipa: "/ˈrɛtrəˌspɛkt/", blocks: [["P","retro (向後)"],["R","spect (看)"]], meaning: "回顧、追溯", tag: "TOEIC", ex: "In retrospect, the decision made sense." },
+    { word: "conspicuous", ipa: "/kənˈspɪkjuəs/", blocks: [["P","con (共同)"],["R","spic (看)"],["S","uous (的)"]], meaning: "顯眼的、引人注目的", tag: "TOEIC", ex: "The warning sign is very conspicuous." }
+  ]},
+  { root: "struct", meaning: "建造、結構 (build)", origin: "Latin", words: [
+    { word: "reconstruction", ipa: "/ˌriːkənˈstrʌkʃən/", blocks: [["P","re (再)"],["P","con (共同)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "重建、修復", tag: "TOEIC", ex: "Reconstruction of the line took two weeks." },
+    { word: "instructional", ipa: "/ɪnˈstrʌkʃənl/", blocks: [["P","in (向內)"],["R","struct (建造)"],["S","ional (的)"]], meaning: "教學的、指導性的", tag: "Tech", ex: "Read the instructional guide before startup." },
+    { word: "obstruction", ipa: "/əbˈstrʌkʃən/", blocks: [["P","ob (擋住)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "障礙物、阻塞", tag: "Tech", ex: "Clear any obstruction near the sensor." }
+  ]},
+  { root: "port", meaning: "拿、運、港口 (carry)", origin: "Latin", words: [
+    { word: "transportation", ipa: "/ˌtrænspɔːrˈteɪʃən/", blocks: [["P","trans (橫越)"],["R","port (運)"],["S","ation (名)"]], meaning: "運輸、交通系統", tag: "TOEIC", ex: "Transportation costs rose slightly." },
+    { word: "portable", ipa: "/ˈpɔːrtəbl/", blocks: [["R","port (拿)"],["S","able (可...的)"]], meaning: "可攜式的、輕便的", tag: "Daily", ex: "Keep a portable power bank handy." },
+    { word: "importation", ipa: "/ˌɪmpɔːrˈteɪʃən/", blocks: [["P","im (向內)"],["R","port (運)"],["S","ation (名)"]], meaning: "進口、輸入", tag: "TOEIC", ex: "Importation of raw materials is tracked." }
+  ]},
+  { root: "tract", meaning: "拉、抽 (pull, draw)", origin: "Latin", words: [
+    { word: "extraction", ipa: "/ɪkˈstrækʃən/", blocks: [["P","ex (向外)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "提取、萃取、摘錄", tag: "Tech", ex: "Log extraction finishes in ten seconds." },
+    { word: "contractor", ipa: "/ˈkɒntræktər/", blocks: [["P","con (共同)"],["R","tract (拉)"],["S","or (人/物)"]], meaning: "承包商、合約商", tag: "TOEIC", ex: "The contractor arrived on schedule." },
+    { word: "distraction", ipa: "/dɪˈstrækʃən/", blocks: [["P","dis (分開)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "分心的事物", tag: "Daily", ex: "Turn off alerts to avoid distraction." }
+  ]},
+  { root: "mit / miss", meaning: "送、發射 (send)", origin: "Latin", words: [
+    { word: "transmission", ipa: "/trænzˈmɪʃən/", blocks: [["P","trans (橫越)"],["R","miss (送)"],["S","ion (名)"]], meaning: "傳輸、傳送、變速箱", tag: "Tech", ex: "Signal transmission remains stable." },
+    { word: "submission", ipa: "/səbˈmɪʃən/", blocks: [["P","sub (在下)"],["R","miss (送)"],["S","ion (名)"]], meaning: "提交、呈遞", tag: "TOEIC", ex: "The submission deadline is Friday." },
+    { word: "dismissal", ipa: "/dɪsˈmɪsl/", blocks: [["P","dis (離開)"],["R","miss (送)"],["S","al (名)"]], meaning: "解僱、駁回、解散", tag: "TOEIC", ex: "The proposal faced prompt dismissal." }
+  ]},
+  { root: "press", meaning: "壓 (press)", origin: "Latin", words: [
+    { word: "compression", ipa: "/kəmˈprɛʃən/", blocks: [["P","com (共同)"],["R","press (壓)"],["S","ion (名
