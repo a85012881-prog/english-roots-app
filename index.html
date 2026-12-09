@@ -10,7 +10,6 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-hover: #273549;
       --primary: #38bdf8;
       --accent: #34d399;
       --warn: #fbbf24;
@@ -19,29 +18,33 @@
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
     header {
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(10px);
       position: sticky; top: 0; z-index: 10;
-      padding: 16px 20px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    header h1 { font-size: 1.2rem; color: var(--primary); letter-spacing: 0.5px; }
-    .tabs { display: flex; gap: 8px; }
+    header h1 { font-size: 1.15rem; color: var(--primary); letter-spacing: 0.5px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 20px; font-size: 0.9rem; cursor: pointer;
+      padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: #0f172a; font-weight: bold; border-color: var(--primary); }
-    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 760px; margin: 0 auto; padding: 16px; }
+    .stats-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;
+    }
     .search-bar {
       width: 100%; padding: 12px 16px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
       font-size: 1rem; margin-bottom: 12px; outline: none;
     }
     .search-bar:focus { border-color: var(--primary); }
-    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 8px; }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
     .chip {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
       padding: 5px 12px; border-radius: 16px; font-size: 0.82rem; white-space: nowrap; cursor: pointer;
@@ -49,39 +52,54 @@
     .chip.active { background: rgba(56, 189, 248, 0.2); color: var(--primary); border-color: var(--primary); }
     .root-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; margin-bottom: 16px; transition: 0.2s;
+      padding: 18px; margin-bottom: 16px;
     }
-    .root-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .root-title { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-    .root-meaning { font-size: 1rem; color: var(--accent); font-weight: 600; }
-    .origin-badge { font-size: 0.75rem; background: #0f172a; color: var(--muted); padding: 3px 8px; border-radius: 8px; }
+    .root-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .root-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .root-meaning { font-size: 0.98rem; color: var(--accent); font-weight: 600; }
+    .origin-badge { font-size: 0.75rem; background: #0f172a; color: var(--muted); padding: 3px 8px; border-radius: 8px; margin-left: 6px; }
     .word-item {
-      background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.65); border-radius: 12px; padding: 12px 14px;
       margin-top: 10px; border-left: 3px solid var(--primary);
     }
-    .word-top { display: flex; justify-content: space-between; align-items: center; }
-    .word-text { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .word-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .word-text { font-size: 1.12rem; font-weight: 700; color: #fff; }
     .speak-btn {
       background: rgba(56, 189, 248, 0.15); color: var(--primary); border: none;
-      padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+      padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
     }
-    .speak-btn:active { transform: scale(0.95); }
+    .del-btn {
+      background: rgba(248, 113, 113, 0.15); color: #f87171; border: none;
+      padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; margin-left: 4px;
+    }
     .blocks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .block {
-      background: #273549; padding: 4px 9px; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0;
-    }
+    .block { background: #273549; padding: 4px 9px; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; }
     .block.highlight { background: rgba(52, 211, 153, 0.2); color: var(--accent); font-weight: bold; }
     .word-meaning { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 4px; }
-    .example { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .example { font-size: 0.84rem; color: var(--muted); font-style: italic; cursor: pointer; }
     .tag { display: inline-block; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-left: 6px; }
+
+    /* Form */
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .inp, .sel {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 0.92rem;
+    }
+    .save-btn {
+      margin-top: 12px; background: var(--accent); color: #0f172a; border: none;
+      padding: 11px 18px; border-radius: 10px; font-weight: bold; font-size: 0.95rem; cursor: pointer; width: 100%;
+    }
+
     /* Quiz Mode */
     .quiz-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
-    .quiz-q { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 16px 0; }
+    .quiz-q { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 14px 0; }
     .quiz-sub { color: var(--muted); font-size: 0.9rem; }
     .options { display: grid; gap: 10px; margin-top: 20px; }
     .opt-btn {
       background: #0f172a; color: var(--text); border: 1px solid var(--border);
-      padding: 14px; border-radius: 12px; font-size: 1rem; cursor: pointer; text-align: left;
+      padding: 14px; border-radius: 12px; font-size: 0.98rem; cursor: pointer; text-align: left;
     }
     .opt-btn.correct { background: rgba(52, 211, 153, 0.25); border-color: var(--accent); color: var(--accent); }
     .opt-btn.wrong { background: rgba(248, 113, 113, 0.25); border-color: #f87171; color: #f87171; }
@@ -98,6 +116,7 @@
   <h1>字根字首積木 APP</h1>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('learn', this)">字根圖鑑</button>
+    <button class="tab-btn" onclick="switchTab('add', this)">+ 新增筆記</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">隨堂測驗</button>
   </div>
 </header>
@@ -105,14 +124,40 @@
 <div class="container">
   <!-- 學習模式 -->
   <div id="learn-view">
-    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字根、單字或中文意思 (例: spect, 檢查)..." oninput="renderCards()" />
+    <div class="stats-bar" id="statsBar"></div>
+    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字根、單字或中文意思 (例: spect, 檢查, 傳輸)..." oninput="renderCards()" />
     <div class="filter-row">
       <div class="chip active" onclick="setTag('ALL', this)">全部</div>
       <div class="chip" onclick="setTag('TOEIC', this)">多益高頻</div>
       <div class="chip" onclick="setTag('Daily', this)">日常會話</div>
       <div class="chip" onclick="setTag('Tech', this)">科技 / 機台</div>
+      <div class="chip" onclick="setTag('Custom', this)">我的筆記</div>
     </div>
     <div id="cardList"></div>
+  </div>
+
+  <!-- 新增單字筆記模式 -->
+  <div id="add-view" class="hidden">
+    <div class="form-card">
+      <h2 style="font-size:1.1rem; color:var(--primary);">新增自訂單字 / 字根筆記</h2>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">資料會自動保存在目前這台裝置的瀏覽器中。</p>
+      <div class="form-grid">
+        <input id="fRoot" class="inp" placeholder="所屬字根 (例: spect)" />
+        <input id="fRootMeaning" class="inp" placeholder="字根意思 (例: 看)" />
+        <input id="fWord" class="inp" placeholder="英文單字 (例: aspect)" />
+        <input id="fMeaning" class="inp" placeholder="中文意思 (例: 方面、面向)" />
+        <input id="fBlocks" class="inp" placeholder="拆解區塊，用逗號分開 (例: a (向), spect (看))" />
+        <select id="fTag" class="sel">
+          <option value="Custom">我的筆記</option>
+          <option value="TOEIC">多益高頻</option>
+          <option value="Daily">日常會話</option>
+          <option value="Tech">科技 / 機台</option>
+        </select>
+      </div>
+      <input id="fEx" class="inp" style="margin-top:10px;" placeholder="英文例句 (選填，例: Consider every aspect of the issue.)" />
+      <button class="save-btn" onclick="addCustomWord()">儲存到字根圖鑑</button>
+    </div>
+    <div id="customList"></div>
   </div>
 
   <!-- 測驗模式 -->
@@ -128,7 +173,7 @@
 </div>
 
 <script>
-const ROOT_DATA = [
+const DEFAULT_ROOTS = [
   {
     root: "spect / spic", meaning: "看 (look, see)", origin: "Latin",
     words: [
@@ -193,13 +238,142 @@ const ROOT_DATA = [
       { word: "contain", blocks: ["con (共同)", "tain (持)"], meaning: "包含、容納", tag: "TOEIC", ex: "The box contains spare optical lenses." },
       { word: "obtain", blocks: ["ob (向)", "tain (持)"], meaning: "獲得、取得", tag: "TOEIC", ex: "You need approval to obtain access." }
     ]
+  },
+  {
+    root: "duct / duc", meaning: "引導、管 (lead)", origin: "Latin",
+    words: [
+      { word: "conduct", blocks: ["con (共同)", "duct (引導)"], meaning: "進行、傳導、指揮", tag: "Tech", ex: "Copper conducts heat and electricity well." },
+      { word: "deduce", blocks: ["de (向下)", "duce (引導)"], meaning: "推論、演繹", tag: "TOEIC", ex: "We deduced the root cause from the error log." },
+      { word: "introduce", blocks: ["intro (向內)", "duce (引導)"], meaning: "引進、介紹", tag: "Daily", ex: "They introduced a new inspection workflow." }
+    ]
+  },
+  {
+    root: "scrib / script", meaning: "寫、刻 (write)", origin: "Latin",
+    words: [
+      { word: "describe", blocks: ["de (完全)", "scribe (寫)"], meaning: "描述、形容", tag: "Daily", ex: "Can you describe the abnormal alarm?" },
+      { word: "subscribe", blocks: ["sub (在下方)", "scribe (寫)"], meaning: "訂閱、同意", tag: "TOEIC", ex: "I subscribe to several English newsletters." },
+      { word: "manuscript", blocks: ["manu (手)", "script (寫)"], meaning: "手稿、原稿", tag: "TOEIC", ex: "She revised the manuscript twice." }
+    ]
+  },
+  {
+    root: "rupt", meaning: "破、裂 (break)", origin: "Latin",
+    words: [
+      { word: "interrupt", blocks: ["inter (在...之間)", "rupt (破)"], meaning: "打斷、中斷", tag: "Daily", ex: "Do not interrupt the process mid-cycle." },
+      { word: "erupt", blocks: ["e (向外)", "rupt (破)"], meaning: "爆發、噴發", tag: "Daily", ex: "Applause erupted after the presentation." },
+      { word: "bankrupt", blocks: ["bank (銀行)", "rupt (破)"], meaning: "破產的", tag: "TOEIC", ex: "The poorly managed firm went bankrupt." }
+    ]
+  },
+  {
+    root: "fer", meaning: "帶來、承載 (bring, bear)", origin: "Latin",
+    words: [
+      { word: "transfer", blocks: ["trans (橫越)", "fer (帶)"], meaning: "轉移、調動、轉帳", tag: "TOEIC", ex: "Data transfers smoothly over the network." },
+      { word: "refer", blocks: ["re (回)", "fer (帶)"], meaning: "參考、提及、轉介", tag: "Tech", ex: "Refer to the SOP before adjusting parameters." },
+      { word: "prefer", blocks: ["pre (在前)", "fer (帶)"], meaning: "更喜歡、寧願", tag: "Daily", ex: "I prefer working quietly on my own." }
+    ]
+  },
+  {
+    root: "spir", meaning: "呼吸、氣息 (breathe)", origin: "Latin",
+    words: [
+      { word: "inspire", blocks: ["in (向內)", "spir (氣息)"], meaning: "激勵、啟發", tag: "Daily", ex: "Good music can inspire new lyrics." },
+      { word: "expire", blocks: ["ex (向外)", "spir (氣息)"], meaning: "到期、期滿、斷氣", tag: "TOEIC", ex: "Check when the software license expires." },
+      { word: "conspire", blocks: ["con (共同)", "spir (氣息)"], meaning: "共謀、陰謀", tag: "TOEIC", ex: "Events conspired to delay the shipment." }
+    ]
+  },
+  {
+    root: "vid / vis", meaning: "看、影像 (see, view)", origin: "Latin",
+    words: [
+      { word: "visible", blocks: ["vis (看)", "ible (能...的)"], meaning: "看得見的、明顯的", tag: "Tech", ex: "Make sure the alignment mark is visible." },
+      { word: "revise", blocks: ["re (再)", "vise (看)"], meaning: "修訂、修改", tag: "TOEIC", ex: "We need to revise the shift checklist." },
+      { word: "supervise", blocks: ["super (在上)", "vise (看)"], meaning: "監督、管理", tag: "TOEIC", ex: "Senior staff supervise new trainees." }
+    ]
+  },
+  {
+    root: "voc / vok", meaning: "聲音、呼喚 (voice, call)", origin: "Latin",
+    words: [
+      { word: "vocal", blocks: ["voc (聲音)", "al (的)"], meaning: "嗓音的、發聲的、直言的", tag: "Daily", ex: "Practice vocal control when recording singing." },
+      { word: "invoke", blocks: ["in (向內)", "voke (呼喚)"], meaning: "呼叫、援引、祈求", tag: "Tech", ex: "The script invokes a function automatically." },
+      { word: "provoke", blocks: ["pro (向前)", "voke (呼喚)"], meaning: "挑釁、激起", tag: "Daily", ex: "His blunt remark provoked a debate." }
+    ]
+  },
+  {
+    root: "ject", meaning: "投、擲 (throw)", origin: "Latin",
+    words: [
+      { word: "reject", blocks: ["re (回)", "ject (投)"], meaning: "拒絕、退回、剔除", tag: "Tech", ex: "AOI rejects defective units automatically." },
+      { word: "project", blocks: ["pro (向前)", "ject (投)"], meaning: "專案、計畫、投影", tag: "TOEIC", ex: "This project requires careful scheduling." },
+      { word: "inject", blocks: ["in (向內)", "ject (投)"], meaning: "注入、注射", tag: "Tech", ex: "Gas is injected into the chamber." }
+    ]
+  },
+  {
+    root: "pend / pens", meaning: "懸掛、秤重、花費 (hang, weigh)", origin: "Latin",
+    words: [
+      { word: "suspend", blocks: ["sus (在下)", "pend (懸)"], meaning: "暫停、懸掛", tag: "Tech", ex: "Suspend operation if abnormal vibration occurs." },
+      { word: "compensate", blocks: ["com (完全)", "pens (秤/補償)"], meaning: "補償、彌補", tag: "TOEIC", ex: "Overtime pay compensates for extra hours." },
+      { word: "depend", blocks: ["de (向下)", "pend (懸)"], meaning: "依靠、取決於", tag: "Daily", ex: "Results depend on consistent practice." }
+    ]
+  },
+  {
+    root: "pos / posit", meaning: "放、放置 (place, put)", origin: "Latin",
+    words: [
+      { word: "dispose", blocks: ["dis (分開)", "pose (放)"], meaning: "處理、丟棄、配置", tag: "Tech", ex: "Dispose of scrap materials properly." },
+      { word: "deposit", blocks: ["de (下)", "posit (放)"], meaning: "存款、押金、沉積", tag: "TOEIC", ex: "I deposited the bonus into my savings account." },
+      { word: "compose", blocks: ["com (共同)", "pose (放)"], meaning: "創作、組成、使鎮定", tag: "Daily", ex: "She composed a calm melody on guitar." }
+    ]
+  },
+  {
+    root: "fac / fect / fic", meaning: "做、製造 (make, do)", origin: "Latin",
+    words: [
+      { word: "efficient", blocks: ["ef (出)", "fic (做)", "ient (的)"], meaning: "有效率的", tag: "TOEIC", ex: "A clear workflow makes work more efficient." },
+      { word: "defect", blocks: ["de (偏離)", "fect (做)"], meaning: "缺陷、瑕疵", tag: "Tech", ex: "Check for surface defects under bright light." },
+      { word: "satisfy", blocks: ["satis (足夠)", "fy (使...化)"], meaning: "使滿意、符合", tag: "TOEIC", ex: "The output satisfies all quality specs." }
+    ]
+  },
+  {
+    root: "sist", meaning: "站立、支撐 (stand)", origin: "Latin",
+    words: [
+      { word: "persist", blocks: ["per (貫穿)", "sist (站)"], meaning: "堅持不懈、持續存在", tag: "Daily", ex: "Persist with daily study and you will improve." },
+      { word: "assist", blocks: ["as (向)", "sist (站)"], meaning: "協助、幫助", tag: "TOEIC", ex: "Senior engineers assist with tough alarms." },
+      { word: "resist", blocks: ["re (反)", "sist (站)"], meaning: "抵抗、抗拒、耐...的", tag: "Tech", ex: "This coating resists high temperatures." }
+    ]
   }
 ];
 
+const STORAGE_KEY = "sam_custom_vocab_v1";
+let customWords = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let currentTag = "ALL";
 let score = 0, total = 0, currentAnswer = "";
 
+function getMergedRoots() {
+  const map = new Map(DEFAULT_ROOTS.map(r => [r.root.toLowerCase(), {
+    ...r,
+    words: [...r.words]
+  }]));
+
+  customWords.forEach((cw, idx) => {
+    const key = (cw.root || "自訂字根").trim().toLowerCase();
+    if (!map.has(key)) {
+      map.set(key, {
+        root: cw.root || "自訂字根",
+        meaning: cw.rootMeaning || "自訂詞根",
+        origin: "Custom",
+        words: []
+      });
+    }
+    map.get(key).words.push({
+      word: cw.word,
+      blocks: cw.blocks,
+      meaning: cw.meaning,
+      tag: cw.tag || "Custom",
+      ex: cw.ex || "",
+      isCustom: true,
+      customIndex: idx
+    });
+  });
+
+  return Array.from(map.values());
+}
+
 function speak(text) {
+  if (!text || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US";
@@ -217,17 +391,24 @@ function setTag(tag, el) {
 function renderCards() {
   const kw = document.getElementById("searchInput").value.trim().toLowerCase();
   const list = document.getElementById("cardList");
+  const allRoots = getMergedRoots();
   list.innerHTML = "";
 
-  ROOT_DATA.forEach(item => {
+  let shownWordsCount = 0;
+
+  allRoots.forEach(item => {
     const matchedWords = item.words.filter(w => {
       const tagOk = currentTag === "ALL" || w.tag === currentTag;
-      const kwOk = !kw || item.root.toLowerCase().includes(kw) || item.meaning.includes(kw) ||
-                   w.word.toLowerCase().includes(kw) || w.meaning.includes(kw);
+      const kwOk = !kw ||
+        item.root.toLowerCase().includes(kw) ||
+        item.meaning.toLowerCase().includes(kw) ||
+        w.word.toLowerCase().includes(kw) ||
+        w.meaning.toLowerCase().includes(kw);
       return tagOk && kwOk;
     });
 
     if (matchedWords.length === 0) return;
+    shownWordsCount += matchedWords.length;
 
     const card = document.createElement("div");
     card.className = "root-card";
@@ -246,40 +427,121 @@ function renderCards() {
               <span class="word-text">${w.word}</span>
               <span class="tag">${w.tag}</span>
             </div>
-            <button class="speak-btn" onclick="speak('${w.word}')">🔊 發音</button>
+            <div>
+              <button class="speak-btn" onclick="speak('${w.word.replace(/'/g, "\\'")}')">🔊 發音</button>
+              ${w.isCustom ? `<button class="del-btn" onclick="deleteCustom(${w.customIndex})">刪除</button>` : ""}
+            </div>
           </div>
           <div class="blocks">
-            ${w.blocks.map(b => `<span class="block ${b.includes(item.root.split(' ')[0]) ? 'highlight' : ''}">${b}</span>`).join("")}
+            ${(w.blocks || []).map(b => `<span class="block">${b}</span>`).join("")}
           </div>
           <div class="word-meaning">${w.meaning}</div>
-          <div class="example" onclick="speak('${w.ex.replace(/'/g, "\\'")}')" style="cursor:pointer;">💬 ${w.ex}</div>
+          ${w.ex ? `<div class="example" onclick="speak('${w.ex.replace(/'/g, "\\'")}')">💬 ${w.ex}</div>` : ""}
         </div>
       `).join("")}
     `;
     list.appendChild(card);
   });
+
+  document.getElementById("statsBar").textContent =
+    `共 ${allRoots.length} 組字根｜目前顯示 ${shownWordsCount} 個單字（自訂筆記：${customWords.length} 筆）`;
+
+  if (shownWordsCount === 0) {
+    list.innerHTML = `<div class="root-card" style="text-align:center; color:var(--muted);">找不到符合條件的字根或單字</div>`;
+  }
+}
+
+function addCustomWord() {
+  const root = document.getElementById("fRoot").value.trim();
+  const rootMeaning = document.getElementById("fRootMeaning").value.trim();
+  const word = document.getElementById("fWord").value.trim();
+  const meaning = document.getElementById("fMeaning").value.trim();
+  const blocksRaw = document.getElementById("fBlocks").value.trim();
+  const tag = document.getElementById("fTag").value;
+  const ex = document.getElementById("fEx").value.trim();
+
+  if (!word || !meaning) {
+    alert("請至少填寫「英文單字」與「中文意思」。");
+    return;
+  }
+
+  const blocks = blocksRaw
+    ? blocksRaw.split(/[,，]/).map(s => s.trim()).filter(Boolean)
+    : (root ? [root] : []);
+
+  customWords.unshift({
+    root: root || "自訂字根",
+    rootMeaning: rootMeaning || "自訂詞根",
+    word,
+    meaning,
+    blocks,
+    tag,
+    ex
+  });
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(customWords));
+  ["fRoot", "fRootMeaning", "fWord", "fMeaning", "fBlocks", "fEx"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  renderCustomList();
+  renderCards();
+  alert("已儲存到你的字根圖鑑！");
+}
+
+function deleteCustom(index) {
+  customWords.splice(index, 1);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(customWords));
+  renderCustomList();
+  renderCards();
+}
+
+function renderCustomList() {
+  const box = document.getElementById("customList");
+  if (customWords.length === 0) {
+    box.innerHTML = `<div class="root-card" style="color:var(--muted); text-align:center;">目前尚未新增自訂單字筆記</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="root-card"><h3 style="font-size:1rem; color:var(--accent); margin-bottom:8px;">已儲存的自訂筆記 (${customWords.length})</h3>` +
+    customWords.map((w, i) => `
+      <div class="word-item">
+        <div class="word-top">
+          <div><strong>${w.word}</strong> <span class="tag">${w.root}</span></div>
+          <button class="del-btn" onclick="deleteCustom(${i})">刪除</button>
+        </div>
+        <div class="word-meaning">${w.meaning}</div>
+      </div>
+    `).join("") + `</div>`;
 }
 
 function switchTab(tab, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById("learn-view").classList.toggle("hidden", tab !== "learn");
+  document.getElementById("add-view").classList.toggle("hidden", tab !== "add");
   document.getElementById("quiz-view").classList.toggle("hidden", tab !== "quiz");
+  if (tab === "add") renderCustomList();
   if (tab === "quiz") nextQuestion();
 }
 
 function nextQuestion() {
   document.getElementById("nextQuizBtn").classList.add("hidden");
-  const allWords = ROOT_DATA.flatMap(r => r.words.map(w => ({ ...w, rootInfo: `${r.root} (${r.meaning})` })));
+  const allWords = getMergedRoots().flatMap(r => r.words);
+  if (allWords.length < 4) return;
   const target = allWords[Math.floor(Math.random() * allWords.length)];
   currentAnswer = target.meaning;
 
-  const distractors = allWords.filter(w => w.meaning !== currentAnswer)
-    .sort(() => 0.5 - Math.random()).slice(0, 3).map(w => w.meaning);
+  const distractors = allWords
+    .filter(w => w.meaning !== currentAnswer)
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 3)
+    .map(w => w.meaning);
+
   const options = [currentAnswer, ...distractors].sort(() => 0.5 - Math.random());
 
   document.getElementById("quizQuestion").textContent = target.word;
-  document.getElementById("quizHint").textContent = `拆解提示：${target.blocks.join(" + ")}`;
+  document.getElementById("quizHint").textContent =
+    target.blocks && target.blocks.length ? `拆解提示：${target.blocks.join(" + ")}` : "";
   speak(target.word);
 
   const optBox = document.getElementById("quizOptions");
