@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>英文字根字首學習 APP</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --primary: #38bdf8;
+      --accent: #34d399;
+      --warn: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 10;
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 1.2rem; color: var(--primary); letter-spacing: 0.5px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 20px; font-size: 0.9rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #0f172a; font-weight: bold; border-color: var(--primary); }
+    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .search-bar {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 1rem; margin-bottom: 12px; outline: none;
+    }
+    .search-bar:focus { border-color: var(--primary); }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 8px; }
+    .chip {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 16px; font-size: 0.82rem; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: rgba(56, 189, 248, 0.2); color: var(--primary); border-color: var(--primary); }
+    .root-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; margin-bottom: 16px; transition: 0.2s;
+    }
+    .root-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .root-title { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .root-meaning { font-size: 1rem; color: var(--accent); font-weight: 600; }
+    .origin-badge { font-size: 0.75rem; background: #0f172a; color: var(--muted); padding: 3px 8px; border-radius: 8px; }
+    .word-item {
+      background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 12px 14px;
+      margin-top: 10px; border-left: 3px solid var(--primary);
+    }
+    .word-top { display: flex; justify-content: space-between; align-items: center; }
+    .word-text { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .speak-btn {
+      background: rgba(56, 189, 248, 0.15); color: var(--primary); border: none;
+      padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+    .speak-btn:active { transform: scale(0.95); }
+    .blocks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .block {
+      background: #273549; padding: 4px 9px; border-radius: 6px; font-size: 0.82rem; color: #e2e8f0;
+    }
+    .block.highlight { background: rgba(52, 211, 153, 0.2); color: var(--accent); font-weight: bold; }
+    .word-meaning { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 4px; }
+    .example { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .tag { display: inline-block; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-left: 6px; }
+    /* Quiz Mode */
+    .quiz-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+    .quiz-q { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin: 16px 0; }
+    .quiz-sub { color: var(--muted); font-size: 0.9rem; }
+    .options { display: grid; gap: 10px; margin-top: 20px; }
+    .opt-btn {
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      padding: 14px; border-radius: 12px; font-size: 1rem; cursor: pointer; text-align: left;
+    }
+    .opt-btn.correct { background: rgba(52, 211, 153, 0.25); border-color: var(--accent); color: var(--accent); }
+    .opt-btn.wrong { background: rgba(248, 113, 113, 0.25); border-color: #f87171; color: #f87171; }
+    .next-btn {
+      margin-top: 18px; background: var(--primary); color: #0f172a; border: none;
+      padding: 12px 24px; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>字根字首積木 APP</h1>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('learn', this)">字根圖鑑</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">隨堂測驗</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 學習模式 -->
+  <div id="learn-view">
+    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字根、單字或中文意思 (例: spect, 檢查)..." oninput="renderCards()" />
+    <div class="filter-row">
+      <div class="chip active" onclick="setTag('ALL', this)">全部</div>
+      <div class="chip" onclick="setTag('TOEIC', this)">多益高頻</div>
+      <div class="chip" onclick="setTag('Daily', this)">日常會話</div>
+      <div class="chip" onclick="setTag('Tech', this)">科技 / 機台</div>
+    </div>
+    <div id="cardList"></div>
+  </div>
+
+  <!-- 測驗模式 -->
+  <div id="quiz-view" class="hidden">
+    <div class="quiz-box">
+      <div class="quiz-sub" id="quizScore">得分：0 / 0</div>
+      <div class="quiz-q" id="quizQuestion">載入中...</div>
+      <div class="quiz-sub" id="quizHint"></div>
+      <div class="options" id="quizOptions"></div>
+      <button class="next-btn hidden" id="nextQuizBtn" onclick="nextQuestion()">下一題 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROOT_DATA = [
+  {
+    root: "spect / spic", meaning: "看 (look, see)", origin: "Latin",
+    words: [
+      { word: "inspect", blocks: ["in (向內)", "spect (看)"], meaning: "檢查、視察", tag: "Tech", ex: "The operator must inspect the wafer alignment." },
+      { word: "prospect", blocks: ["pro (向前)", "spect (看)"], meaning: "前景、展望、潛在客戶", tag: "TOEIC", ex: "The company has bright prospects this year." },
+      { word: "retrospect", blocks: ["retro (向後)", "spect (看)"], meaning: "回顧、追溯", tag: "Daily", ex: "In retrospect, relocating was the right choice." },
+      { word: "conspicuous", blocks: ["con (共同)", "spic (看)", "uous (的)"], meaning: "顯眼的、引人注目的", tag: "TOEIC", ex: "The warning sign on the machine is very conspicuous." }
+    ]
+  },
+  {
+    root: "struct", meaning: "建造、結構 (build)", origin: "Latin",
+    words: [
+      { word: "construct", blocks: ["con (共同)", "struct (建造)"], meaning: "建造、構成", tag: "TOEIC", ex: "They plan to construct a new testing facility." },
+      { word: "instruct", blocks: ["in (向內)", "struct (建造)"], meaning: "指導、命令、教學", tag: "Tech", ex: "Follow the manual to instruct the laser system." },
+      { word: "obstruct", blocks: ["ob (逆、擋)", "struct (建造)"], meaning: "阻礙、堵塞", tag: "TOEIC", ex: "Do not obstruct the emergency exit." }
+    ]
+  },
+  {
+    root: "port", meaning: "拿、運、港口 (carry)", origin: "Latin",
+    words: [
+      { word: "transport", blocks: ["trans (橫越)", "port (運)"], meaning: "運輸、交通", tag: "TOEIC", ex: "Public transport here is very convenient." },
+      { word: "portable", blocks: ["port (拿)", "able (能夠)"], meaning: "可攜式的、輕便的", tag: "Daily", ex: "This portable charger fits in my pocket." },
+      { word: "import", blocks: ["im (向內)", "port (運)"], meaning: "進口、匯入", tag: "TOEIC", ex: "We import precision parts from Japan." }
+    ]
+  },
+  {
+    root: "tract", meaning: "拉、抽 (pull, draw)", origin: "Latin",
+    words: [
+      { word: "extract", blocks: ["ex (向外)", "tract (拉)"], meaning: "提取、萃取、摘錄", tag: "Tech", ex: "We extract data logs from the equipment daily." },
+      { word: "contract", blocks: ["con (共同)", "tract (拉)"], meaning: "合約、收縮", tag: "TOEIC", ex: "Please sign the contract before Friday." },
+      { word: "distract", blocks: ["dis (分開)", "tract (拉)"], meaning: "使分心", tag: "Daily", ex: "Loud noises can distract you from work." }
+    ]
+  },
+  {
+    root: "mit / miss", meaning: "送、發射 (send)", origin: "Latin",
+    words: [
+      { word: "transmit", blocks: ["trans (橫越)", "mit (送)"], meaning: "傳輸、發送訊號", tag: "Tech", ex: "The sensor transmits real-time pressure data." },
+      { word: "submit", blocks: ["sub (在下方)", "mit (送)"], meaning: "提交、呈遞", tag: "TOEIC", ex: "Submit your maintenance report by 5 PM." },
+      { word: "dismiss", blocks: ["dis (離開)", "miss (送)"], meaning: "解散、駁回、解僱", tag: "TOEIC", ex: "The manager dismissed the minor error." }
+    ]
+  },
+  {
+    root: "press", meaning: "壓 (press)", origin: "Latin",
+    words: [
+      { word: "compress", blocks: ["com (共同)", "press (壓)"], meaning: "壓縮", tag: "Tech", ex: "Compressed air is used to clean the lens." },
+      { word: "express", blocks: ["ex (向外)", "press (壓)"], meaning: "表達、快遞", tag: "Daily", ex: "He expressed his gratitude clearly." },
+      { word: "impress", blocks: ["im (向內)", "press (壓)"], meaning: "使印象深刻", tag: "Daily", ex: "Her English fluency impressed everyone." }
+    ]
+  },
+  {
+    root: "vert / vers", meaning: "轉 (turn)", origin: "Latin",
+    words: [
+      { word: "convert", blocks: ["con (共同)", "vert (轉)"], meaning: "轉換、變換", tag: "Tech", ex: "This module converts AC power to DC." },
+      { word: "reverse", blocks: ["re (向後)", "verse (轉)"], meaning: "反轉、倒車、相反的", tag: "Daily", ex: "Put the car in reverse carefully." },
+      { word: "versatile", blocks: ["vers (轉)", "atile (易於)"], meaning: "多才多藝的、多用途的", tag: "TOEIC", ex: "It is a versatile tool for daily repairs." }
+    ]
+  },
+  {
+    root: "tain / ten", meaning: "握、持、保持 (hold)", origin: "Latin",
+    words: [
+      { word: "maintain", blocks: ["main (手)", "tain (持)"], meaning: "保養、維持、維修", tag: "Tech", ex: "Engineers maintain the laser marking machines." },
+      { word: "contain", blocks: ["con (共同)", "tain (持)"], meaning: "包含、容納", tag: "TOEIC", ex: "The box contains spare optical lenses." },
+      { word: "obtain", blocks: ["ob (向)", "tain (持)"], meaning: "獲得、取得", tag: "TOEIC", ex: "You need approval to obtain access." }
+    ]
+  }
+];
+
+let currentTag = "ALL";
+let score = 0, total = 0, currentAnswer = "";
+
+function speak(text) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setTag(tag, el) {
+  currentTag = tag;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderCards();
+}
+
+function renderCards() {
+  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = document.getElementById("cardList");
+  list.innerHTML = "";
+
+  ROOT_DATA.forEach(item => {
+    const matchedWords = item.words.filter(w => {
+      const tagOk = currentTag === "ALL" || w.tag === currentTag;
+      const kwOk = !kw || item.root.toLowerCase().includes(kw) || item.meaning.includes(kw) ||
+                   w.word.toLowerCase().includes(kw) || w.meaning.includes(kw);
+      return tagOk && kwOk;
+    });
+
+    if (matchedWords.length === 0) return;
+
+    const card = document.createElement("div");
+    card.className = "root-card";
+    card.innerHTML = `
+      <div class="root-header">
+        <div>
+          <span class="root-title">${item.root}</span>
+          <span class="origin-badge">${item.origin}</span>
+        </div>
+        <div class="root-meaning">${item.meaning}</div>
+      </div>
+      ${matchedWords.map(w => `
+        <div class="word-item">
+          <div class="word-top">
+            <div>
+              <span class="word-text">${w.word}</span>
+              <span class="tag">${w.tag}</span>
+            </div>
+            <button class="speak-btn" onclick="speak('${w.word}')">🔊 發音</button>
+          </div>
+          <div class="blocks">
+            ${w.blocks.map(b => `<span class="block ${b.includes(item.root.split(' ')[0]) ? 'highlight' : ''}">${b}</span>`).join("")}
+          </div>
+          <div class="word-meaning">${w.meaning}</div>
+          <div class="example" onclick="speak('${w.ex.replace(/'/g, "\\'")}')" style="cursor:pointer;">💬 ${w.ex}</div>
+        </div>
+      `).join("")}
+    `;
+    list.appendChild(card);
+  });
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("learn-view").classList.toggle("hidden", tab !== "learn");
+  document.getElementById("quiz-view").classList.toggle("hidden", tab !== "quiz");
+  if (tab === "quiz") nextQuestion();
+}
+
+function nextQuestion() {
+  document.getElementById("nextQuizBtn").classList.add("hidden");
+  const allWords = ROOT_DATA.flatMap(r => r.words.map(w => ({ ...w, rootInfo: `${r.root} (${r.meaning})` })));
+  const target = allWords[Math.floor(Math.random() * allWords.length)];
+  currentAnswer = target.meaning;
+
+  const distractors = allWords.filter(w => w.meaning !== currentAnswer)
+    .sort(() => 0.5 - Math.random()).slice(0, 3).map(w => w.meaning);
+  const options = [currentAnswer, ...distractors].sort(() => 0.5 - Math.random());
+
+  document.getElementById("quizQuestion").textContent = target.word;
+  document.getElementById("quizHint").textContent = `拆解提示：${target.blocks.join(" + ")}`;
+  speak(target.word);
+
+  const optBox = document.getElementById("quizOptions");
+  optBox.innerHTML = "";
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(btn, opt);
+    optBox.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, chosen) {
+  const btns = document.querySelectorAll(".opt-btn");
+  btns.forEach(b => b.disabled = true);
+  total++;
+  if (chosen === currentAnswer) {
+    btn.classList.add("correct");
+    score++;
+  } else {
+    btn.classList.add("wrong");
+    btns.forEach(b => { if (b.textContent === currentAnswer) b.classList.add("correct"); });
+  }
+  document.getElementById("quizScore").textContent = `得分：${score} / ${total}`;
+  document.getElementById("nextQuizBtn").classList.remove("hidden");
+}
+
+renderCards();
+</script>
+</body>
+</html>
