@@ -82,7 +82,12 @@
       padding: 5px 8px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; margin-left: 4px;
     }
     .blocks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .block { padding: 4px 9px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    .block {
+      padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.1s, filter 0.15s; user-select: none;
+    }
+    .block:hover { filter: brightness(1.18); }
+    .block:active { transform: scale(0.95); }
     .b-prefix { background: rgba(251, 191, 36, 0.16); color: var(--prefix); border: 1px solid rgba(251, 191, 36, 0.35); }
     .b-root   { background: rgba(56, 189, 248, 0.18); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.4); }
     .b-suffix { background: rgba(192, 132, 252, 0.16); color: var(--suffix); border: 1px solid rgba(192, 132, 252, 0.35); }
@@ -93,7 +98,7 @@
     /* Affix Cards */
     .affix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
     .affix-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .affix-code { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .affix-code { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; cursor: pointer; }
     .affix-code.p { color: var(--prefix); }
     .affix-code.s { color: var(--suffix); }
     .affix-mean { font-size: 0.92rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
@@ -147,7 +152,7 @@
   <!-- 50 組字根分頁 -->
   <div id="roots-view">
     <div class="legend">
-      <span>積木顏色：</span>
+      <span>點積木可聽發音：</span>
       <span class="dot-p">■ 字首 (Prefix)</span>
       <span class="dot-r">■ 字根 (Root)</span>
       <span class="dot-s">■ 字尾 (Suffix)</span>
@@ -213,7 +218,6 @@
 </div>
 
 <script>
-// 積木格式：[類型 "P"|"R"|"S", 顯示文字]
 const ROOT_DATA = [
   { root: "spect / spic", meaning: "看 (look, see)", origin: "Latin", words: [
     { word: "inspection", blocks: [["P","in (向內)"],["R","spect (看)"],["S","ion (名)"]], meaning: "檢查、視察", tag: "Tech", ex: "Run a visual inspection on the wafer." },
@@ -478,57 +482,57 @@ const ROOT_DATA = [
 ];
 
 const PREFIX_DATA = [
-  { code: "pre-", mean: "在...之前、預先", ex: "predict (預測), prepare (準備), preview (預覽)" },
-  { code: "re-", mean: "再、回、向後、反", ex: "review (複習), return (返回), reverse (反轉)" },
-  { code: "un- / in- / im- / ir- / il-", mean: "不、無、相反（依首字變形）", ex: "unable (不能), incorrect (不正確), impossible (不可能), irregular (不規則), illegal (非法)" },
-  { code: "dis-", mean: "否定、分開、相反、去除", ex: "disable (停用), disagree (不同意), distribute (分發)" },
-  { code: "trans-", mean: "橫越、轉變、從一處到另一處", ex: "transport (運輸), transform (轉變), transmit (傳輸)" },
-  { code: "inter-", mean: "在...之間、互相", ex: "interrupt (中斷), interact (互動), internal/external對比" },
-  { code: "intra- / intro-", mean: "在內部、向內", ex: "intranet (內網), introduce (引進/介紹)" },
-  { code: "sub-", mean: "在下方、次要、低於", ex: "submit (提交), subway (地鐵), subordinate (下屬)" },
-  { code: "super- / sur-", mean: "在上方、超越、過度", ex: "supervise (監督), upgrade/upward對比, surface (表面)" },
-  { code: "pro-", mean: "向前、支持、預先", ex: "progress (進展), promote (晉升/推廣), project (專案)" },
-  { code: "con- / com- / col- / cor-", mean: "共同、一起、完全", ex: "construct (建造), compress (壓縮), collect (收集), correct (正確)" },
-  { code: "ex- / e- / ef-", mean: "向外、超出、前任", ex: "extract (提取), emit (發射), efficient (有效率的)" },
-  { code: "de-", mean: "向下、減少、去除、明確", ex: "decrease (減少), defect (缺陷), define (定義)" },
-  { code: "ab- / abs-", mean: "離開、偏離、相反", ex: "abnormal (異常的), absent (缺席的), abstract (抽象的)" },
-  { code: "ad- / ac- / af- / ap- / as- / at-", mean: "向、朝向、加強（同化後字首字母）", ex: "adjust (調整), access (存取), assist (協助), attach (附加)" },
-  { code: "anti-", mean: "反對、抗、防止", ex: "antibacterial (抗菌的), antivirus (防毒)" },
-  { code: "auto-", mean: "自動、自己", ex: "automatic (自動的), autonomy (自治/自主)" },
-  { code: "bi- / di-", mean: "二、雙", ex: "bilateral (雙邊的), duplicate (雙倍/複製)" },
-  { code: "co-", mean: "共同、一起", ex: "cooperate (合作), coordinate (協調)" },
-  { code: "extra-", mean: "額外的、超出範圍的", ex: "extraordinary (非凡的), extra (額外的)" },
-  { code: "fore-", mean: "在前、預先", ex: "forecast (預測), forehead (額頭)" },
-  { code: "mal-", mean: "惡劣的、不良的、錯誤的", ex: "malfunction (故障), malpractice (失職/舞弊)" },
-  { code: "mis-", mean: "錯誤地、不當地", ex: "misunderstand (誤解), mistake (錯誤)" },
-  { code: "post-", mean: "在...之後、後", ex: "postpone (延期), post-test (後測)" }
+  { code: "pre-", speakText: "pre", mean: "在...之前、預先", ex: "predict (預測), prepare (準備), preview (預覽)" },
+  { code: "re-", speakText: "re", mean: "再、回、向後、反", ex: "review (複習), return (返回), reverse (反轉)" },
+  { code: "un- / in- / im- / ir- / il-", speakText: "un, in, im", mean: "不、無、相反（依首字變形）", ex: "unable (不能), incorrect (不正確), impossible (不可能), irregular (不規則), illegal (非法)" },
+  { code: "dis-", speakText: "dis", mean: "否定、分開、相反、去除", ex: "disable (停用), disagree (不同意), distribute (分發)" },
+  { code: "trans-", speakText: "trans", mean: "橫越、轉變、從一處到另一處", ex: "transport (運輸), transform (轉變), transmit (傳輸)" },
+  { code: "inter-", speakText: "inter", mean: "在...之間、互相", ex: "interrupt (中斷), interact (互動)" },
+  { code: "intra- / intro-", speakText: "intro", mean: "在內部、向內", ex: "intranet (內網), introduce (引進/介紹)" },
+  { code: "sub-", speakText: "sub", mean: "在下方、次要、低於", ex: "submit (提交), subway (地鐵), subordinate (下屬)" },
+  { code: "super- / sur-", speakText: "super", mean: "在上方、超越、過度", ex: "supervise (監督), surface (表面)" },
+  { code: "pro-", speakText: "pro", mean: "向前、支持、預先", ex: "progress (進展), promote (晉升/推廣), project (專案)" },
+  { code: "con- / com- / col- / cor-", speakText: "con, com", mean: "共同、一起、完全", ex: "construct (建造), compress (壓縮), collect (收集), correct (正確)" },
+  { code: "ex- / e- / ef-", speakText: "ex", mean: "向外、超出、前任", ex: "extract (提取), emit (發射), efficient (有效率的)" },
+  { code: "de-", speakText: "de", mean: "向下、減少、去除、明確", ex: "decrease (減少), defect (缺陷), define (定義)" },
+  { code: "ab- / abs-", speakText: "ab", mean: "離開、偏離、相反", ex: "abnormal (異常的), absent (缺席的), abstract (抽象的)" },
+  { code: "ad- / ac- / af- / ap- / as- / at-", speakText: "ad", mean: "向、朝向、加強（同化後字首字母）", ex: "adjust (調整), access (存取), assist (協助), attach (附加)" },
+  { code: "anti-", speakText: "anti", mean: "反對、抗、防止", ex: "antibacterial (抗菌的), antivirus (防毒)" },
+  { code: "auto-", speakText: "auto", mean: "自動、自己", ex: "automatic (自動的), autonomy (自治/自主)" },
+  { code: "bi- / di-", speakText: "bi", mean: "二、雙", ex: "bilateral (雙邊的), duplicate (雙倍/複製)" },
+  { code: "co-", speakText: "co", mean: "共同、一起", ex: "cooperate (合作), coordinate (協調)" },
+  { code: "extra-", speakText: "extra", mean: "額外的、超出範圍的", ex: "extraordinary (非凡的), extra (額外的)" },
+  { code: "fore-", speakText: "fore", mean: "在前、預先", ex: "forecast (預測), forehead (額頭)" },
+  { code: "mal-", speakText: "mal", mean: "惡劣的、不良的、錯誤的", ex: "malfunction (故障), malpractice (失職/舞弊)" },
+  { code: "mis-", speakText: "mis", mean: "錯誤地、不當地", ex: "misunderstand (誤解), mistake (錯誤)" },
+  { code: "post-", speakText: "post", mean: "在...之後、後", ex: "postpone (延期), post-test (後測)" }
 ];
 
 const SUFFIX_DATA = [
-  { code: "-tion / -sion / -ion", mean: "【名詞】行為、過程、結果", ex: "inspection (檢查), conversion (轉換), action (行動)" },
-  { code: "-ment", mean: "【名詞】行為、狀態、結果或物", ex: "adjustment (調整), equipment (設備), statement (聲明)" },
-  { code: "-ness", mean: "【名詞】性質、狀態、程度", ex: "readiness (準備度), sharpness (清晰度), kindness (友善)" },
-  { code: "-ity / -ty", mean: "【名詞】性質、狀態、能力", ex: "capacity (產能/容量), stability (穩定性), safety (安全)" },
-  { code: "-ance / -ence", mean: "【名詞】行為、狀態、性質", ex: "maintenance (保養), tolerance (公差/容忍), reference (參考)" },
-  { code: "-er / -or / -ar / -ant / -ent", mean: "【名詞】做...的人或事物/工具", ex: "operator (操作員), sensor (感測器), assistant (助手)" },
-  { code: "-ee", mean: "【名詞】接受動作的人", ex: "employee (員工), trainee (受訓者)" },
-  { code: "-ist", mean: "【名詞/形容詞】從事...的人、...主義者", ex: "specialist (專家), scientist (科學家)" },
-  { code: "-ism", mean: "【名詞】主義、制度、現象", ex: "mechanism (機制), optimism (樂觀)" },
-  { code: "-able / -ible", mean: "【形容詞】能夠被...的、適合...的", ex: "portable (可攜式的), visible (看得見的), reliable (可靠的)" },
-  { code: "-al / -ial", mean: "【形容詞/名詞】...的、與...有關的", ex: "thermal (熱的), industrial (工業的), manual (手冊/手動的)" },
-  { code: "-ive / -ative / -itive", mean: "【形容詞】具有...性質的、傾向...的", ex: "defective (有瑕疵的), productive (多產的), sensitive (敏感的)" },
-  { code: "-ous / -ious / -eous", mean: "【形容詞】充滿...的、具有...特徵的", ex: "conspicuous (顯眼的), continuous (連續的), serious (嚴重的)" },
-  { code: "-ful", mean: "【形容詞】充滿...的、有...性質的", ex: "helpful (有幫助的), careful (小心的)" },
-  { code: "-less", mean: "【形容詞】沒有...的、無...的", ex: "harmless (無害的), wireless (無線的), endless (無止盡的)" },
-  { code: "-ic / -ical", mean: "【形容詞】...的、與...相關的", ex: "automatic (自動的), logical (合乎邏輯的), physical (實體的/物理的)" },
-  { code: "-ary / -ory", mean: "【形容詞/名詞】與...有關的、場所/事物", ex: "temporary (暫時的), mandatory (強制的), factory (工廠)" },
-  { code: "-ate", mean: "【動詞/形容詞/名詞】使...化、處於...狀態的", ex: "activate (啟動), calibrate (校準), duplicate (複製/雙重的)" },
-  { code: "-ize / -ise", mean: "【動詞】使...化、...化", ex: "optimize (最佳化), standardize (標準化), stabilize (穩定化)" },
-  { code: "-ify / -fy", mean: "【動詞】使成為...、...化", ex: "verify (驗證), clarify (釐清), simplify (簡化)" },
-  { code: "-en", mean: "【動詞/形容詞】使變...、由...製成的", ex: "strengthen (加強), tighten (旋緊/拉緊), wooden (木製的)" },
-  { code: "-ly", mean: "【副詞/形容詞】...地、每...", ex: "accurately (精確地), daily (每日的/每日地)" },
-  { code: "-ward(s)", mean: "【副詞/形容詞】向...方向", ex: "forward (向前), upward (向上), downward (向下)" },
-  { code: "-wise", mean: "【副詞/形容詞】以...方式、就...而言", ex: "clockwise (順時針), step-by-step / lengthwise (縱向地)" }
+  { code: "-tion / -sion / -ion", speakText: "shun", mean: "【名詞】行為、過程、結果", ex: "inspection (檢查), conversion (轉換), action (行動)" },
+  { code: "-ment", speakText: "ment", mean: "【名詞】行為、狀態、結果或物", ex: "adjustment (調整), equipment (設備), statement (聲明)" },
+  { code: "-ness", speakText: "ness", mean: "【名詞】性質、狀態、程度", ex: "readiness (準備度), sharpness (清晰度), kindness (友善)" },
+  { code: "-ity / -ty", speakText: "ity", mean: "【名詞】性質、狀態、能力", ex: "capacity (產能/容量), stability (穩定性), safety (安全)" },
+  { code: "-ance / -ence", speakText: "ence", mean: "【名詞】行為、狀態、性質", ex: "maintenance (保養), tolerance (公差), reference (參考)" },
+  { code: "-er / -or / -ar / -ant / -ent", speakText: "er", mean: "【名詞】做...的人或事物/工具", ex: "operator (操作員), sensor (感測器), assistant (助手)" },
+  { code: "-ee", speakText: "ee", mean: "【名詞】接受動作的人", ex: "employee (員工), trainee (受訓者)" },
+  { code: "-ist", speakText: "ist", mean: "【名詞/形容詞】從事...的人、...主義者", ex: "specialist (專家), scientist (科學家)" },
+  { code: "-ism", speakText: "ism", mean: "【名詞】主義、制度、現象", ex: "mechanism (機制), optimism (樂觀)" },
+  { code: "-able / -ible", speakText: "able", mean: "【形容詞】能夠被...的、適合...的", ex: "portable (可攜式的), visible (看得見的), reliable (可靠的)" },
+  { code: "-al / -ial", speakText: "al", mean: "【形容詞/名詞】...的、與...有關的", ex: "thermal (熱的), industrial (工業的), manual (手冊/手動的)" },
+  { code: "-ive / -ative / -itive", speakText: "ive", mean: "【形容詞】具有...性質的、傾向...的", ex: "defective (有瑕疵的), productive (多產的), sensitive (敏感的)" },
+  { code: "-ous / -ious / -eous", speakText: "us", mean: "【形容詞】充滿...的、具有...特徵的", ex: "conspicuous (顯眼的), continuous (連續的), serious (嚴重的)" },
+  { code: "-ful", speakText: "ful", mean: "【形容詞】充滿...的、有...性質的", ex: "helpful (有幫助的), careful (小心的)" },
+  { code: "-less", speakText: "less", mean: "【形容詞】沒有...的、無...的", ex: "harmless (無害的), wireless (無線的), endless (無止盡的)" },
+  { code: "-ic / -ical", speakText: "ic", mean: "【形容詞】...的、與...相關的", ex: "automatic (自動的), logical (合乎邏輯的), physical (實體的)" },
+  { code: "-ary / -ory", speakText: "ory", mean: "【形容詞/名詞】與...有關的、場所/事物", ex: "temporary (暫時的), mandatory (強制的), factory (工廠)" },
+  { code: "-ate", speakText: "ate", mean: "【動詞/形容詞/名詞】使...化、處於...狀態的", ex: "activate (啟動), calibrate (校準), duplicate (複製/雙重的)" },
+  { code: "-ize / -ise", speakText: "ize", mean: "【動詞】使...化、...化", ex: "optimize (最佳化), standardize (標準化), stabilize (穩定化)" },
+  { code: "-ify / -fy", speakText: "ify", mean: "【動詞】使成為...、...化", ex: "verify (驗證), clarify (釐清), simplify (簡化)" },
+  { code: "-en", speakText: "en", mean: "【動詞/形容詞】使變...、由...製成的", ex: "strengthen (加強), tighten (旋緊/拉緊), wooden (木製的)" },
+  { code: "-ly", speakText: "ly", mean: "【副詞/形容詞】...地、每...", ex: "accurately (精確地), daily (每日的/每日地)" },
+  { code: "-ward(s)", speakText: "ward", mean: "【副詞/形容詞】向...方向", ex: "forward (向前), upward (向上), downward (向下)" },
+  { code: "-wise", speakText: "wise", mean: "【副詞/形容詞】以...方式、就...而言", ex: "clockwise (順時針), lengthwise (縱向地)" }
 ];
 
 const STORAGE_KEY = "sam_custom_vocab_v2";
@@ -566,21 +570,35 @@ function getMergedRoots() {
   return Array.from(map.values());
 }
 
+function speak(text, rate = 0.92) {
+  if (!text || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+
+function extractSpeakPart(label, type) {
+  const beforeParen = String(label).split("(")[0].trim();
+  const match = beforeParen.match(/[a-zA-Z]+/);
+  if (match) return match[0];
+  if (type === "S") return "tion";
+  return beforeParen;
+}
+
+function speakBlock(label, type) {
+  const part = extractSpeakPart(label, type);
+  speak(part, 0.85);
+}
+
 function renderBlockChip(b) {
   const type = Array.isArray(b) ? b[0] : "R";
   const label = Array.isArray(b) ? b[1] : String(b);
   const cls = type === "P" ? "b-prefix" : (type === "S" ? "b-suffix" : "b-root");
   const tagText = type === "P" ? "[首] " : (type === "S" ? "[尾] " : "[根] ");
-  return `<span class="block ${cls}">${tagText}${label}</span>`;
-}
-
-function speak(text) {
-  if (!text || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.92;
-  window.speechSynthesis.speak(u);
+  const safeLabel = String(label).replace(/'/g, "\\'");
+  return `<span class="block ${cls}" title="點擊聽發音" onclick="speakBlock('${safeLabel}', '${type}')">🔊 ${tagText}${label}</span>`;
 }
 
 function setTag(tag, el) {
@@ -632,7 +650,7 @@ function renderRoots() {
               <span class="tag">${w.tag}</span>
             </div>
             <div>
-              <button class="speak-btn" onclick="speak('${w.word.replace(/'/g, "\\'")}')">🔊 發音</button>
+              <button class="speak-btn" onclick="speak('${w.word.replace(/'/g, "\\'")}')">🔊 整字</button>
               ${w.isCustom ? `<button class="del-btn" onclick="deleteCustom(${w.customIndex})">刪除</button>` : ""}
             </div>
           </div>
@@ -667,7 +685,7 @@ function renderAffixes(kind) {
 
   box.innerHTML = filtered.map(d => `
     <div class="affix-card">
-      <div class="affix-code ${isPrefix ? "p" : "s"}">${d.code}</div>
+      <div class="affix-code ${isPrefix ? "p" : "s"}" onclick="speak('${d.speakText.replace(/'/g, "\\'")}', 0.85)">🔊 ${d.code}</div>
       <div class="affix-mean">${d.mean}</div>
       <div class="affix-ex">${d.ex}</div>
     </div>
