@@ -100,8 +100,9 @@
     .b-prefix { background: rgba(251, 191, 36, 0.16); color: var(--prefix); border: 1px solid rgba(251, 191, 36, 0.35); }
     .b-root   { background: rgba(56, 189, 248, 0.18); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.4); }
     .b-suffix { background: rgba(192, 132, 252, 0.16); color: var(--suffix); border: 1px solid rgba(192, 132, 252, 0.35); }
-    .word-meaning { font-size: 0.93rem; color: #e2e8f0; margin-bottom: 4px; }
-    .example { font-size: 0.82rem; color: var(--muted); font-style: italic; cursor: pointer; }
+    .word-meaning { font-size: 0.93rem; color: #e2e8f0; margin-bottom: 5px; }
+    .example { font-size: 0.83rem; color: var(--muted); font-style: italic; cursor: pointer; line-height: 1.45; }
+    .example-zh { font-size: 0.82rem; color: #cbd5e1; font-style: normal; margin-top: 2px; }
     .tag { display: inline-block; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #334155; color: #cbd5e1; margin-left: 5px; }
 
     /* Affix Cards */
@@ -175,7 +176,7 @@
       <button class="speed-btn" id="speedBtn" onclick="toggleSpeed()">語速：正常 (0.92x)</button>
     </div>
     <div class="stats-bar" id="statsBar"></div>
-    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字首、字根、字尾、單字、音標或中文意思..." oninput="renderRoots()" />
+    <input type="text" id="searchInput" class="search-bar" placeholder="搜尋字首、字根、字尾、單字、音標、中文意思或例句..." oninput="renderRoots()" />
     <div class="filter-row">
       <div class="chip active" onclick="setTag('ALL', this)">全部</div>
       <div class="chip" onclick="setTag('UNMASTERED', this)">待加強</div>
@@ -217,6 +218,7 @@
         </select>
       </div>
       <input id="fEx" class="inp" style="margin-top:10px;" placeholder="英文例句 (選填)" />
+      <input id="fExZh" class="inp" style="margin-top:8px;" placeholder="例句中文翻譯 (選填)" />
       <button class="save-btn" onclick="addCustomWord()">儲存到字根圖鑑</button>
 
       <div class="backup-row">
@@ -246,604 +248,604 @@
 <script>
 const ROOT_DATA = [
   { root: "spect / spic", meaning: "看 (look, see)", origin: "Latin", words: [
-    { word: "inspection", ipa: "/ɪnˈspɛkʃən/", blocks: [["P","in (向內)"],["R","spect (看)"],["S","ion (名)"]], meaning: "檢查、視察", tag: "Tech", ex: "Run a visual inspection on the wafer." },
-    { word: "retrospect", ipa: "/ˈrɛtrəˌspɛkt/", blocks: [["P","retro (向後)"],["R","spect (看)"]], meaning: "回顧、追溯", tag: "TOEIC", ex: "In retrospect, the decision made sense." },
-    { word: "conspicuous", ipa: "/kənˈspɪkjuəs/", blocks: [["P","con (共同)"],["R","spic (看)"],["S","uous (的)"]], meaning: "顯眼的、引人注目的", tag: "TOEIC", ex: "The warning sign is very conspicuous." }
+    { word: "inspection", ipa: "/ɪnˈspɛkʃən/", blocks: [["P","in (向內)"],["R","spect (看)"],["S","ion (名)"]], meaning: "檢查、視察", tag: "Tech", ex: "Run a visual inspection on the wafer.", exZh: "對晶圓執行目視檢查。" },
+    { word: "retrospect", ipa: "/ˈrɛtrəˌspɛkt/", blocks: [["P","retro (向後)"],["R","spect (看)"]], meaning: "回顧、追溯", tag: "TOEIC", ex: "In retrospect, the decision made sense.", exZh: "事後回顧起來，這個決定是合理的。" },
+    { word: "conspicuous", ipa: "/kənˈspɪkjuəs/", blocks: [["P","con (共同)"],["R","spic (看)"],["S","uous (的)"]], meaning: "顯眼的、引人注目的", tag: "TOEIC", ex: "The warning sign is very conspicuous.", exZh: "這個警示標誌非常顯眼。" }
   ]},
   { root: "struct", meaning: "建造、結構 (build)", origin: "Latin", words: [
-    { word: "reconstruction", ipa: "/ˌriːkənˈstrʌkʃən/", blocks: [["P","re (再)"],["P","con (共同)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "重建、修復", tag: "TOEIC", ex: "Reconstruction of the line took two weeks." },
-    { word: "instructional", ipa: "/ɪnˈstrʌkʃənl/", blocks: [["P","in (向內)"],["R","struct (建造)"],["S","ional (的)"]], meaning: "教學的、指導性的", tag: "Tech", ex: "Read the instructional guide before startup." },
-    { word: "obstruction", ipa: "/əbˈstrʌkʃən/", blocks: [["P","ob (擋住)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "障礙物、阻塞", tag: "Tech", ex: "Clear any obstruction near the sensor." }
+    { word: "reconstruction", ipa: "/ˌriːkənˈstrʌkʃən/", blocks: [["P","re (再)"],["P","con (共同)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "重建、修復", tag: "TOEIC", ex: "Reconstruction of the line took two weeks.", exZh: "這條產線的重建花了兩週時間。" },
+    { word: "instructional", ipa: "/ɪnˈstrʌkʃənl/", blocks: [["P","in (向內)"],["R","struct (建造)"],["S","ional (的)"]], meaning: "教學的、指導性的", tag: "Tech", ex: "Read the instructional guide before startup.", exZh: "開機前請先閱讀指導手冊。" },
+    { word: "obstruction", ipa: "/əbˈstrʌkʃən/", blocks: [["P","ob (擋住)"],["R","struct (建造)"],["S","ion (名)"]], meaning: "障礙物、阻塞", tag: "Tech", ex: "Clear any obstruction near the sensor.", exZh: "清除感測器附近的任何障礙物。" }
   ]},
   { root: "port", meaning: "拿、運、港口 (carry)", origin: "Latin", words: [
-    { word: "transportation", ipa: "/ˌtrænspɔːrˈteɪʃən/", blocks: [["P","trans (橫越)"],["R","port (運)"],["S","ation (名)"]], meaning: "運輸、交通系統", tag: "TOEIC", ex: "Transportation costs rose slightly." },
-    { word: "portable", ipa: "/ˈpɔːrtəbl/", blocks: [["R","port (拿)"],["S","able (可...的)"]], meaning: "可攜式的、輕便的", tag: "Daily", ex: "Keep a portable power bank handy." },
-    { word: "importation", ipa: "/ˌɪmpɔːrˈteɪʃən/", blocks: [["P","im (向內)"],["R","port (運)"],["S","ation (名)"]], meaning: "進口、輸入", tag: "TOEIC", ex: "Importation of raw materials is tracked." }
+    { word: "transportation", ipa: "/ˌtrænspɔːrˈteɪʃən/", blocks: [["P","trans (橫越)"],["R","port (運)"],["S","ation (名)"]], meaning: "運輸、交通系統", tag: "TOEIC", ex: "Transportation costs rose slightly.", exZh: "運輸成本微幅上升。" },
+    { word: "portable", ipa: "/ˈpɔːrtəbl/", blocks: [["R","port (拿)"],["S","able (可...的)"]], meaning: "可攜式的、輕便的", tag: "Daily", ex: "Keep a portable power bank handy.", exZh: "隨手放一顆行動電源備用。" },
+    { word: "importation", ipa: "/ˌɪmpɔːrˈteɪʃən/", blocks: [["P","im (向內)"],["R","port (運)"],["S","ation (名)"]], meaning: "進口、輸入", tag: "TOEIC", ex: "Importation of raw materials is tracked.", exZh: "原物料的進口流程都有追蹤紀錄。" }
   ]},
   { root: "tract", meaning: "拉、抽 (pull, draw)", origin: "Latin", words: [
-    { word: "extraction", ipa: "/ɪkˈstrækʃən/", blocks: [["P","ex (向外)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "提取、萃取、摘錄", tag: "Tech", ex: "Log extraction finishes in ten seconds." },
-    { word: "contractor", ipa: "/ˈkɒntræktər/", blocks: [["P","con (共同)"],["R","tract (拉)"],["S","or (人/物)"]], meaning: "承包商、合約商", tag: "TOEIC", ex: "The contractor arrived on schedule." },
-    { word: "distraction", ipa: "/dɪˈstrækʃən/", blocks: [["P","dis (分開)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "分心的事物", tag: "Daily", ex: "Turn off alerts to avoid distraction." }
+    { word: "extraction", ipa: "/ɪkˈstrækʃən/", blocks: [["P","ex (向外)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "提取、萃取、摘錄", tag: "Tech", ex: "Log extraction finishes in ten seconds.", exZh: "紀錄擷取在十秒內完成。" },
+    { word: "contractor", ipa: "/ˈkɒntræktər/", blocks: [["P","con (共同)"],["R","tract (拉)"],["S","or (人/物)"]], meaning: "承包商、合約商", tag: "TOEIC", ex: "The contractor arrived on schedule.", exZh: "承包商準時抵達。" },
+    { word: "distraction", ipa: "/dɪˈstrækʃən/", blocks: [["P","dis (分開)"],["R","tract (拉)"],["S","ion (名)"]], meaning: "分心的事物", tag: "Daily", ex: "Turn off alerts to avoid distraction.", exZh: "關掉通知以避免分心。" }
   ]},
   { root: "mit / miss", meaning: "送、發射 (send)", origin: "Latin", words: [
-    { word: "transmission", ipa: "/trænzˈmɪʃən/", blocks: [["P","trans (橫越)"],["R","miss (送)"],["S","ion (名)"]], meaning: "傳輸、傳送、變速箱", tag: "Tech", ex: "Signal transmission remains stable." },
-    { word: "submission", ipa: "/səbˈmɪʃən/", blocks: [["P","sub (在下)"],["R","miss (送)"],["S","ion (名)"]], meaning: "提交、呈遞", tag: "TOEIC", ex: "The submission deadline is Friday." },
-    { word: "dismissal", ipa: "/dɪsˈmɪsl/", blocks: [["P","dis (離開)"],["R","miss (送)"],["S","al (名)"]], meaning: "解僱、駁回、解散", tag: "TOEIC", ex: "The proposal faced prompt dismissal." }
+    { word: "transmission", ipa: "/trænzˈmɪʃən/", blocks: [["P","trans (橫越)"],["R","miss (送)"],["S","ion (名)"]], meaning: "傳輸、傳送、變速箱", tag: "Tech", ex: "Signal transmission remains stable.", exZh: "訊號傳輸保持穩定。" },
+    { word: "submission", ipa: "/səbˈmɪʃən/", blocks: [["P","sub (在下)"],["R","miss (送)"],["S","ion (名)"]], meaning: "提交、呈遞", tag: "TOEIC", ex: "The submission deadline is Friday.", exZh: "提交截止日是星期五。" },
+    { word: "dismissal", ipa: "/dɪsˈmɪsl/", blocks: [["P","dis (離開)"],["R","miss (送)"],["S","al (名)"]], meaning: "解僱、駁回、解散", tag: "TOEIC", ex: "The proposal faced prompt dismissal.", exZh: "這項提案很快就被駁回了。" }
   ]},
   { root: "press", meaning: "壓 (press)", origin: "Latin", words: [
-    { word: "compression", ipa: "/kəmˈprɛʃən/", blocks: [["P","com (共同)"],["R","press (壓)"],["S","ion (名)"]], meaning: "壓縮、壓緊", tag: "Tech", ex: "Check air compression before running." },
-    { word: "expression", ipa: "/ɪkˈsprɛʃən/", blocks: [["P","ex (向外)"],["R","press (壓)"],["S","ion (名)"]], meaning: "表達、表情、詞句", tag: "Daily", ex: "Tone adds warmth to expression." },
-    { word: "impressive", ipa: "/ɪmˈprɛsɪv/", blocks: [["P","im (向內)"],["R","press (壓)"],["S","ive (令人...的)"]], meaning: "令人印象深刻的", tag: "Daily", ex: "That was an impressive recovery." }
+    { word: "compression", ipa: "/kəmˈprɛʃən/", blocks: [["P","com (共同)"],["R","press (壓)"],["S","ion (名)"]], meaning: "壓縮、壓緊", tag: "Tech", ex: "Check air compression before running.", exZh: "運轉前先檢查氣壓壓縮狀況。" },
+    { word: "expression", ipa: "/ɪkˈsprɛʃən/", blocks: [["P","ex (向外)"],["R","press (壓)"],["S","ion (名)"]], meaning: "表達、表情、詞句", tag: "Daily", ex: "Tone adds warmth to expression.", exZh: "語氣會為表達增添溫度。" },
+    { word: "impressive", ipa: "/ɪmˈprɛsɪv/", blocks: [["P","im (向內)"],["R","press (壓)"],["S","ive (令人...的)"]], meaning: "令人印象深刻的", tag: "Daily", ex: "That was an impressive recovery.", exZh: "那是令人印象深刻的回升。" }
   ]},
   { root: "vert / vers", meaning: "轉 (turn)", origin: "Latin", words: [
-    { word: "conversion", ipa: "/kənˈvɜːrʒən/", blocks: [["P","con (共同)"],["R","vers (轉)"],["S","ion (名)"]], meaning: "轉換、變換", tag: "Tech", ex: "Power conversion efficiency is high." },
-    { word: "reversible", ipa: "/rɪˈvɜːrsəbl/", blocks: [["P","re (向後)"],["R","vers (轉)"],["S","ible (可...的)"]], meaning: "可逆的、雙面可穿的", tag: "Tech", ex: "Use a reversible setting for testing." },
-    { word: "versatility", ipa: "/ˌvɜːrsəˈtɪləti/", blocks: [["R","vers (轉)"],["S","atility (性/能力)"]], meaning: "多功能性、適應力", tag: "TOEIC", ex: "Versatility is a key strength here." }
+    { word: "conversion", ipa: "/kənˈvɜːrʒən/", blocks: [["P","con (共同)"],["R","vers (轉)"],["S","ion (名)"]], meaning: "轉換、變換", tag: "Tech", ex: "Power conversion efficiency is high.", exZh: "電源轉換效率很高。" },
+    { word: "reversible", ipa: "/rɪˈvɜːrsəbl/", blocks: [["P","re (向後)"],["R","vers (轉)"],["S","ible (可...的)"]], meaning: "可逆的、雙面可穿的", tag: "Tech", ex: "Use a reversible setting for testing.", exZh: "測試時使用可逆向設定。" },
+    { word: "versatility", ipa: "/ˌvɜːrsəˈtɪləti/", blocks: [["R","vers (轉)"],["S","atility (性/能力)"]], meaning: "多功能性、適應力", tag: "TOEIC", ex: "Versatility is a key strength here.", exZh: "多才多藝與彈性是這裡的關鍵優勢。" }
   ]},
   { root: "tain / ten", meaning: "握、持、保持 (hold)", origin: "Latin", words: [
-    { word: "maintenance", ipa: "/ˈmeɪntənəns/", blocks: [["P","main (手)"],["R","tain (持)"],["S","ance (名)"]], meaning: "保養、維護、維修", tag: "Tech", ex: "Preventive maintenance reduces downtime." },
-    { word: "container", ipa: "/kənˈteɪnər/", blocks: [["P","con (共同)"],["R","tain (持)"],["S","er (物)"]], meaning: "容器、貨櫃", tag: "TOEIC", ex: "Place parts inside a clean container." },
-    { word: "retention", ipa: "/rɪˈtɛnʃən/", blocks: [["P","re (留住)"],["R","ten (持)"],["S","ion (名)"]], meaning: "保留、留存率、記憶力", tag: "TOEIC", ex: "Talent retention matters to every plant." }
+    { word: "maintenance", ipa: "/ˈmeɪntənəns/", blocks: [["P","main (手)"],["R","tain (持)"],["S","ance (名)"]], meaning: "保養、維護、維修", tag: "Tech", ex: "Preventive maintenance reduces downtime.", exZh: "預防性保養能減少停機時間。" },
+    { word: "container", ipa: "/kənˈteɪnər/", blocks: [["P","con (共同)"],["R","tain (持)"],["S","er (物)"]], meaning: "容器、貨櫃", tag: "TOEIC", ex: "Place parts inside a clean container.", exZh: "把零件放進乾淨的容器內。" },
+    { word: "retention", ipa: "/rɪˈtɛnʃən/", blocks: [["P","re (留住)"],["R","ten (持)"],["S","ion (名)"]], meaning: "保留、留存率、記憶力", tag: "TOEIC", ex: "Talent retention matters to every plant.", exZh: "人才留任對每個廠區都很重要。" }
   ]},
   { root: "duct / duc", meaning: "引導、管 (lead)", origin: "Latin", words: [
-    { word: "conductivity", ipa: "/ˌkɒndʌkˈtɪvəti/", blocks: [["P","con (共同)"],["R","duct (引導)"],["S","ivity (性)"]], meaning: "導電性、導熱性", tag: "Tech", ex: "Thermal conductivity affects heat dissipation." },
-    { word: "deduction", ipa: "/dɪˈdʌkʃən/", blocks: [["P","de (向下)"],["R","duc (引導)"],["S","tion (名)"]], meaning: "推論、扣除額", tag: "TOEIC", ex: "Tax deduction rules were updated." },
-    { word: "introduction", ipa: "/ˌɪntrəˈdʌkʃən/", blocks: [["P","intro (向內)"],["R","duc (引導)"],["S","tion (名)"]], meaning: "引進、介紹、緒論", tag: "Daily", ex: "The introduction of automation helped." }
+    { word: "conductivity", ipa: "/ˌkɒndʌkˈtɪvəti/", blocks: [["P","con (共同)"],["R","duct (引導)"],["S","ivity (性)"]], meaning: "導電性、導熱性", tag: "Tech", ex: "Thermal conductivity affects heat dissipation.", exZh: "導熱性會影響散熱效果。" },
+    { word: "deduction", ipa: "/dɪˈdʌkʃən/", blocks: [["P","de (向下)"],["R","duc (引導)"],["S","tion (名)"]], meaning: "推論、扣除額", tag: "TOEIC", ex: "Tax deduction rules were updated.", exZh: "稅額扣除規定已更新。" },
+    { word: "introduction", ipa: "/ˌɪntrəˈdʌkʃən/", blocks: [["P","intro (向內)"],["R","duc (引導)"],["S","tion (名)"]], meaning: "引進、介紹、緒論", tag: "Daily", ex: "The introduction of automation helped.", exZh: "引進自動化帶來了很大幫助。" }
   ]},
   { root: "scrib / script", meaning: "寫、刻 (write)", origin: "Latin", words: [
-    { word: "description", ipa: "/dɪˈskrɪpʃən/", blocks: [["P","de (完全)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "描述、說明", tag: "Tech", ex: "Update the alarm description clearly." },
-    { word: "subscription", ipa: "/səbˈskrɪpʃən/", blocks: [["P","sub (在下)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "訂閱、會費", tag: "TOEIC", ex: "Annual subscription saves money." },
-    { word: "prescription", ipa: "/prɪˈskrɪpʃən/", blocks: [["P","pre (預先)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "處方、藥方、規定", tag: "Daily", ex: "Follow the doctor's prescription." }
+    { word: "description", ipa: "/dɪˈskrɪpʃən/", blocks: [["P","de (完全)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "描述、說明", tag: "Tech", ex: "Update the alarm description clearly.", exZh: "清楚更新警報說明。" },
+    { word: "subscription", ipa: "/səbˈskrɪpʃən/", blocks: [["P","sub (在下)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "訂閱、會費", tag: "TOEIC", ex: "Annual subscription saves money.", exZh: "年繳訂閱比較省錢。" },
+    { word: "prescription", ipa: "/prɪˈskrɪpʃən/", blocks: [["P","pre (預先)"],["R","scrip (寫)"],["S","tion (名)"]], meaning: "處方、藥方、規定", tag: "Daily", ex: "Follow the doctor's prescription.", exZh: "遵照醫生的處方用藥。" }
   ]},
   { root: "rupt", meaning: "破、裂 (break)", origin: "Latin", words: [
-    { word: "interruption", ipa: "/ˌɪntəˈrʌpʃən/", blocks: [["P","inter (在中間)"],["R","rupt (破)"],["S","ion (名)"]], meaning: "中斷、打斷", tag: "Tech", ex: "Avoid power interruption during calibration." },
-    { word: "eruption", ipa: "/ɪˈrʌpʃən/", blocks: [["P","e (向外)"],["R","rupt (破)"],["S","ion (名)"]], meaning: "爆發、噴發", tag: "Daily", ex: "Cheers followed the announcement." },
-    { word: "bankruptcy", ipa: "/ˈbæŋkrʌptsi/", blocks: [["R","bank (銀)"],["R","rupt (破)"],["S","cy (狀態)"]], meaning: "破產", tag: "TOEIC", ex: "The firm filed for bankruptcy." }
+    { word: "interruption", ipa: "/ˌɪntəˈrʌpʃən/", blocks: [["P","inter (在中間)"],["R","rupt (破)"],["S","ion (名)"]], meaning: "中斷、打斷", tag: "Tech", ex: "Avoid power interruption during calibration.", exZh: "校準期間避免電源中斷。" },
+    { word: "eruption", ipa: "/ɪˈrʌpʃən/", blocks: [["P","e (向外)"],["R","rupt (破)"],["S","ion (名)"]], meaning: "爆發、噴發", tag: "Daily", ex: "Cheers followed the announcement.", exZh: "消息宣布後現場響起歡呼。" },
+    { word: "bankruptcy", ipa: "/ˈbæŋkrʌptsi/", blocks: [["R","bank (銀)"],["R","rupt (破)"],["S","cy (狀態)"]], meaning: "破產", tag: "TOEIC", ex: "The firm filed for bankruptcy.", exZh: "該公司申請了破產。" }
   ]},
   { root: "fer", meaning: "帶來、承載 (bring, bear)", origin: "Latin", words: [
-    { word: "transferable", ipa: "/trænsˈfɜːrəbl/", blocks: [["P","trans (橫越)"],["R","fer (帶)"],["S","able (可...的)"]], meaning: "可轉移的、可轉讓的", tag: "TOEIC", ex: "Analytical skills are transferable." },
-    { word: "reference", ipa: "/ˈrɛfrəns/", blocks: [["P","re (回)"],["R","fer (帶)"],["S","ence (名)"]], meaning: "參考、依據、推薦信", tag: "Tech", ex: "Use this manual as a reference." },
-    { word: "preferential", ipa: "/ˌprɛfəˈrɛnʃl/", blocks: [["P","pre (在前)"],["R","fer (帶)"],["S","ential (的)"]], meaning: "優惠的、偏愛的", tag: "TOEIC", ex: "Members receive preferential rates." }
+    { word: "transferable", ipa: "/trænsˈfɜːrəbl/", blocks: [["P","trans (橫越)"],["R","fer (帶)"],["S","able (可...的)"]], meaning: "可轉移的、可轉讓的", tag: "TOEIC", ex: "Analytical skills are transferable.", exZh: "分析能力是可以跨領域轉移的。" },
+    { word: "reference", ipa: "/ˈrɛfrəns/", blocks: [["P","re (回)"],["R","fer (帶)"],["S","ence (名)"]], meaning: "參考、依據、推薦信", tag: "Tech", ex: "Use this manual as a reference.", exZh: "將這份手冊作為參考依據。" },
+    { word: "preferential", ipa: "/ˌprɛfəˈrɛnʃl/", blocks: [["P","pre (在前)"],["R","fer (帶)"],["S","ential (的)"]], meaning: "優惠的、偏愛的", tag: "TOEIC", ex: "Members receive preferential rates.", exZh: "會員享有優惠費率。" }
   ]},
   { root: "spir", meaning: "呼吸、氣息 (breathe)", origin: "Latin", words: [
-    { word: "inspiration", ipa: "/ˌɪnspəˈreɪʃən/", blocks: [["P","in (向內)"],["R","spir (氣息)"],["S","ation (名)"]], meaning: "靈感、啟發", tag: "Daily", ex: "A quiet walk brings inspiration." },
-    { word: "expiration", ipa: "/ˌɛkspəˈreɪʃən/", blocks: [["P","ex (向外)"],["R","spir (氣息)"],["S","ation (名)"]], meaning: "到期、期滿、呼氣", tag: "TOEIC", ex: "Check the expiration date first." },
-    { word: "conspiracy", ipa: "/kənˈspɪrəsi/", blocks: [["P","con (共同)"],["R","spir (氣息)"],["S","acy (名)"]], meaning: "陰謀、共謀", tag: "Daily", ex: "It was just a coincidence, not a conspiracy." }
+    { word: "inspiration", ipa: "/ˌɪnspəˈreɪʃən/", blocks: [["P","in (向內)"],["R","spir (氣息)"],["S","ation (名)"]], meaning: "靈感、啟發", tag: "Daily", ex: "A quiet walk brings inspiration.", exZh: "安靜散步能帶來靈感。" },
+    { word: "expiration", ipa: "/ˌɛkspəˈreɪʃən/", blocks: [["P","ex (向外)"],["R","spir (氣息)"],["S","ation (名)"]], meaning: "到期、期滿、呼氣", tag: "TOEIC", ex: "Check the expiration date first.", exZh: "先確認有效期限。" },
+    { word: "conspiracy", ipa: "/kənˈspɪrəsi/", blocks: [["P","con (共同)"],["R","spir (氣息)"],["S","acy (名)"]], meaning: "陰謀、共謀", tag: "Daily", ex: "It was just a coincidence, not a conspiracy.", exZh: "那只是巧合，不是陰謀。" }
   ]},
   { root: "vid / vis", meaning: "看、影像 (see, view)", origin: "Latin", words: [
-    { word: "visibility", ipa: "/ˌvɪzəˈbɪləti/", blocks: [["R","vis (看)"],["S","ibility (性/能見度)"]], meaning: "能見度、透明度、曝光度", tag: "Tech", ex: "Good lighting improves camera visibility." },
-    { word: "revision", ipa: "/rɪˈvɪʒən/", blocks: [["P","re (再)"],["R","vis (看)"],["S","ion (名)"]], meaning: "修訂、校對、版本", tag: "TOEIC", ex: "Save this as revision two." },
-    { word: "supervision", ipa: "/ˌsuːpərˈvɪʒən/", blocks: [["P","super (在上)"],["R","vis (看)"],["S","ion (名)"]], meaning: "監督、指導", tag: "TOEIC", ex: "Work under proper supervision." }
+    { word: "visibility", ipa: "/ˌvɪzəˈbɪləti/", blocks: [["R","vis (看)"],["S","ibility (性/能見度)"]], meaning: "能見度、透明度、曝光度", tag: "Tech", ex: "Good lighting improves camera visibility.", exZh: "良好的照明能提升相機能見度。" },
+    { word: "revision", ipa: "/rɪˈvɪʒən/", blocks: [["P","re (再)"],["R","vis (看)"],["S","ion (名)"]], meaning: "修訂、校對、版本", tag: "TOEIC", ex: "Save this as revision two.", exZh: "將這個存為第二版修訂。" },
+    { word: "supervision", ipa: "/ˌsuːpərˈvɪʒən/", blocks: [["P","super (在上)"],["R","vis (看)"],["S","ion (名)"]], meaning: "監督、指導", tag: "TOEIC", ex: "Work under proper supervision.", exZh: "在適當的監督下進行作業。" }
   ]},
   { root: "voc / vok", meaning: "聲音、呼喚 (voice, call)", origin: "Latin", words: [
-    { word: "vocabulary", ipa: "/vəˈkæbjəlɛri/", blocks: [["R","voc (聲音/詞)"],["S","abulary (名)"]], meaning: "詞彙、字彙量", tag: "Daily", ex: "Build vocabulary through context." },
-    { word: "invocation", ipa: "/ˌɪnvəˈkeɪʃən/", blocks: [["P","in (向內)"],["R","voc (呼喚)"],["S","ation (名)"]], meaning: "呼叫、祈求、援引", tag: "Tech", ex: "Check the script invocation log." },
-    { word: "provocative", ipa: "/prəˈvɒkətɪv/", blocks: [["P","pro (向前)"],["R","voc (呼喚)"],["S","ative (的)"]], meaning: "挑釁的、發人深省的", tag: "Daily", ex: "That was a provocative question." }
+    { word: "vocabulary", ipa: "/vəˈkæbjəlɛri/", blocks: [["R","voc (聲音/詞)"],["S","abulary (名)"]], meaning: "詞彙、字彙量", tag: "Daily", ex: "Build vocabulary through context.", exZh: "透過上下文來累積詞彙。" },
+    { word: "invocation", ipa: "/ˌɪnvəˈkeɪʃən/", blocks: [["P","in (向內)"],["R","voc (呼喚)"],["S","ation (名)"]], meaning: "呼叫、祈求、援引", tag: "Tech", ex: "Check the script invocation log.", exZh: "檢查腳本呼叫紀錄。" },
+    { word: "provocative", ipa: "/prəˈvɒkətɪv/", blocks: [["P","pro (向前)"],["R","voc (呼喚)"],["S","ative (的)"]], meaning: "挑釁的、發人深省的", tag: "Daily", ex: "That was a provocative question.", exZh: "那是個發人深省的問題。" }
   ]},
   { root: "ject", meaning: "投、擲 (throw)", origin: "Latin", words: [
-    { word: "rejection", ipa: "/rɪˈdʒɛkʃən/", blocks: [["P","re (回)"],["R","ject (投)"],["S","ion (名)"]], meaning: "拒絕、退回、剔除", tag: "Tech", ex: "Keep rejection rate below target." },
-    { word: "projection", ipa: "/prəˈdʒɛkʃən/", blocks: [["P","pro (向前)"],["R","ject (投)"],["S","ion (名)"]], meaning: "預測、投影、推算", tag: "TOEIC", ex: "Sales projection looks steady." },
-    { word: "injection", ipa: "/ɪnˈdʒɛkʃən/", blocks: [["P","in (向內)"],["R","ject (投)"],["S","ion (名)"]], meaning: "注入、注射", tag: "Tech", ex: "Gas injection stays constant." }
+    { word: "rejection", ipa: "/rɪˈdʒɛkʃən/", blocks: [["P","re (回)"],["R","ject (投)"],["S","ion (名)"]], meaning: "拒絕、退回、剔除", tag: "Tech", ex: "Keep rejection rate below target.", exZh: "將剔除率控制在目標以下。" },
+    { word: "projection", ipa: "/prəˈdʒɛkʃən/", blocks: [["P","pro (向前)"],["R","ject (投)"],["S","ion (名)"]], meaning: "預測、投影、推算", tag: "TOEIC", ex: "Sales projection looks steady.", exZh: "銷售預測看起來很平穩。" },
+    { word: "injection", ipa: "/ɪnˈdʒɛkʃən/", blocks: [["P","in (向內)"],["R","ject (投)"],["S","ion (名)"]], meaning: "注入、注射", tag: "Tech", ex: "Gas injection stays constant.", exZh: "氣體注入量保持穩定。" }
   ]},
   { root: "pend / pens", meaning: "懸掛、秤重、花費 (hang, weigh)", origin: "Latin", words: [
-    { word: "suspension", ipa: "/səˈspɛnʃən/", blocks: [["P","sus (在下)"],["R","pens (懸)"],["S","ion (名)"]], meaning: "暫停、懸吊、停職", tag: "Tech", ex: "System suspension is temporary." },
-    { word: "compensation", ipa: "/ˌkɒmpənˈseɪʃən/", blocks: [["P","com (完全)"],["R","pens (秤/補償)"],["S","ation (名)"]], meaning: "補償、薪資報酬", tag: "TOEIC", ex: "Compensation includes base and overtime." },
-    { word: "independence", ipa: "/ˌɪndɪˈpɛndəns/", blocks: [["P","in (不)"],["P","de (下)"],["R","pend (懸/靠)"],["S","ence (名)"]], meaning: "獨立、自主", tag: "Daily", ex: "Independence gives you real freedom." }
+    { word: "suspension", ipa: "/səˈspɛnʃən/", blocks: [["P","sus (在下)"],["R","pens (懸)"],["S","ion (名)"]], meaning: "暫停、懸吊、停職", tag: "Tech", ex: "System suspension is temporary.", exZh: "系統暫停只是暫時的。" },
+    { word: "compensation", ipa: "/ˌkɒmpənˈseɪʃən/", blocks: [["P","com (完全)"],["R","pens (秤/補償)"],["S","ation (名)"]], meaning: "補償、薪資報酬", tag: "TOEIC", ex: "Compensation includes base and overtime.", exZh: "薪資報酬包含底薪與加班費。" },
+    { word: "independence", ipa: "/ˌɪndɪˈpɛndəns/", blocks: [["P","in (不)"],["P","de (下)"],["R","pend (懸/靠)"],["S","ence (名)"]], meaning: "獨立、自主", tag: "Daily", ex: "Independence gives you real freedom.", exZh: "獨立能帶來真正的自由。" }
   ]},
   { root: "pos / posit", meaning: "放、放置 (place, put)", origin: "Latin", words: [
-    { word: "disposal", ipa: "/dɪˈspəʊzl/", blocks: [["P","dis (分開)"],["R","pos (放)"],["S","al (名)"]], meaning: "處理、丟棄、支配權", tag: "Tech", ex: "Follow waste disposal rules." },
-    { word: "composition", ipa: "/ˌkɒmpəˈzɪʃən/", blocks: [["P","com (共同)"],["R","posit (放)"],["S","ion (名)"]], meaning: "組成、成分、作曲", tag: "Daily", ex: "Material composition is verified." },
-    { word: "position", ipa: "/pəˈzɪʃən/", blocks: [["R","posit (放)"],["S","ion (名)"]], meaning: "位置、職位、立場", tag: "TOEIC", ex: "Verify the stage position first." }
+    { word: "disposal", ipa: "/dɪˈspəʊzl/", blocks: [["P","dis (分開)"],["R","pos (放)"],["S","al (名)"]], meaning: "處理、丟棄、支配權", tag: "Tech", ex: "Follow waste disposal rules.", exZh: "遵守廢棄物處理規定。" },
+    { word: "composition", ipa: "/ˌkɒmpəˈzɪʃən/", blocks: [["P","com (共同)"],["R","posit (放)"],["S","ion (名)"]], meaning: "組成、成分、作曲", tag: "Daily", ex: "Material composition is verified.", exZh: "材料成分已經過驗證。" },
+    { word: "position", ipa: "/pəˈzɪʃən/", blocks: [["R","posit (放)"],["S","ion (名)"]], meaning: "位置、職位、立場", tag: "TOEIC", ex: "Verify the stage position first.", exZh: "先確認載台位置。" }
   ]},
   { root: "fac / fect / fic", meaning: "做、製造 (make, do)", origin: "Latin", words: [
-    { word: "efficiency", ipa: "/ɪˈfɪʃənsi/", blocks: [["P","ef (出)"],["R","fic (做)"],["S","iency (名)"]], meaning: "效率、效能", tag: "Tech", ex: "Improve equipment efficiency." },
-    { word: "defective", ipa: "/dɪˈfɛktɪv/", blocks: [["P","de (偏離)"],["R","fect (做)"],["S","ive (的)"]], meaning: "有瑕疵的、故障的", tag: "Tech", ex: "Quarantine any defective sample." },
-    { word: "satisfaction", ipa: "/ˌsætɪsˈfækʃən/", blocks: [["R","satis (足)"],["R","fac (做)"],["S","tion (名)"]], meaning: "滿意、滿足", tag: "TOEIC", ex: "Customer satisfaction is vital." }
+    { word: "efficiency", ipa: "/ɪˈfɪʃənsi/", blocks: [["P","ef (出)"],["R","fic (做)"],["S","iency (名)"]], meaning: "效率、效能", tag: "Tech", ex: "Improve equipment efficiency.", exZh: "提升設備效能。" },
+    { word: "defective", ipa: "/dɪˈfɛktɪv/", blocks: [["P","de (偏離)"],["R","fect (做)"],["S","ive (的)"]], meaning: "有瑕疵的、故障的", tag: "Tech", ex: "Quarantine any defective sample.", exZh: "將任何瑕疵樣品隔離。" },
+    { word: "satisfaction", ipa: "/ˌsætɪsˈfækʃən/", blocks: [["R","satis (足)"],["R","fac (做)"],["S","tion (名)"]], meaning: "滿意、滿足", tag: "TOEIC", ex: "Customer satisfaction is vital.", exZh: "客戶滿意度至關重要。" }
   ]},
   { root: "sist", meaning: "站立、支撐 (stand)", origin: "Latin", words: [
-    { word: "persistence", ipa: "/pərˈsɪstəns/", blocks: [["P","per (貫穿)"],["R","sist (站)"],["S","ence (名)"]], meaning: "堅持、毅力、持續", tag: "Daily", ex: "Persistence pays off over time." },
-    { word: "assistance", ipa: "/əˈsɪstəns/", blocks: [["P","as (向)"],["R","sist (站)"],["S","ance (名)"]], meaning: "協助、援助", tag: "TOEIC", ex: "Call if you need assistance." },
-    { word: "resistance", ipa: "/rɪˈzɪstəns/", blocks: [["P","re (反)"],["R","sist (站)"],["S","ance (名)"]], meaning: "阻力、電阻、抗拒", tag: "Tech", ex: "Heat resistance meets spec." }
+    { word: "persistence", ipa: "/pərˈsɪstəns/", blocks: [["P","per (貫穿)"],["R","sist (站)"],["S","ence (名)"]], meaning: "堅持、毅力、持續", tag: "Daily", ex: "Persistence pays off over time.", exZh: "堅持隨著時間會得到回報。" },
+    { word: "assistance", ipa: "/əˈsɪstəns/", blocks: [["P","as (向)"],["R","sist (站)"],["S","ance (名)"]], meaning: "協助、援助", tag: "TOEIC", ex: "Call if you need assistance.", exZh: "如果需要協助請隨時聯繫。" },
+    { word: "resistance", ipa: "/rɪˈzɪstəns/", blocks: [["P","re (反)"],["R","sist (站)"],["S","ance (名)"]], meaning: "阻力、電阻、抗拒", tag: "Tech", ex: "Heat resistance meets spec.", exZh: "耐熱性符合規格。" }
   ]},
   { root: "ag / act", meaning: "行動、做 (do, drive)", origin: "Latin", words: [
-    { word: "activation", ipa: "/ˌæktɪˈveɪʃən/", blocks: [["R","act (行動)"],["S","ivation (名)"]], meaning: "啟動、啟用、活化", tag: "Tech", ex: "Activation succeeded without error." },
-    { word: "transaction", ipa: "/trænˈzækʃən/", blocks: [["P","trans (橫越)"],["R","act (行動)"],["S","ion (名)"]], meaning: "交易、業務", tag: "TOEIC", ex: "Review each transaction carefully." },
-    { word: "reaction", ipa: "/riˈækʃən/", blocks: [["P","re (反)"],["R","act (行動)"],["S","ion (名)"]], meaning: "反應、化學反應", tag: "Tech", ex: "System reaction time is fast." }
+    { word: "activation", ipa: "/ˌæktɪˈveɪʃən/", blocks: [["R","act (行動)"],["S","ivation (名)"]], meaning: "啟動、啟用、活化", tag: "Tech", ex: "Activation succeeded without error.", exZh: "啟動成功，沒有錯誤。" },
+    { word: "transaction", ipa: "/trænˈzækʃən/", blocks: [["P","trans (橫越)"],["R","act (行動)"],["S","ion (名)"]], meaning: "交易、業務", tag: "TOEIC", ex: "Review each transaction carefully.", exZh: "仔細審核每一筆交易。" },
+    { word: "reaction", ipa: "/riˈækʃən/", blocks: [["P","re (反)"],["R","act (行動)"],["S","ion (名)"]], meaning: "反應、化學反應", tag: "Tech", ex: "System reaction time is fast.", exZh: "系統反應時間很快。" }
   ]},
   { root: "cap / cept / ceive", meaning: "拿、抓、接受 (take, seize)", origin: "Latin", words: [
-    { word: "capacity", ipa: "/kəˈpæsəti/", blocks: [["R","capac (容納)"],["S","ity (名)"]], meaning: "容量、產能、能力", tag: "TOEIC", ex: "Production capacity is high." },
-    { word: "interception", ipa: "/ˌɪntərˈsɛpʃən/", blocks: [["P","inter (在中間)"],["R","cept (抓)"],["S","ion (名)"]], meaning: "攔截、截取", tag: "Daily", ex: "Early interception prevents loss." },
-    { word: "perception", ipa: "/pərˈsɛpʃən/", blocks: [["P","per (完全)"],["R","cep (拿)"],["S","tion (名)"]], meaning: "察覺、認知、觀感", tag: "TOEIC", ex: "Public perception shifts gradually." }
+    { word: "capacity", ipa: "/kəˈpæsəti/", blocks: [["R","capac (容納)"],["S","ity (名)"]], meaning: "容量、產能、能力", tag: "TOEIC", ex: "Production capacity is high.", exZh: "產能很高。" },
+    { word: "interception", ipa: "/ˌɪntərˈsɛpʃən/", blocks: [["P","inter (在中間)"],["R","cept (抓)"],["S","ion (名)"]], meaning: "攔截、截取", tag: "Daily", ex: "Early interception prevents loss.", exZh: "及早攔截能避免損失。" },
+    { word: "perception", ipa: "/pərˈsɛpʃən/", blocks: [["P","per (完全)"],["R","cep (拿)"],["S","tion (名)"]], meaning: "察覺、認知、觀感", tag: "TOEIC", ex: "Public perception shifts gradually.", exZh: "大眾觀感是逐漸轉變的。" }
   ]},
   { root: "ced / cess", meaning: "走、讓步 (go, yield)", origin: "Latin", words: [
-    { word: "excessive", ipa: "/ɪkˈsɛsɪv/", blocks: [["P","ex (超出)"],["R","cess (走)"],["S","ive (過度的)"]], meaning: "過度的、過分的", tag: "Tech", ex: "Avoid excessive vibration or heat." },
-    { word: "processor", ipa: "/ˈprɒsɛsər/", blocks: [["P","pro (向前)"],["R","cess (走)"],["S","or (物/人)"]], meaning: "處理器、加工者", tag: "Tech", ex: "The processor handles data fast." },
-    { word: "accessibility", ipa: "/əkˌsɛsəˈbɪləti/", blocks: [["P","ac (向)"],["R","cess (走)"],["S","ibility (性)"]], meaning: "可及性、無障礙、易取得", tag: "TOEIC", ex: "Data accessibility is improved." }
+    { word: "excessive", ipa: "/ɪkˈsɛsɪv/", blocks: [["P","ex (超出)"],["R","cess (走)"],["S","ive (過度的)"]], meaning: "過度的、過分的", tag: "Tech", ex: "Avoid excessive vibration or heat.", exZh: "避免過度震動或過熱。" },
+    { word: "processor", ipa: "/ˈprɒsɛsər/", blocks: [["P","pro (向前)"],["R","cess (走)"],["S","or (物/人)"]], meaning: "處理器、加工者", tag: "Tech", ex: "The processor handles data fast.", exZh: "處理器處理資料的速度很快。" },
+    { word: "accessibility", ipa: "/əkˌsɛsəˈbɪləti/", blocks: [["P","ac (向)"],["R","cess (走)"],["S","ibility (性)"]], meaning: "可及性、無障礙、易取得", tag: "TOEIC", ex: "Data accessibility is improved.", exZh: "資料的易取得性提升了。" }
   ]},
   { root: "cid / cis", meaning: "切、剪 (cut)", origin: "Latin", words: [
-    { word: "precision", ipa: "/prɪˈsɪʒən/", blocks: [["P","pre (在前)"],["R","cis (切)"],["S","ion (名)"]], meaning: "精確、精密、精準度", tag: "Tech", ex: "High precision is required here." },
-    { word: "decision", ipa: "/dɪˈsɪʒən/", blocks: [["P","de (定)"],["R","cis (切)"],["S","ion (名)"]], meaning: "決定、決策", tag: "TOEIC", ex: "Make a calm decision." },
-    { word: "incisive", ipa: "/ɪnˈsaɪsɪv/", blocks: [["P","in (向內)"],["R","cis (切)"],["S","ive (尖銳的)"]], meaning: "敏銳的、一針見血的", tag: "Daily", ex: "Her analysis is incisive." }
+    { word: "precision", ipa: "/prɪˈsɪʒən/", blocks: [["P","pre (在前)"],["R","cis (切)"],["S","ion (名)"]], meaning: "精確、精密、精準度", tag: "Tech", ex: "High precision is required here.", exZh: "這裡需要高精準度。" },
+    { word: "decision", ipa: "/dɪˈsɪʒən/", blocks: [["P","de (定)"],["R","cis (切)"],["S","ion (名)"]], meaning: "決定、決策", tag: "TOEIC", ex: "Make a calm decision.", exZh: "冷靜地做出決定。" },
+    { word: "incisive", ipa: "/ɪnˈsaɪsɪv/", blocks: [["P","in (向內)"],["R","cis (切)"],["S","ive (尖銳的)"]], meaning: "敏銳的、一針見血的", tag: "Daily", ex: "Her analysis is incisive.", exZh: "她的分析一針見血。" }
   ]},
   { root: "clud / clus", meaning: "關閉、封閉 (close, shut)", origin: "Latin", words: [
-    { word: "conclusion", ipa: "/kənˈkluːʒən/", blocks: [["P","con (完全)"],["R","clus (關)"],["S","ion (名)"]], meaning: "結論、結束", tag: "TOEIC", ex: "Draw a conclusion from facts." },
-    { word: "exclusion", ipa: "/ɪkˈskluːʒən/", blocks: [["P","ex (向外)"],["R","clus (關)"],["S","ion (名)"]], meaning: "排除、排斥", tag: "TOEIC", ex: "Exclusion criteria are listed." },
-    { word: "exclusive", ipa: "/ɪkˈskluːsɪv/", blocks: [["P","ex (向外)"],["R","clus (關)"],["S","ive (獨有的)"]], meaning: "獨家的、排外的、專屬的", tag: "TOEIC", ex: "This offer is exclusive." }
+    { word: "conclusion", ipa: "/kənˈkluːʒən/", blocks: [["P","con (完全)"],["R","clus (關)"],["S","ion (名)"]], meaning: "結論、結束", tag: "TOEIC", ex: "Draw a conclusion from facts.", exZh: "根據事實下結論。" },
+    { word: "exclusion", ipa: "/ɪkˈskluːʒən/", blocks: [["P","ex (向外)"],["R","clus (關)"],["S","ion (名)"]], meaning: "排除、排斥", tag: "TOEIC", ex: "Exclusion criteria are listed.", exZh: "排除條件已列出。" },
+    { word: "exclusive", ipa: "/ɪkˈskluːsɪv/", blocks: [["P","ex (向外)"],["R","clus (關)"],["S","ive (獨有的)"]], meaning: "獨家的、排外的、專屬的", tag: "TOEIC", ex: "This offer is exclusive.", exZh: "這是獨家優惠。" }
   ]},
   { root: "cord", meaning: "心 (heart)", origin: "Latin", words: [
-    { word: "recording", ipa: "/rɪˈkɔːrdɪŋ/", blocks: [["P","re (再)"],["R","cord (心/記)"],["S","ing (名)"]], meaning: "錄音、錄影、記錄", tag: "Daily", ex: "Listen to the vocal recording." },
-    { word: "accordance", ipa: "/əˈkɔːrdəns/", blocks: [["P","ac (向)"],["R","cord (心)"],["S","ance (名)"]], meaning: "一致、符合", tag: "TOEIC", ex: "In accordance with SOP." },
-    { word: "cordial", ipa: "/ˈkɔːrdʒəl/", blocks: [["R","cord (心)"],["S","ial (的)"]], meaning: "熱誠的、友善的", tag: "Daily", ex: "They gave a cordial welcome." }
+    { word: "recording", ipa: "/rɪˈkɔːrdɪŋ/", blocks: [["P","re (再)"],["R","cord (心/記)"],["S","ing (名)"]], meaning: "錄音、錄影、記錄", tag: "Daily", ex: "Listen to the vocal recording.", exZh: "聽聽看這段人聲錄音。" },
+    { word: "accordance", ipa: "/əˈkɔːrdəns/", blocks: [["P","ac (向)"],["R","cord (心)"],["S","ance (名)"]], meaning: "一致、符合", tag: "TOEIC", ex: "In accordance with SOP.", exZh: "依照標準作業程序（SOP）。" },
+    { word: "cordial", ipa: "/ˈkɔːrdʒəl/", blocks: [["R","cord (心)"],["S","ial (的)"]], meaning: "熱誠的、友善的", tag: "Daily", ex: "They gave a cordial welcome.", exZh: "他們給予熱誠的歡迎。" }
   ]},
   { root: "cred", meaning: "相信 (believe, trust)", origin: "Latin", words: [
-    { word: "credibility", ipa: "/ˌkrɛdəˈbɪləti/", blocks: [["R","cred (相信)"],["S","ibility (性)"]], meaning: "可信度、公信力", tag: "TOEIC", ex: "Accuracy builds credibility." },
-    { word: "incredibly", ipa: "/ɪnˈkrɛdəbli/", blocks: [["P","in (不)"],["R","cred (相信)"],["S","ibly (副詞)"]], meaning: "難以置信地、極為", tag: "Daily", ex: "It is incredibly clear." },
-    { word: "credential", ipa: "/krɪˈdɛnʃl/", blocks: [["R","cred (相信)"],["S","ential (憑證/名)"]], meaning: "證書、資格、憑證", tag: "TOEIC", ex: "Verify login credentials." }
+    { word: "credibility", ipa: "/ˌkrɛdəˈbɪləti/", blocks: [["R","cred (相信)"],["S","ibility (性)"]], meaning: "可信度、公信力", tag: "TOEIC", ex: "Accuracy builds credibility.", exZh: "準確度能建立公信力。" },
+    { word: "incredibly", ipa: "/ɪnˈkrɛdəbli/", blocks: [["P","in (不)"],["R","cred (相信)"],["S","ibly (副詞)"]], meaning: "難以置信地、極為", tag: "Daily", ex: "It is incredibly clear.", exZh: "這清楚得難以置信。" },
+    { word: "credential", ipa: "/krɪˈdɛnʃl/", blocks: [["R","cred (相信)"],["S","ential (憑證/名)"]], meaning: "證書、資格、憑證", tag: "TOEIC", ex: "Verify login credentials.", exZh: "驗證登入憑證。" }
   ]},
   { root: "cur / curr", meaning: "跑、流動 (run, flow)", origin: "Latin", words: [
-    { word: "currently", ipa: "/ˈkɜːrəntli/", blocks: [["R","curr (跑/流)"],["S","ently (目前地)"]], meaning: "目前、現今", tag: "TOEIC", ex: "The line is currently running." },
-    { word: "occurrence", ipa: "/əˈkɜːrəns/", blocks: [["P","oc (向)"],["R","curr (跑)"],["S","ence (名)"]], meaning: "發生、事件", tag: "Tech", ex: "Log every occurrence of alarm." },
-    { word: "recurrent", ipa: "/rɪˈkɜːrənt/", blocks: [["P","re (再)"],["R","curr (跑)"],["S","ent (的)"]], meaning: "反覆發作的、週期性的", tag: "Tech", ex: "Fix the recurrent issue." }
+    { word: "currently", ipa: "/ˈkɜːrəntli/", blocks: [["R","curr (跑/流)"],["S","ently (目前地)"]], meaning: "目前、現今", tag: "TOEIC", ex: "The line is currently running.", exZh: "產線目前正在運轉中。" },
+    { word: "occurrence", ipa: "/əˈkɜːrəns/", blocks: [["P","oc (向)"],["R","curr (跑)"],["S","ence (名)"]], meaning: "發生、事件", tag: "Tech", ex: "Log every occurrence of alarm.", exZh: "記錄每一次警報發生。" },
+    { word: "recurrent", ipa: "/rɪˈkɜːrənt/", blocks: [["P","re (再)"],["R","curr (跑)"],["S","ent (的)"]], meaning: "反覆發作的、週期性的", tag: "Tech", ex: "Fix the recurrent issue.", exZh: "徹底解決反覆發生的問題。" }
   ]},
   { root: "dic / dict", meaning: "說、宣告 (say, speak)", origin: "Latin", words: [
-    { word: "prediction", ipa: "/prɪˈdɪkʃən/", blocks: [["P","pre (預先)"],["R","dict (說)"],["S","ion (名)"]], meaning: "預測、預報", tag: "TOEIC", ex: "Prediction matches the trend." },
-    { word: "indication", ipa: "/ˌɪndɪˈkeɪʃən/", blocks: [["P","in (向內)"],["R","dic (說/指)"],["S","ation (名)"]], meaning: "跡象、顯示、指示", tag: "Tech", ex: "No indication of fault found." },
-    { word: "contradiction", ipa: "/ˌkɒntrəˈdɪkʃən/", blocks: [["P","contra (反)"],["R","dict (說)"],["S","ion (名)"]], meaning: "矛盾、反駁", tag: "Daily", ex: "There is a contradiction here." }
+    { word: "prediction", ipa: "/prɪˈdɪkʃən/", blocks: [["P","pre (預先)"],["R","dict (說)"],["S","ion (名)"]], meaning: "預測、預報", tag: "TOEIC", ex: "Prediction matches the trend.", exZh: "預測結果與趨勢一致。" },
+    { word: "indication", ipa: "/ˌɪndɪˈkeɪʃən/", blocks: [["P","in (向內)"],["R","dic (說/指)"],["S","ation (名)"]], meaning: "跡象、顯示、指示", tag: "Tech", ex: "No indication of fault found.", exZh: "未發現故障跡象。" },
+    { word: "contradiction", ipa: "/ˌkɒntrəˈdɪkʃən/", blocks: [["P","contra (反)"],["R","dict (說)"],["S","ion (名)"]], meaning: "矛盾、反駁", tag: "Daily", ex: "There is a contradiction here.", exZh: "這裡存在矛盾之處。" }
   ]},
   { root: "equ", meaning: "相等、平均 (equal)", origin: "Latin", words: [
-    { word: "equality", ipa: "/ɪˈkwɒləti/", blocks: [["R","equal (相等)"],["S","ity (名)"]], meaning: "平等、相等", tag: "Daily", ex: "Equal treatment builds trust." },
-    { word: "adequately", ipa: "/ˈædɪkwətli/", blocks: [["P","ad (向)"],["R","equ (相等)"],["S","ately (適當地)"]], meaning: "足夠地、適當地", tag: "Tech", ex: "Cool the module adequately." },
-    { word: "equivalence", ipa: "/ɪˈkwɪvələns/", blocks: [["P","equi (相等)"],["R","val (價值)"],["S","ence (名)"]], meaning: "等價、相等性", tag: "Tech", ex: "Check functional equivalence." }
+    { word: "equality", ipa: "/ɪˈkwɒləti/", blocks: [["R","equal (相等)"],["S","ity (名)"]], meaning: "平等、相等", tag: "Daily", ex: "Equal treatment builds trust.", exZh: "平等待人能建立信任。" },
+    { word: "adequately", ipa: "/ˈædɪkwətli/", blocks: [["P","ad (向)"],["R","equ (相等)"],["S","ately (適當地)"]], meaning: "足夠地、適當地", tag: "Tech", ex: "Cool the module adequately.", exZh: "讓模組獲得足夠的散熱冷卻。" },
+    { word: "equivalence", ipa: "/ɪˈkwɪvələns/", blocks: [["P","equi (相等)"],["R","val (價值)"],["S","ence (名)"]], meaning: "等價、相等性", tag: "Tech", ex: "Check functional equivalence.", exZh: "確認功能是否等價。" }
   ]},
   { root: "fin", meaning: "結束、邊界 (end, limit)", origin: "Latin", words: [
-    { word: "definition", ipa: "/ˌdɛfəˈnɪʃən/", blocks: [["P","de (明確)"],["R","fin (界限)"],["S","ition (名)"]], meaning: "定義、清晰度", tag: "Tech", ex: "High definition improves inspection." },
-    { word: "finalization", ipa: "/ˌfaɪnəlaɪˈzeɪʃən/", blocks: [["R","fin (結束)"],["S","alization (名)"]], meaning: "定案、完成", tag: "TOEIC", ex: "Finalization is set for Friday." },
-    { word: "refinement", ipa: "/rɪˈfaɪnmənt/", blocks: [["P","re (再)"],["R","fin (精煉)"],["S","ement (名)"]], meaning: "改進、精煉、提純", tag: "Tech", ex: "Parameter refinement worked well." }
+    { word: "definition", ipa: "/ˌdɛfəˈnɪʃən/", blocks: [["P","de (明確)"],["R","fin (界限)"],["S","ition (名)"]], meaning: "定義、清晰度", tag: "Tech", ex: "High definition improves inspection.", exZh: "高解析度能提升檢測品質。" },
+    { word: "finalization", ipa: "/ˌfaɪnəlaɪˈzeɪʃən/", blocks: [["R","fin (結束)"],["S","alization (名)"]], meaning: "定案、完成", tag: "TOEIC", ex: "Finalization is set for Friday.", exZh: "最終定案排在星期五。" },
+    { word: "refinement", ipa: "/rɪˈfaɪnmənt/", blocks: [["P","re (再)"],["R","fin (精煉)"],["S","ement (名)"]], meaning: "改進、精煉、提純", tag: "Tech", ex: "Parameter refinement worked well.", exZh: "參數微調效果很好。" }
   ]},
   { root: "flu / flux", meaning: "流、流動 (flow)", origin: "Latin", words: [
-    { word: "fluctuation", ipa: "/ˌflʌktʃuˈeɪʃən/", blocks: [["R","fluctu (流)"],["S","ation (名)"]], meaning: "波動、漲跌", tag: "TOEIC", ex: "Voltage fluctuation is minor." },
-    { word: "fluency", ipa: "/ˈfluːənsi/", blocks: [["R","flu (流)"],["S","ency (名)"]], meaning: "流利、流暢度", tag: "Daily", ex: "Speaking fluency grows daily." },
-    { word: "superfluous", ipa: "/suːˈpɜːrfluəs/", blocks: [["P","super (過度)"],["R","flu (流)"],["S","ous (的)"]], meaning: "多餘的、過剩的", tag: "Daily", ex: "Remove superfluous steps." }
+    { word: "fluctuation", ipa: "/ˌflʌktʃuˈeɪʃən/", blocks: [["R","fluctu (流)"],["S","ation (名)"]], meaning: "波動、漲跌", tag: "TOEIC", ex: "Voltage fluctuation is minor.", exZh: "電壓波動很輕微。" },
+    { word: "fluency", ipa: "/ˈfluːənsi/", blocks: [["R","flu (流)"],["S","ency (名)"]], meaning: "流利、流暢度", tag: "Daily", ex: "Speaking fluency grows daily.", exZh: "口說流暢度會每天提升。" },
+    { word: "superfluous", ipa: "/suːˈpɜːrfluəs/", blocks: [["P","super (過度)"],["R","flu (流)"],["S","ous (的)"]], meaning: "多餘的、過剩的", tag: "Daily", ex: "Remove superfluous steps.", exZh: "移除多餘的步驟。" }
   ]},
   { root: "form", meaning: "形狀、塑造 (shape)", origin: "Latin", words: [
-    { word: "transformation", ipa: "/ˌtrænsfərˈmeɪʃən/", blocks: [["P","trans (轉變)"],["R","form (形狀)"],["S","ation (名)"]], meaning: "轉變、改造、轉型", tag: "TOEIC", ex: "Digital transformation continues." },
-    { word: "uniformity", ipa: "/ˌjuːnɪˈfɔːrməti/", blocks: [["P","uni (單一)"],["R","form (形狀)"],["S","ity (名)"]], meaning: "均勻性、一致性", tag: "Tech", ex: "Thickness uniformity is critical." },
-    { word: "information", ipa: "/ˌɪnfərˈmeɪʃən/", blocks: [["P","in (向內)"],["R","form (形狀)"],["S","ation (名)"]], meaning: "資訊、情報", tag: "TOEIC", ex: "Verify information before acting." }
+    { word: "transformation", ipa: "/ˌtrænsfərˈmeɪʃən/", blocks: [["P","trans (轉變)"],["R","form (形狀)"],["S","ation (名)"]], meaning: "轉變、改造、轉型", tag: "TOEIC", ex: "Digital transformation continues.", exZh: "數位轉型持續進行中。" },
+    { word: "uniformity", ipa: "/ˌjuːnɪˈfɔːrməti/", blocks: [["P","uni (單一)"],["R","form (形狀)"],["S","ity (名)"]], meaning: "均勻性、一致性", tag: "Tech", ex: "Thickness uniformity is critical.", exZh: "厚度均勻性非常關鍵。" },
+    { word: "information", ipa: "/ˌɪnfərˈmeɪʃən/", blocks: [["P","in (向內)"],["R","form (形狀)"],["S","ation (名)"]], meaning: "資訊、情報", tag: "TOEIC", ex: "Verify information before acting.", exZh: "行動前先核實資訊。" }
   ]},
   { root: "grad / gress", meaning: "步、走、等級 (step, go)", origin: "Latin", words: [
-    { word: "progression", ipa: "/prəˈɡrɛʃən/", blocks: [["P","pro (向前)"],["R","gress (走)"],["S","ion (名)"]], meaning: "進展、演進、級數", tag: "Daily", ex: "Steady progression is encouraging." },
-    { word: "gradual", ipa: "/ˈɡrædʒuəl/", blocks: [["R","grad (步/級)"],["S","ual (的)"]], meaning: "逐漸的、循序漸進的", tag: "Daily", ex: "Improvement is gradual." },
-    { word: "regression", ipa: "/rɪˈɡrɛʃən/", blocks: [["P","re (向後)"],["R","gress (走)"],["S","ion (名)"]], meaning: "退步、倒退、迴歸", tag: "Tech", ex: "Run a regression check after edit." }
+    { word: "progression", ipa: "/prəˈɡrɛʃən/", blocks: [["P","pro (向前)"],["R","gress (走)"],["S","ion (名)"]], meaning: "進展、演進、級數", tag: "Daily", ex: "Steady progression is encouraging.", exZh: "穩定的進展令人鼓舞。" },
+    { word: "gradual", ipa: "/ˈɡrædʒuəl/", blocks: [["R","grad (步/級)"],["S","ual (的)"]], meaning: "逐漸的、循序漸進的", tag: "Daily", ex: "Improvement is gradual.", exZh: "進步是循序漸進的。" },
+    { word: "regression", ipa: "/rɪˈɡrɛʃən/", blocks: [["P","re (向後)"],["R","gress (走)"],["S","ion (名)"]], meaning: "退步、倒退、迴歸", tag: "Tech", ex: "Run a regression check after edit.", exZh: "修改後執行迴歸檢查。" }
   ]},
   { root: "graph / gram", meaning: "寫、畫、圖表 (write, draw)", origin: "Greek", words: [
-    { word: "graphical", ipa: "/ˈɡræfɪkl/", blocks: [["R","graph (畫)"],["S","ical (的)"]], meaning: "圖表的、繪圖的", tag: "Tech", ex: "Use a graphical view for trends." },
-    { word: "biography", ipa: "/baɪˈɒɡrəfi/", blocks: [["R","bio (生命)"],["R","graph (寫)"],["S","y (名)"]], meaning: "傳記", tag: "Daily", ex: "I read a biography on好讀." },
-    { word: "programmatic", ipa: "/ˌprəʊɡrəˈmætɪk/", blocks: [["P","pro (向前)"],["R","gram (寫)"],["S","matic (的)"]], meaning: "程式化的、計畫性的", tag: "Tech", ex: "Use a programmatic approach." }
+    { word: "graphical", ipa: "/ˈɡræfɪkl/", blocks: [["R","graph (畫)"],["S","ical (的)"]], meaning: "圖表的、繪圖的", tag: "Tech", ex: "Use a graphical view for trends.", exZh: "用圖表檢視來觀察趨勢。" },
+    { word: "biography", ipa: "/baɪˈɒɡrəfi/", blocks: [["R","bio (生命)"],["R","graph (寫)"],["S","y (名)"]], meaning: "傳記", tag: "Daily", ex: "I read a biography on好讀.", exZh: "我在好讀上看了一本傳記。" },
+    { word: "programmatic", ipa: "/ˌprəʊɡrəˈmætɪk/", blocks: [["P","pro (向前)"],["R","gram (寫)"],["S","matic (的)"]], meaning: "程式化的、計畫性的", tag: "Tech", ex: "Use a programmatic approach.", exZh: "採用程式化的方法處理。" }
   ]},
   { root: "greg", meaning: "群體 (flock, group)", origin: "Latin", words: [
-    { word: "aggregation", ipa: "/ˌæɡrɪˈɡeɪʃən/", blocks: [["P","ag (向)"],["R","greg (群)"],["S","ation (名)"]], meaning: "聚集、總計", tag: "TOEIC", ex: "Data aggregation runs hourly." },
-    { word: "segregation", ipa: "/ˌsɛɡrɪˈɡeɪʃən/", blocks: [["P","se (分開)"],["R","greg (群)"],["S","ation (名)"]], meaning: "隔離、區分", tag: "Tech", ex: "Keep defect segregation clear." },
-    { word: "congregation", ipa: "/ˌkɒŋɡrɪˈɡeɪʃən/", blocks: [["P","con (共同)"],["R","greg (群)"],["S","ation (名)"]], meaning: "集會、會眾", tag: "Daily", ex: "A crowd gathered outside." }
+    { word: "aggregation", ipa: "/ˌæɡrɪˈɡeɪʃən/", blocks: [["P","ag (向)"],["R","greg (群)"],["S","ation (名)"]], meaning: "聚集、總計", tag: "TOEIC", ex: "Data aggregation runs hourly.", exZh: "資料彙整每小時執行一次。" },
+    { word: "segregation", ipa: "/ˌsɛɡrɪˈɡeɪʃən/", blocks: [["P","se (分開)"],["R","greg (群)"],["S","ation (名)"]], meaning: "隔離、區分", tag: "Tech", ex: "Keep defect segregation clear.", exZh: "確保不良品分類隔離清楚。" },
+    { word: "congregation", ipa: "/ˌkɒŋɡrɪˈɡeɪʃən/", blocks: [["P","con (共同)"],["R","greg (群)"],["S","ation (名)"]], meaning: "集會、會眾", tag: "Daily", ex: "A crowd gathered outside.", exZh: "一群人在外面聚集。" }
   ]},
   { root: "habit / hibit", meaning: "擁有、居住、持有 (have, hold)", origin: "Latin", words: [
-    { word: "inhibition", ipa: "/ˌɪnhɪˈbɪʃən/", blocks: [["P","in (阻)"],["R","hibit (持有)"],["S","ion (名)"]], meaning: "抑制、壓抑、拘束", tag: "Daily", ex: "Sing without inhibition." },
-    { word: "exhibition", ipa: "/ˌɛksɪˈbɪʃən/", blocks: [["P","ex (向外)"],["R","hibit (持有)"],["S","ion (名)"]], meaning: "展覽、展示", tag: "TOEIC", ex: "The exhibition opens next month." },
-    { word: "inhabitant", ipa: "/ɪnˈhæbɪtənt/", blocks: [["P","in (在內)"],["R","habit (居住)"],["S","ant (人)"]], meaning: "居民、棲息者", tag: "Daily", ex: "Local inhabitants know the area." }
+    { word: "inhibition", ipa: "/ˌɪnhɪˈbɪʃən/", blocks: [["P","in (阻)"],["R","hibit (持有)"],["S","ion (名)"]], meaning: "抑制、壓抑、拘束", tag: "Daily", ex: "Sing without inhibition.", exZh: "放開拘束盡情唱出來。" },
+    { word: "exhibition", ipa: "/ˌɛksɪˈbɪʃən/", blocks: [["P","ex (向外)"],["R","hibit (持有)"],["S","ion (名)"]], meaning: "展覽、展示", tag: "TOEIC", ex: "The exhibition opens next month.", exZh: "這場展覽下個月開幕。" },
+    { word: "inhabitant", ipa: "/ɪnˈhæbɪtənt/", blocks: [["P","in (在內)"],["R","habit (居住)"],["S","ant (人)"]], meaning: "居民、棲息者", tag: "Daily", ex: "Local inhabitants know the area.", exZh: "當地居民很熟悉這一帶。" }
   ]},
   { root: "join / junct", meaning: "連接、結合 (join)", origin: "Latin", words: [
-    { word: "conjunction", ipa: "/kənˈdʒʌŋkʃən/", blocks: [["P","con (共同)"],["R","junct (連接)"],["S","ion (名)"]], meaning: "連接詞、結合", tag: "Daily", ex: "Join clauses with conjunctions." },
-    { word: "disjointed", ipa: "/dɪsˈdʒɔɪntɪd/", blocks: [["P","dis (分開)"],["R","join (連接)"],["S","ted (的)"]], meaning: "脫節的、零散的", tag: "Daily", ex: "Avoid disjointed notes." },
-    { word: "adjunct", ipa: "/ˈædʒʌŋkt/", blocks: [["P","ad (附)"],["R","junct (連接)"]], meaning: "附加物、兼任的、輔助的", tag: "TOEIC", ex: "A helpful adjunct to the tool." }
+    { word: "conjunction", ipa: "/kənˈdʒʌŋkʃən/", blocks: [["P","con (共同)"],["R","junct (連接)"],["S","ion (名)"]], meaning: "連接詞、結合", tag: "Daily", ex: "Join clauses with conjunctions.", exZh: "用連接詞把子句接起來。" },
+    { word: "disjointed", ipa: "/dɪsˈdʒɔɪntɪd/", blocks: [["P","dis (分開)"],["R","join (連接)"],["S","ted (的)"]], meaning: "脫節的、零散的", tag: "Daily", ex: "Avoid disjointed notes.", exZh: "避免寫出零散脫節的筆記。" },
+    { word: "adjunct", ipa: "/ˈædʒʌŋkt/", blocks: [["P","ad (附)"],["R","junct (連接)"]], meaning: "附加物、兼任的、輔助的", tag: "TOEIC", ex: "A helpful adjunct to the tool.", exZh: "這個工具很實用的輔助功能。" }
   ]},
   { root: "lect / leg", meaning: "挑選、收集、讀 (choose, gather, read)", origin: "Latin", words: [
-    { word: "selection", ipa: "/sɪˈlɛkʃən/", blocks: [["P","se (挑)"],["R","lec (選)"],["S","tion (名)"]], meaning: "選擇、挑選、精選集", tag: "Tech", ex: "Confirm recipe selection first." },
-    { word: "eligibility", ipa: "/ˌɛlɪdʒəˈbɪləti/", blocks: [["R","elig (挑選)"],["S","ibility (資格)"]], meaning: "資格、合適性", tag: "TOEIC", ex: "Check eligibility requirements." },
-    { word: "collection", ipa: "/kəˈlɛkʃən/", blocks: [["P","col (共同)"],["R","lec (收集)"],["S","tion (名)"]], meaning: "收集、收藏品", tag: "Daily", ex: "A growing vocabulary collection." }
+    { word: "selection", ipa: "/sɪˈlɛkʃən/", blocks: [["P","se (挑)"],["R","lec (選)"],["S","tion (名)"]], meaning: "選擇、挑選、精選集", tag: "Tech", ex: "Confirm recipe selection first.", exZh: "先確認配方選擇是否正確。" },
+    { word: "eligibility", ipa: "/ˌɛlɪdʒəˈbɪləti/", blocks: [["R","elig (挑選)"],["S","ibility (資格)"]], meaning: "資格、合適性", tag: "TOEIC", ex: "Check eligibility requirements.", exZh: "確認申請資格條件。" },
+    { word: "collection", ipa: "/kəˈlɛkʃən/", blocks: [["P","col (共同)"],["R","lec (收集)"],["S","tion (名)"]], meaning: "收集、收藏品", tag: "Daily", ex: "A growing vocabulary collection.", exZh: "一份持續擴充的單字收藏。" }
   ]},
   { root: "log / logue", meaning: "詞、言論、邏輯 (word, speech, reason)", origin: "Greek", words: [
-    { word: "logical", ipa: "/ˈlɒdʒɪkl/", blocks: [["R","log (邏輯)"],["S","ical (的)"]], meaning: "合乎邏輯的、合理的", tag: "Tech", ex: "Follow a logical sequence." },
-    { word: "monologue", ipa: "/ˈmɒnəlɒɡ/", blocks: [["P","mono (單一)"],["R","logue (言論)"]], meaning: "獨白、長篇演說", tag: "Daily", ex: "Keep explanations brief, not a monologue." },
-    { word: "apologetic", ipa: "/əˌpɒləˈdʒɛtɪk/", blocks: [["P","apo (辯解)"],["R","log (言論)"],["S","etic (的)"]], meaning: "道歉的、愧疚的", tag: "Daily", ex: "He sounded apologetic for being late." }
+    { word: "logical", ipa: "/ˈlɒdʒɪkl/", blocks: [["R","log (邏輯)"],["S","ical (的)"]], meaning: "合乎邏輯的、合理的", tag: "Tech", ex: "Follow a logical sequence.", exZh: "依照合乎邏輯的順序排查。" },
+    { word: "monologue", ipa: "/ˈmɒnəlɒɡ/", blocks: [["P","mono (單一)"],["R","logue (言論)"]], meaning: "獨白、長篇演說", tag: "Daily", ex: "Keep explanations brief, not a monologue.", exZh: "說明保持簡潔，不要變成獨白。" },
+    { word: "apologetic", ipa: "/əˌpɒləˈdʒɛtɪk/", blocks: [["P","apo (辯解)"],["R","log (言論)"],["S","etic (的)"]], meaning: "道歉的、愧疚的", tag: "Daily", ex: "He sounded apologetic for being late.", exZh: "他聽起來對遲到感到很抱歉。" }
   ]},
   { root: "migr", meaning: "遷移、移動 (move, shift)", origin: "Latin", words: [
-    { word: "migration", ipa: "/maɪˈɡreɪʃən/", blocks: [["R","migrat (遷移)"],["S","ion (名)"]], meaning: "遷移、移居、資料轉移", tag: "Tech", ex: "File migration is complete." },
-    { word: "emigration", ipa: "/ˌɛmɪˈɡreɪʃən/", blocks: [["P","e (向外)"],["R","migrat (遷移)"],["S","ion (名)"]], meaning: "移居國外", tag: "Daily", ex: "Emigration trends shift over time." },
-    { word: "migratory", ipa: "/ˈmaɪɡrətɔːri/", blocks: [["R","migrat (遷移)"],["S","ory (的)"]], meaning: "遷移的、候鳥般的", tag: "Daily", ex: "Migratory birds travel far." }
+    { word: "migration", ipa: "/maɪˈɡreɪʃən/", blocks: [["R","migrat (遷移)"],["S","ion (名)"]], meaning: "遷移、移居、資料轉移", tag: "Tech", ex: "File migration is complete.", exZh: "檔案遷移已完成。" },
+    { word: "emigration", ipa: "/ˌɛmɪˈɡreɪʃən/", blocks: [["P","e (向外)"],["R","migrat (遷移)"],["S","ion (名)"]], meaning: "移居國外", tag: "Daily", ex: "Emigration trends shift over time.", exZh: "移居國外的趨勢會隨時間改變。" },
+    { word: "migratory", ipa: "/ˈmaɪɡrətɔːri/", blocks: [["R","migrat (遷移)"],["S","ory (的)"]], meaning: "遷移的、候鳥般的", tag: "Daily", ex: "Migratory birds travel far.", exZh: "候鳥會飛往很遠的地方。" }
   ]},
   { root: "mov / mot", meaning: "移動 (move)", origin: "Latin", words: [
-    { word: "removal", ipa: "/rɪˈmuːvl/", blocks: [["P","re (移開)"],["R","mov (移動)"],["S","al (名)"]], meaning: "移除、消除、搬遷", tag: "Tech", ex: "Safe removal protects the lens." },
-    { word: "promotion", ipa: "/prəˈməʊʃən/", blocks: [["P","pro (向前)"],["R","mot (移動)"],["S","ion (名)"]], meaning: "晉升、促銷、推廣", tag: "TOEIC", ex: "Promotion requires solid results." },
-    { word: "motivation", ipa: "/ˌməʊtɪˈveɪʃən/", blocks: [["R","motiv (動機/動)"],["S","ation (名)"]], meaning: "動機、動力、幹勁", tag: "Daily", ex: "Clear goals boost motivation." }
+    { word: "removal", ipa: "/rɪˈmuːvl/", blocks: [["P","re (移開)"],["R","mov (移動)"],["S","al (名)"]], meaning: "移除、消除、搬遷", tag: "Tech", ex: "Safe removal protects the lens.", exZh: "安全拆卸能保護鏡頭。" },
+    { word: "promotion", ipa: "/prəˈməʊʃən/", blocks: [["P","pro (向前)"],["R","mot (移動)"],["S","ion (名)"]], meaning: "晉升、促銷、推廣", tag: "TOEIC", ex: "Promotion requires solid results.", exZh: "晉升需要紮實的成果。" },
+    { word: "motivation", ipa: "/ˌməʊtɪˈveɪʃən/", blocks: [["R","motiv (動機/動)"],["S","ation (名)"]], meaning: "動機、動力、幹勁", tag: "Daily", ex: "Clear goals boost motivation.", exZh: "明確的目標能提升動力。" }
   ]},
   { root: "nat", meaning: "出生、天性 (born, birth)", origin: "Latin", words: [
-    { word: "nationality", ipa: "/ˌnæʃəˈnæləti/", blocks: [["R","nat (出生/國)"],["S","ionality (名)"]], meaning: "國籍、民族性", tag: "TOEIC", ex: "State your nationality on the form." },
-    { word: "natural", ipa: "/ˈnætʃrəl/", blocks: [["R","nat (天性)"],["S","ural (的)"]], meaning: "自然的、天生的", tag: "Daily", ex: "Natural phrasing sounds smoother." },
-    { word: "supernatural", ipa: "/ˌsuːpərˈnætʃrəl/", blocks: [["P","super (超越)"],["R","nat (自然)"],["S","ural (的)"]], meaning: "超自然的", tag: "Daily", ex: "It is a supernatural fantasy story." }
+    { word: "nationality", ipa: "/ˌnæʃəˈnæləti/", blocks: [["R","nat (出生/國)"],["S","ionality (名)"]], meaning: "國籍、民族性", tag: "TOEIC", ex: "State your nationality on the form.", exZh: "在表格上填寫國籍。" },
+    { word: "natural", ipa: "/ˈnætʃrəl/", blocks: [["R","nat (天性)"],["S","ural (的)"]], meaning: "自然的、天生的", tag: "Daily", ex: "Natural phrasing sounds smoother.", exZh: "自然的用詞聽起來會更順暢。" },
+    { word: "supernatural", ipa: "/ˌsuːpərˈnætʃrəl/", blocks: [["P","super (超越)"],["R","nat (自然)"],["S","ural (的)"]], meaning: "超自然的", tag: "Daily", ex: "It is a supernatural fantasy story.", exZh: "這是一部超自然奇幻故事。" }
   ]},
   { root: "pel / puls", meaning: "推、驅動 (drive, push)", origin: "Latin", words: [
-    { word: "compulsion", ipa: "/kəmˈpʌlʃən/", blocks: [["P","com (強力)"],["R","puls (推)"],["S","ion (名)"]], meaning: "強迫、衝動、強制", tag: "Daily", ex: "No compulsion to rush." },
-    { word: "propulsion", ipa: "/prəˈpʌlʃən/", blocks: [["P","pro (向前)"],["R","puls (推)"],["S","ion (名)"]], meaning: "推進、驅動力", tag: "Tech", ex: "Propulsion drives forward motion." },
-    { word: "impulsive", ipa: "/ɪmˈpʌlsɪv/", blocks: [["P","im (向內)"],["R","puls (推)"],["S","ive (衝動的)"]], meaning: "衝動的、易衝動的", tag: "Daily", ex: "Avoid impulsive decisions." }
+    { word: "compulsion", ipa: "/kəmˈpʌlʃən/", blocks: [["P","com (強力)"],["R","puls (推)"],["S","ion (名)"]], meaning: "強迫、衝動、強制", tag: "Daily", ex: "No compulsion to rush.", exZh: "不用勉強趕進度。" },
+    { word: "propulsion", ipa: "/prəˈpʌlʃən/", blocks: [["P","pro (向前)"],["R","puls (推)"],["S","ion (名)"]], meaning: "推進、驅動力", tag: "Tech", ex: "Propulsion drives forward motion.", exZh: "推進力帶動向前移動。" },
+    { word: "impulsive", ipa: "/ɪmˈpʌlsɪv/", blocks: [["P","im (向內)"],["R","puls (推)"],["S","ive (衝動的)"]], meaning: "衝動的、易衝動的", tag: "Daily", ex: "Avoid impulsive decisions.", exZh: "避免做出衝動的決定。" }
   ]},
   { root: "ply / plic", meaning: "摺疊、重疊、編織 (fold, weave)", origin: "Latin", words: [
-    { word: "application", ipa: "/ˌæplɪˈkeɪʃən/", blocks: [["P","ap (向)"],["R","plic (摺/貼上)"],["S","ation (名)"]], meaning: "應用、申請、應用程式", tag: "TOEIC", ex: "Submit your application online." },
-    { word: "duplication", ipa: "/ˌduːplɪˈkeɪʃən/", blocks: [["R","duplic (複製)"],["S","ation (名)"]], meaning: "複製、重複", tag: "Tech", ex: "Avoid duplication of records." },
-    { word: "complication", ipa: "/ˌkɒmplɪˈkeɪʃən/", blocks: [["P","com (共同)"],["R","plic (糾纏)"],["S","ation (名)"]], meaning: "複雜化、併發症、難題", tag: "Daily", ex: "Keep setup free of complications." }
+    { word: "application", ipa: "/ˌæplɪˈkeɪʃən/", blocks: [["P","ap (向)"],["R","plic (摺/貼上)"],["S","ation (名)"]], meaning: "應用、申請、應用程式", tag: "TOEIC", ex: "Submit your application online.", exZh: "請在線上提交申請。" },
+    { word: "duplication", ipa: "/ˌduːplɪˈkeɪʃən/", blocks: [["R","duplic (複製)"],["S","ation (名)"]], meaning: "複製、重複", tag: "Tech", ex: "Avoid duplication of records.", exZh: "避免重複建立紀錄。" },
+    { word: "complication", ipa: "/ˌkɒmplɪˈkeɪʃən/", blocks: [["P","com (共同)"],["R","plic (糾纏)"],["S","ation (名)"]], meaning: "複雜化、併發症、難題", tag: "Daily", ex: "Keep setup free of complications.", exZh: "讓設定保持單純，避免多餘問題。" }
   ]},
   { root: "seq / sec", meaning: "跟隨、連續 (follow)", origin: "Latin", words: [
-    { word: "sequence", ipa: "/ˈsiːkwəns/", blocks: [["R","sequ (跟隨)"],["S","ence (名)"]], meaning: "順序、序列、連續", tag: "Tech", ex: "Check the operating sequence." },
-    { word: "subsequent", ipa: "/ˈsʌbsɪkwənt/", blocks: [["P","sub (隨後)"],["R","sequ (跟隨)"],["S","ent (的)"]], meaning: "隨後的、接下來的", tag: "TOEIC", ex: "Subsequent steps ran smoothly." },
-    { word: "consecutive", ipa: "/kənˈsɛkjətɪv/", blocks: [["P","con (連續)"],["R","secut (跟隨)"],["S","ive (連續的)"]], meaning: "連續的、連貫的", tag: "TOEIC", ex: "Two consecutive days on shift." }
+    { word: "sequence", ipa: "/ˈsiːkwəns/", blocks: [["R","sequ (跟隨)"],["S","ence (名)"]], meaning: "順序、序列、連續", tag: "Tech", ex: "Check the operating sequence.", exZh: "檢查操作順序。" },
+    { word: "subsequent", ipa: "/ˈsʌbsɪkwənt/", blocks: [["P","sub (隨後)"],["R","sequ (跟隨)"],["S","ent (的)"]], meaning: "隨後的、接下來的", tag: "TOEIC", ex: "Subsequent steps ran smoothly.", exZh: "接下來的步驟運作得很順利。" },
+    { word: "consecutive", ipa: "/kənˈsɛkjətɪv/", blocks: [["P","con (連續)"],["R","secut (跟隨)"],["S","ive (連續的)"]], meaning: "連續的、連貫的", tag: "TOEIC", ex: "Two consecutive days on shift.", exZh: "連續兩天輪班。" }
   ]},
   { root: "sta / stat", meaning: "站、立、穩定 (stand, firm)", origin: "Latin", words: [
-    { word: "stabilization", ipa: "/ˌsteɪbələˈzeɪʃən/", blocks: [["R","stabil (穩定)"],["S","ization (名)"]], meaning: "穩定化、穩固", tag: "Tech", ex: "Wait for laser stabilization." },
-    { word: "stationary", ipa: "/ˈsteɪʃənɛri/", blocks: [["R","station (站/定)"],["S","ary (靜止的)"]], meaning: "靜止的、固定的", tag: "Tech", ex: "Keep the part stationary." },
-    { word: "statement", ipa: "/ˈsteɪtmənt/", blocks: [["R","state (陳述/立)"],["S","ment (名)"]], meaning: "聲明、陳述、帳單", tag: "TOEIC", ex: "Read the monthly statement." }
+    { word: "stabilization", ipa: "/ˌsteɪbələˈzeɪʃən/", blocks: [["R","stabil (穩定)"],["S","ization (名)"]], meaning: "穩定化、穩固", tag: "Tech", ex: "Wait for laser stabilization.", exZh: "等待雷射輸出穩定。" },
+    { word: "stationary", ipa: "/ˈsteɪʃənɛri/", blocks: [["R","station (站/定)"],["S","ary (靜止的)"]], meaning: "靜止的、固定的", tag: "Tech", ex: "Keep the part stationary.", exZh: "保持零件處於靜止狀態。" },
+    { word: "statement", ipa: "/ˈsteɪtmənt/", blocks: [["R","state (陳述/立)"],["S","ment (名)"]], meaning: "聲明、陳述、帳單", tag: "TOEIC", ex: "Read the monthly statement.", exZh: "查看每月的對帳單。" }
   ]},
   { root: "strain / strict", meaning: "拉緊、束縛 (draw tight, bind)", origin: "Latin", words: [
-    { word: "restriction", ipa: "/rɪˈstrɪkʃən/", blocks: [["P","re (限制)"],["R","strict (束縛)"],["S","ion (名)"]], meaning: "限制、約束", tag: "TOEIC", ex: "Follow safety access restrictions." },
-    { word: "constraint", ipa: "/kənˈstreɪnt/", blocks: [["P","con (共同/緊)"],["R","straint (拉緊)"]], meaning: "限制、約束條件", tag: "Tech", ex: "Time is a major constraint." },
-    { word: "strictly", ipa: "/ˈstrɪktli/", blocks: [["R","strict (嚴格)"],["S","ly (副詞)"]], meaning: "嚴格地、完全地", tag: "Tech", ex: "Strictly follow the SOP." }
+    { word: "restriction", ipa: "/rɪˈstrɪkʃən/", blocks: [["P","re (限制)"],["R","strict (束縛)"],["S","ion (名)"]], meaning: "限制、約束", tag: "TOEIC", ex: "Follow safety access restrictions.", exZh: "遵守安全出入限制。" },
+    { word: "constraint", ipa: "/kənˈstreɪnt/", blocks: [["P","con (共同/緊)"],["R","straint (拉緊)"]], meaning: "限制、約束條件", tag: "Tech", ex: "Time is a major constraint.", exZh: "時間是一項主要的限制條件。" },
+    { word: "strictly", ipa: "/ˈstrɪktli/", blocks: [["R","strict (嚴格)"],["S","ly (副詞)"]], meaning: "嚴格地、完全地", tag: "Tech", ex: "Strictly follow the SOP.", exZh: "嚴格遵守標準作業程序。" }
   ]},
   { root: "tact / tang", meaning: "接觸 (touch)", origin: "Latin", words: [
-    { word: "contact", ipa: "/ˈkɒntækt/", blocks: [["P","con (共同)"],["R","tact (接觸)"]], meaning: "接觸、聯絡、接點", tag: "Tech", ex: "Check electrical contact points." },
-    { word: "tangible", ipa: "/ˈtændʒəbl/", blocks: [["R","tang (接觸)"],["S","ible (可觸及的)"]], meaning: "有形的、確實的、可感知的", tag: "TOEIC", ex: "We saw tangible progress." },
-    { word: "intact", ipa: "/ɪnˈtækt/", blocks: [["P","in (不)"],["R","tact (接觸/損)"]], meaning: "完好無損的、完整的", tag: "Tech", ex: "Keep the seal intact." }
+    { word: "contact", ipa: "/ˈkɒntækt/", blocks: [["P","con (共同)"],["R","tact (接觸)"]], meaning: "接觸、聯絡、接點", tag: "Tech", ex: "Check electrical contact points.", exZh: "檢查電氣接點是否接觸良好。" },
+    { word: "tangible", ipa: "/ˈtændʒəbl/", blocks: [["R","tang (接觸)"],["S","ible (可觸及的)"]], meaning: "有形的、確實的、可感知的", tag: "TOEIC", ex: "We saw tangible progress.", exZh: "我們看到了切實的進展。" },
+    { word: "intact", ipa: "/ɪnˈtækt/", blocks: [["P","in (不)"],["R","tact (接觸/損)"]], meaning: "完好無損的、完整的", tag: "Tech", ex: "Keep the seal intact.", exZh: "保持封條完好無損。" }
   ]},
   { root: "tens / tend / tent", meaning: "伸展、張力 (stretch)", origin: "Latin", words: [
-    { word: "extension", ipa: "/ɪkˈstɛnʃən/", blocks: [["P","ex (向外)"],["R","tens (伸展)"],["S","ion (名)"]], meaning: "延伸、擴展、分機", tag: "TOEIC", ex: "Dial extension 204." },
-    { word: "attention", ipa: "/əˈtɛnʃən/", blocks: [["P","at (向)"],["R","ten (伸/專注)"],["S","tion (名)"]], meaning: "注意力、關注", tag: "Daily", ex: "Pay attention to small details." },
-    { word: "intensive", ipa: "/ɪnˈtɛnsɪv/", blocks: [["P","in (加強)"],["R","tens (伸展/緊)"],["S","ive (強化的)"]], meaning: "密集的、強化的、集約的", tag: "TOEIC", ex: "An intensive training session." }
+    { word: "extension", ipa: "/ɪkˈstɛnʃən/", blocks: [["P","ex (向外)"],["R","tens (伸展)"],["S","ion (名)"]], meaning: "延伸、擴展、分機", tag: "TOEIC", ex: "Dial extension 204.", exZh: "請撥分機 204。" },
+    { word: "attention", ipa: "/əˈtɛnʃən/", blocks: [["P","at (向)"],["R","ten (伸/專注)"],["S","tion (名)"]], meaning: "注意力、關注", tag: "Daily", ex: "Pay attention to small details.", exZh: "留意小細節。" },
+    { word: "intensive", ipa: "/ɪnˈtɛnsɪv/", blocks: [["P","in (加強)"],["R","tens (伸展/緊)"],["S","ive (強化的)"]], meaning: "密集的、強化的、集約的", tag: "TOEIC", ex: "An intensive training session.", exZh: "一場密集的訓練課程。" }
   ]},
   { root: "therm", meaning: "熱 (heat)", origin: "Greek", words: [
-    { word: "thermal", ipa: "/ˈθɜːrml/", blocks: [["R","therm (熱)"],["S","al (的)"]], meaning: "熱的、熱量的", tag: "Tech", ex: "Thermal drift affects laser focus." },
-    { word: "thermometer", ipa: "/θərˈmɒmɪtər/", blocks: [["R","therm (熱)"],["R","meter (測量)"]], meaning: "溫度計", tag: "Daily", ex: "Check cleanroom temperature." },
-    { word: "exothermic", ipa: "/ˌɛksoʊˈθɜːrmɪk/", blocks: [["P","exo (向外)"],["R","therm (熱)"],["S","ic (的)"]], meaning: "放熱的", tag: "Tech", ex: "An exothermic reaction releases heat." }
+    { word: "thermal", ipa: "/ˈθɜːrml/", blocks: [["R","therm (熱)"],["S","al (的)"]], meaning: "熱的、熱量的", tag: "Tech", ex: "Thermal drift affects laser focus.", exZh: "熱漂移會影響雷射焦點。" },
+    { word: "thermometer", ipa: "/θərˈmɒmɪtər/", blocks: [["R","therm (熱)"],["R","meter (測量)"]], meaning: "溫度計", tag: "Daily", ex: "Check cleanroom temperature.", exZh: "確認無塵室溫度。" },
+    { word: "exothermic", ipa: "/ˌɛksoʊˈθɜːrmɪk/", blocks: [["P","exo (向外)"],["R","therm (熱)"],["S","ic (的)"]], meaning: "放熱的", tag: "Tech", ex: "An exothermic reaction releases heat.", exZh: "放熱反應會釋放出熱量。" }
   ]},
   { root: "val / vail", meaning: "強壯、價值 (strong, worth)", origin: "Latin", words: [
-    { word: "validation", ipa: "/ˌvælɪˈdeɪʃən/", blocks: [["R","valid (有效/強)"],["S","ation (名)"]], meaning: "驗證、確認、生效", tag: "Tech", ex: "Complete parameter validation." },
-    { word: "evaluation", ipa: "/ɪˌvæljuˈeɪʃən/", blocks: [["P","e (出)"],["R","valu (價值)"],["S","ation (名)"]], meaning: "評估、評價", tag: "TOEIC", ex: "Performance evaluation is fair." },
-    { word: "availability", ipa: "/əˌveɪləˈbɪləti/", blocks: [["R","avail (有用/強)"],["S","ibility (可用性)"]], meaning: "可用性、有空、供貨狀況", tag: "TOEIC", ex: "Check spare part availability." }
+    { word: "validation", ipa: "/ˌvælɪˈdeɪʃən/", blocks: [["R","valid (有效/強)"],["S","ation (名)"]], meaning: "驗證、確認、生效", tag: "Tech", ex: "Complete parameter validation.", exZh: "完成參數驗證。" },
+    { word: "evaluation", ipa: "/ɪˌvæljuˈeɪʃən/", blocks: [["P","e (出)"],["R","valu (價值)"],["S","ation (名)"]], meaning: "評估、評價", tag: "TOEIC", ex: "Performance evaluation is fair.", exZh: "績效評估很公平。" },
+    { word: "availability", ipa: "/əˌveɪləˈbɪləti/", blocks: [["R","avail (有用/強)"],["S","ibility (可用性)"]], meaning: "可用性、有空、供貨狀況", tag: "TOEIC", ex: "Check spare part availability.", exZh: "確認備品供應狀況。" }
   ]},
   { root: "aud / audit", meaning: "聽 (hear, listen)", origin: "Latin", words: [
-    { word: "audible", ipa: "/ˈɔːdəbl/", blocks: [["R","aud (聽)"],["S","ible (可...的)"]], meaning: "聽得見的", tag: "Daily", ex: "Make sure the beep is audible." },
-    { word: "auditor", ipa: "/ˈɔːdɪtər/", blocks: [["R","audit (聽/稽核)"],["S","or (人)"]], meaning: "稽核員、審計師", tag: "TOEIC", ex: "The quality auditor checked our logs." },
-    { word: "audition", ipa: "/ɔːˈdɪʃən/", blocks: [["R","audit (聽)"],["S","ion (名)"]], meaning: "試唱、試鏡", tag: "Daily", ex: "Record a clean vocal demo." }
+    { word: "audible", ipa: "/ˈɔːdəbl/", blocks: [["R","aud (聽)"],["S","ible (可...的)"]], meaning: "聽得見的", tag: "Daily", ex: "Make sure the beep is audible.", exZh: "確保提示音聽得見。" },
+    { word: "auditor", ipa: "/ˈɔːdɪtər/", blocks: [["R","audit (聽/稽核)"],["S","or (人)"]], meaning: "稽核員、審計師", tag: "TOEIC", ex: "The quality auditor checked our logs.", exZh: "品保稽核員查看了我們的紀錄。" },
+    { word: "audition", ipa: "/ɔːˈdɪʃən/", blocks: [["R","audit (聽)"],["S","ion (名)"]], meaning: "試唱、試鏡", tag: "Daily", ex: "Record a clean vocal demo.", exZh: "錄製一段乾淨的人聲 Demo。" }
   ]},
   { root: "auto", meaning: "自己、自動 (self)", origin: "Greek", words: [
-    { word: "automation", ipa: "/ˌɔːtəˈmeɪʃən/", blocks: [["R","auto (自動)"],["R","mat (動)"],["S","ion (名)"]], meaning: "自動化", tag: "Tech", ex: "Factory automation boosts throughput." },
-    { word: "autonomous", ipa: "/ɔːˈtɒnəməs/", blocks: [["R","auto (自己)"],["R","nom (管理)"],["S","ous (的)"]], meaning: "自主的、自動運行的", tag: "Tech", ex: "The handler runs autonomously." },
-    { word: "autonomy", ipa: "/ɔːˈtɒnəmi/", blocks: [["R","auto (自己)"],["R","nom (法則)"],["S","y (名)"]], meaning: "自主權、自治", tag: "TOEIC", ex: "Engineers value work autonomy." }
+    { word: "automation", ipa: "/ˌɔːtəˈmeɪʃən/", blocks: [["R","auto (自動)"],["R","mat (動)"],["S","ion (名)"]], meaning: "自動化", tag: "Tech", ex: "Factory automation boosts throughput.", exZh: "工廠自動化能提升產出量。" },
+    { word: "autonomous", ipa: "/ɔːˈtɒnəməs/", blocks: [["R","auto (自己)"],["R","nom (管理)"],["S","ous (的)"]], meaning: "自主的、自動運行的", tag: "Tech", ex: "The handler runs autonomously.", exZh: "這台搬送機台可自主運行。" },
+    { word: "autonomy", ipa: "/ɔːˈtɒnəmi/", blocks: [["R","auto (自己)"],["R","nom (法則)"],["S","y (名)"]], meaning: "自主權、自治", tag: "TOEIC", ex: "Engineers value work autonomy.", exZh: "工程師重視工作上的自主權。" }
   ]},
   { root: "bene / bon", meaning: "好、善 (good, well)", origin: "Latin", words: [
-    { word: "beneficial", ipa: "/ˌbɛnɪˈfɪʃl/", blocks: [["R","bene (好)"],["R","fic (做)"],["S","ial (的)"]], meaning: "有益的、有利的", tag: "TOEIC", ex: "Daily review is beneficial." },
-    { word: "beneficiary", ipa: "/ˌbɛnɪˈfɪʃiɛri/", blocks: [["R","bene (好)"],["R","fic (做)"],["S","iary (人)"]], meaning: "受益人", tag: "TOEIC", ex: "List the policy beneficiary." },
-    { word: "bonus", ipa: "/ˈboʊnəs/", blocks: [["R","bon (好)"],["S","us (名)"]], meaning: "獎金、紅利、額外好處", tag: "TOEIC", ex: "Year-end bonus depends on performance." }
+    { word: "beneficial", ipa: "/ˌbɛnɪˈfɪʃl/", blocks: [["R","bene (好)"],["R","fic (做)"],["S","ial (的)"]], meaning: "有益的、有利的", tag: "TOEIC", ex: "Daily review is beneficial.", exZh: "每天複習很有幫助。" },
+    { word: "beneficiary", ipa: "/ˌbɛnɪˈfɪʃiɛri/", blocks: [["R","bene (好)"],["R","fic (做)"],["S","iary (人)"]], meaning: "受益人", tag: "TOEIC", ex: "List the policy beneficiary.", exZh: "填寫保單受益人。" },
+    { word: "bonus", ipa: "/ˈboʊnəs/", blocks: [["R","bon (好)"],["S","us (名)"]], meaning: "獎金、紅利、額外好處", tag: "TOEIC", ex: "Year-end bonus depends on performance.", exZh: "年終獎金取決於績效表現。" }
   ]},
   { root: "bio", meaning: "生命、生物 (life)", origin: "Greek", words: [
-    { word: "biometric", ipa: "/ˌbaɪoʊˈmɛtrɪk/", blocks: [["R","bio (生物)"],["R","metr (測量)"],["S","ic (的)"]], meaning: "生物辨識的", tag: "Tech", ex: "Use biometric login on the phone." },
-    { word: "antibiotic", ipa: "/ˌæntibaɪˈɒtɪk/", blocks: [["P","anti (抗)"],["R","bio (生物)"],["S","tic (的/藥)"]], meaning: "抗生素", tag: "Daily", ex: "Finish the prescribed antibiotics." },
-    { word: "symbiosis", ipa: "/ˌsɪmbaɪˈoʊsɪs/", blocks: [["P","sym (共同)"],["R","bio (生命)"],["S","sis (狀態)"]], meaning: "共生關係", tag: "Daily", ex: "Suppliers and fabs thrive in symbiosis." }
+    { word: "biometric", ipa: "/ˌbaɪoʊˈmɛtrɪk/", blocks: [["R","bio (生物)"],["R","metr (測量)"],["S","ic (的)"]], meaning: "生物辨識的", tag: "Tech", ex: "Use biometric login on the phone.", exZh: "在手機上使用生物辨識登入。" },
+    { word: "antibiotic", ipa: "/ˌæntibaɪˈɒtɪk/", blocks: [["P","anti (抗)"],["R","bio (生物)"],["S","tic (的/藥)"]], meaning: "抗生素", tag: "Daily", ex: "Finish the prescribed antibiotics.", exZh: "按醫囑吃完開立的抗生素。" },
+    { word: "symbiosis", ipa: "/ˌsɪmbaɪˈoʊsɪs/", blocks: [["P","sym (共同)"],["R","bio (生命)"],["S","sis (狀態)"]], meaning: "共生關係", tag: "Daily", ex: "Suppliers and fabs thrive in symbiosis.", exZh: "供應商與晶圓廠在共生中共同成長。" }
   ]},
   { root: "chron", meaning: "時間 (time)", origin: "Greek", words: [
-    { word: "synchronize", ipa: "/ˈsɪŋkrənaɪz/", blocks: [["P","syn (共同)"],["R","chron (時間)"],["S","ize (使...化)"]], meaning: "同步、使同時發生", tag: "Tech", ex: "Synchronize system clocks regularly." },
-    { word: "chronological", ipa: "/ˌkrɒnəˈlɒdʒɪkl/", blocks: [["R","chron (時間)"],["R","log (順序)"],["S","ical (的)"]], meaning: "按時間順序的", tag: "TOEIC", ex: "Sort maintenance logs chronologically." },
-    { word: "chronic", ipa: "/ˈkrɒnɪk/", blocks: [["R","chron (時間)"],["S","ic (的)"]], meaning: "慢性的、長期的", tag: "Daily", ex: "Fix chronic alignment drift early." }
+    { word: "synchronize", ipa: "/ˈsɪŋkrənaɪz/", blocks: [["P","syn (共同)"],["R","chron (時間)"],["S","ize (使...化)"]], meaning: "同步、使同時發生", tag: "Tech", ex: "Synchronize system clocks regularly.", exZh: "定期同步系統時間。" },
+    { word: "chronological", ipa: "/ˌkrɒnəˈlɒdʒɪkl/", blocks: [["R","chron (時間)"],["R","log (順序)"],["S","ical (的)"]], meaning: "按時間順序的", tag: "TOEIC", ex: "Sort maintenance logs chronologically.", exZh: "依時間先後排序保養紀錄。" },
+    { word: "chronic", ipa: "/ˈkrɒnɪk/", blocks: [["R","chron (時間)"],["S","ic (的)"]], meaning: "慢性的、長期的", tag: "Daily", ex: "Fix chronic alignment drift early.", exZh: "及早處理長期累積的对位偏移。" }
   ]},
   { root: "claim / clam", meaning: "呼喊、宣告 (cry out, declare)", origin: "Latin", words: [
-    { word: "proclaim", ipa: "/prəˈkleɪm/", blocks: [["P","pro (向前)"],["R","claim (宣告)"]], meaning: "宣告、聲明", tag: "TOEIC", ex: "The notice proclaims new safety rules." },
-    { word: "reclaim", ipa: "/rɪˈkleɪm/", blocks: [["P","re (回)"],["R","claim (喊/取回)"]], meaning: "收回、開墾、回收", tag: "Tech", ex: "Reclaim usable silicon wafers." },
-    { word: "exclamation", ipa: "/ˌɛkskləˈmeɪʃən/", blocks: [["P","ex (向外)"],["R","clam (喊)"],["S","ation (名)"]], meaning: "驚嘆、呼喊", tag: "Daily", ex: "An exclamation mark shows emphasis." }
+    { word: "proclaim", ipa: "/prəˈkleɪm/", blocks: [["P","pro (向前)"],["R","claim (宣告)"]], meaning: "宣告、聲明", tag: "TOEIC", ex: "The notice proclaims new safety rules.", exZh: "公告宣布了新的安全規定。" },
+    { word: "reclaim", ipa: "/rɪˈkleɪm/", blocks: [["P","re (回)"],["R","claim (喊/取回)"]], meaning: "收回、開墾、回收", tag: "Tech", ex: "Reclaim usable silicon wafers.", exZh: "回收可再利用的矽晶圓。" },
+    { word: "exclamation", ipa: "/ˌɛkskləˈmeɪʃən/", blocks: [["P","ex (向外)"],["R","clam (喊)"],["S","ation (名)"]], meaning: "驚嘆、呼喊", tag: "Daily", ex: "An exclamation mark shows emphasis.", exZh: "驚嘆號用來表示強調。" }
   ]},
   { root: "cogn / gnos", meaning: "知道、認識 (know)", origin: "Latin / Greek", words: [
-    { word: "recognition", ipa: "/ˌrɛkəɡˈnɪʃən/", blocks: [["P","re (再)"],["R","cogn (認識)"],["S","ition (名)"]], meaning: "辨識、認可、表彰", tag: "Tech", ex: "Pattern recognition aligns the die." },
-    { word: "diagnosis", ipa: "/ˌdaɪəɡˈnoʊsɪs/", blocks: [["P","dia (貫穿)"],["R","gnos (知道)"],["S","is (名)"]], meaning: "診斷、故障分析", tag: "Tech", ex: "Run HMI diagnosis on the error code." },
-    { word: "cognitive", ipa: "/ˈkɒɡnətɪv/", blocks: [["R","cogn (認知)"],["S","itive (的)"]], meaning: "認知的", tag: "Daily", ex: "Active recall boosts cognitive memory." }
+    { word: "recognition", ipa: "/ˌrɛkəɡˈnɪʃən/", blocks: [["P","re (再)"],["R","cogn (認識)"],["S","ition (名)"]], meaning: "辨識、認可、表彰", tag: "Tech", ex: "Pattern recognition aligns the die.", exZh: "圖樣辨識用來對齊晶片。" },
+    { word: "diagnosis", ipa: "/ˌdaɪəɡˈnoʊsɪs/", blocks: [["P","dia (貫穿)"],["R","gnos (知道)"],["S","is (名)"]], meaning: "診斷、故障分析", tag: "Tech", ex: "Run HMI diagnosis on the error code.", exZh: "用人機介面針對錯誤碼進行診斷。" },
+    { word: "cognitive", ipa: "/ˈkɒɡnətɪv/", blocks: [["R","cogn (認知)"],["S","itive (的)"]], meaning: "認知的", tag: "Daily", ex: "Active recall boosts cognitive memory.", exZh: "主動回想能增強認知記憶。" }
   ]},
   { root: "corp / corpor", meaning: "身體、團體 (body)", origin: "Latin", words: [
-    { word: "incorporate", ipa: "/ɪnˈkɔːrpəreɪt/", blocks: [["P","in (進入)"],["R","corpor (體)"],["S","ate (動)"]], meaning: "納入、合併、包含", tag: "TOEIC", ex: "Incorporate feedback into the SOP." },
-    { word: "corporate", ipa: "/ˈkɔːrpərət/", blocks: [["R","corpor (團體)"],["S","ate (的)"]], meaning: "公司的、企業的", tag: "TOEIC", ex: "Follow corporate compliance policies." },
-    { word: "corporeal", ipa: "/kɔːrˈpɔːriəl/", blocks: [["R","corpor (身體)"],["S","eal (的)"]], meaning: "肉體的、實質的", tag: "Daily", ex: "Physical training builds corporeal strength." }
+    { word: "incorporate", ipa: "/ɪnˈkɔːrpəreɪt/", blocks: [["P","in (進入)"],["R","corpor (體)"],["S","ate (動)"]], meaning: "納入、合併、包含", tag: "TOEIC", ex: "Incorporate feedback into the SOP.", exZh: "將回饋意見納入標準作業程序。" },
+    { word: "corporate", ipa: "/ˈkɔːrpərət/", blocks: [["R","corpor (團體)"],["S","ate (的)"]], meaning: "公司的、企業的", tag: "TOEIC", ex: "Follow corporate compliance policies.", exZh: "遵守公司合規政策。" },
+    { word: "corporeal", ipa: "/kɔːrˈpɔːriəl/", blocks: [["R","corpor (身體)"],["S","eal (的)"]], meaning: "肉體的、實質的", tag: "Daily", ex: "Physical training builds corporeal strength.", exZh: "體能訓練能鍛鍊身體力量。" }
   ]},
   { root: "cre / cresc", meaning: "生長、增加 (grow, create)", origin: "Latin", words: [
-    { word: "increment", ipa: "/ˈɪnkrəmənt/", blocks: [["P","in (向內/增)"],["R","cre (生長)"],["S","ment (名)"]], meaning: "增量、遞增、加薪", tag: "Tech", ex: "Adjust focus in 5-micron increments." },
-    { word: "decrease", ipa: "/dɪˈkriːs/", blocks: [["P","de (向下)"],["R","crease (生長)"]], meaning: "減少、降低", tag: "TOEIC", ex: "Defect rates decreased this quarter." },
-    { word: "creative", ipa: "/kriˈeɪtɪv/", blocks: [["R","cre (創造)"],["S","ative (的)"]], meaning: "有創意的", tag: "Daily", ex: "Write creative lyrics over acoustic chords." }
+    { word: "increment", ipa: "/ˈɪnkrəmənt/", blocks: [["P","in (向內/增)"],["R","cre (生長)"],["S","ment (名)"]], meaning: "增量、遞增、加薪", tag: "Tech", ex: "Adjust focus in 5-micron increments.", exZh: "以每次 5 微米的增量調整焦距。" },
+    { word: "decrease", ipa: "/dɪˈkriːs/", blocks: [["P","de (向下)"],["R","crease (生長)"]], meaning: "減少、降低", tag: "TOEIC", ex: "Defect rates decreased this quarter.", exZh: "本季不良率下降了。" },
+    { word: "creative", ipa: "/kriˈeɪtɪv/", blocks: [["R","cre (創造)"],["S","ative (的)"]], meaning: "有創意的", tag: "Daily", ex: "Write creative lyrics over acoustic chords.", exZh: "在木吉他和弦上寫出有創意的歌詞。" }
   ]},
   { root: "cult", meaning: "耕種、培養 (till, cultivate)", origin: "Latin", words: [
-    { word: "cultivate", ipa: "/ˈkʌltɪveɪt/", blocks: [["R","cult (培養)"],["S","ivate (動)"]], meaning: "培養、耕作、養成", tag: "Daily", ex: "Cultivate a daily English habit." },
-    { word: "cultural", ipa: "/ˈkʌltʃərəl/", blocks: [["R","cult (文化)"],["S","ural (的)"]], meaning: "文化的", tag: "TOEIC", ex: "Understand cultural differences at work." },
-    { word: "agriculture", ipa: "/ˈæɡrɪkʌltʃər/", blocks: [["R","agri (田地)"],["R","cult (耕種)"],["S","ure (名)"]], meaning: "農業", tag: "TOEIC", ex: "Precision sensors also aid agriculture." }
+    { word: "cultivate", ipa: "/ˈkʌltɪveɪt/", blocks: [["R","cult (培養)"],["S","ivate (動)"]], meaning: "培養、耕作、養成", tag: "Daily", ex: "Cultivate a daily English habit.", exZh: "養成每天學英文的習慣。" },
+    { word: "cultural", ipa: "/ˈkʌltʃərəl/", blocks: [["R","cult (文化)"],["S","ural (的)"]], meaning: "文化的", tag: "TOEIC", ex: "Understand cultural differences at work.", exZh: "理解職場上的文化差異。" },
+    { word: "agriculture", ipa: "/ˈæɡrɪkʌltʃər/", blocks: [["R","agri (田地)"],["R","cult (耕種)"],["S","ure (名)"]], meaning: "農業", tag: "TOEIC", ex: "Precision sensors also aid agriculture.", exZh: "精密感測器也能應用在農業上。" }
   ]},
   { root: "dem", meaning: "人民 (people)", origin: "Greek", words: [
-    { word: "demographic", ipa: "/ˌdɛməˈɡræfɪk/", blocks: [["R","demo (人民)"],["R","graph (寫/統計)"],["S","ic (的)"]], meaning: "人口統計的", tag: "TOEIC", ex: "Analyze target demographic data." },
-    { word: "epidemic", ipa: "/ˌɛpɪˈdɛmɪk/", blocks: [["P","epi (在...之中)"],["R","dem (人民)"],["S","ic (的/名)"]], meaning: "流行病、盛行", tag: "Daily", ex: "Prevent seasonal flu epidemics." },
-    { word: "democracy", ipa: "/dɪˈmɒkrəsi/", blocks: [["R","demo (人民)"],["R","cracy (統治)"]], meaning: "民主制度", tag: "Daily", ex: "Open discussion supports democracy." }
+    { word: "demographic", ipa: "/ˌdɛməˈɡræfɪk/", blocks: [["R","demo (人民)"],["R","graph (寫/統計)"],["S","ic (的)"]], meaning: "人口統計的", tag: "TOEIC", ex: "Analyze target demographic data.", exZh: "分析目標客群的人口統計資料。" },
+    { word: "epidemic", ipa: "/ˌɛpɪˈdɛmɪk/", blocks: [["P","epi (在...之中)"],["R","dem (人民)"],["S","ic (的/名)"]], meaning: "流行病、盛行", tag: "Daily", ex: "Prevent seasonal flu epidemics.", exZh: "預防季節性流感流行。" },
+    { word: "democracy", ipa: "/dɪˈmɒkrəsi/", blocks: [["R","demo (人民)"],["R","cracy (統治)"]], meaning: "民主制度", tag: "Daily", ex: "Open discussion supports democracy.", exZh: "公開討論有助於民主運作。" }
   ]},
   { root: "dent", meaning: "牙齒 (tooth)", origin: "Latin", words: [
-    { word: "indent", ipa: "/ɪnˈdɛnt/", blocks: [["P","in (向內)"],["R","dent (齒/凹痕)"]], meaning: "縮排、壓痕", tag: "Tech", ex: "Check the surface for any micro-indent." },
-    { word: "dental", ipa: "/ˈdɛntl/", blocks: [["R","dent (牙齒)"],["S","al (的)"]], meaning: "牙科的", tag: "Daily", ex: "Schedule a routine dental checkup." },
-    { word: "trident", ipa: "/ˈtraɪdnt/", blocks: [["P","tri (三)"],["R","dent (齒)"]], meaning: "三叉戟", tag: "Daily", ex: "A trident has three prongs." }
+    { word: "indent", ipa: "/ɪnˈdɛnt/", blocks: [["P","in (向內)"],["R","dent (齒/凹痕)"]], meaning: "縮排、壓痕", tag: "Tech", ex: "Check the surface for any micro-indent.", exZh: "檢查表面是否有微小的壓痕。" },
+    { word: "dental", ipa: "/ˈdɛntl/", blocks: [["R","dent (牙齒)"],["S","al (的)"]], meaning: "牙科的", tag: "Daily", ex: "Schedule a routine dental checkup.", exZh: "安排例行牙科檢查。" },
+    { word: "trident", ipa: "/ˈtraɪdnt/", blocks: [["P","tri (三)"],["R","dent (齒)"]], meaning: "三叉戟", tag: "Daily", ex: "A trident has three prongs.", exZh: "三叉戟有三支尖叉。" }
   ]},
   { root: "dom", meaning: "家、統治 (house, rule)", origin: "Latin", words: [
-    { word: "dominant", ipa: "/ˈdɒmɪnənt/", blocks: [["R","domin (統治)"],["S","ant (的)"]], meaning: "佔主導地位的、顯性的", tag: "TOEIC", ex: "This firm holds a dominant market share." },
-    { word: "domestic", ipa: "/dəˈmɛstɪk/", blocks: [["R","dom (家/國內)"],["S","estic (的)"]], meaning: "國內的、家庭的", tag: "TOEIC", ex: "Domestic shipments arrive next day." },
-    { word: "predominate", ipa: "/prɪˈdɒmɪneɪt/", blocks: [["P","pre (在前)"],["R","domin (統治)"],["S","ate (動)"]], meaning: "佔優勢、支配", tag: "TOEIC", ex: "Automated lines predominate in modern fabs." }
+    { word: "dominant", ipa: "/ˈdɒmɪnənt/", blocks: [["R","domin (統治)"],["S","ant (的)"]], meaning: "佔主導地位的、顯性的", tag: "TOEIC", ex: "This firm holds a dominant market share.", exZh: "這家公司在市場上佔有主導市占率。" },
+    { word: "domestic", ipa: "/dəˈmɛstɪk/", blocks: [["R","dom (家/國內)"],["S","estic (的)"]], meaning: "國內的、家庭的", tag: "TOEIC", ex: "Domestic shipments arrive next day.", exZh: "國內出貨隔天即可送達。" },
+    { word: "predominate", ipa: "/prɪˈdɒmɪneɪt/", blocks: [["P","pre (在前)"],["R","domin (統治)"],["S","ate (動)"]], meaning: "佔優勢、支配", tag: "TOEIC", ex: "Automated lines predominate in modern fabs.", exZh: "自動化產線在現代晶圓廠中佔主導地位。" }
   ]},
   { root: "don / dot / dow", meaning: "給予 (give)", origin: "Latin", words: [
-    { word: "donation", ipa: "/doʊˈneɪʃən/", blocks: [["R","don (給予)"],["S","ation (名)"]], meaning: "捐贈、捐款", tag: "TOEIC", ex: "Thank you for your generous donation." },
-    { word: "endow", ipa: "/ɪnˈdaʊ/", blocks: [["P","en (使)"],["R","dow (給予)"]], meaning: "賦予、捐贈基金", tag: "Daily", ex: "Practice endows you with confidence." },
-    { word: "anecdote", ipa: "/ˈænɪkdoʊt/", blocks: [["P","an (不/未公開)"],["P","ec (出)"],["R","dote (給)"]], meaning: "軼事、趣聞", tag: "Daily", ex: "He shared a brief workplace anecdote." }
+    { word: "donation", ipa: "/doʊˈneɪʃən/", blocks: [["R","don (給予)"],["S","ation (名)"]], meaning: "捐贈、捐款", tag: "TOEIC", ex: "Thank you for your generous donation.", exZh: "感謝您的慷慨捐贈。" },
+    { word: "endow", ipa: "/ɪnˈdaʊ/", blocks: [["P","en (使)"],["R","dow (給予)"]], meaning: "賦予、捐贈基金", tag: "Daily", ex: "Practice endows you with confidence.", exZh: "練習會賦予你自信。" },
+    { word: "anecdote", ipa: "/ˈænɪkdoʊt/", blocks: [["P","an (不/未公開)"],["P","ec (出)"],["R","dote (給)"]], meaning: "軼事、趣聞", tag: "Daily", ex: "He shared a brief workplace anecdote.", exZh: "他分享了一段簡短的職場趣聞。" }
   ]},
   { root: "dur", meaning: "持久、堅硬 (hard, last)", origin: "Latin", words: [
-    { word: "durability", ipa: "/ˌdʊrəˈbɪləti/", blocks: [["R","dur (持久)"],["S","ability (性)"]], meaning: "耐用性、持久力", tag: "Tech", ex: "Test component durability under heat." },
-    { word: "duration", ipa: "/dʊˈreɪʃən/", blocks: [["R","dur (持續)"],["S","ation (名)"]], meaning: "持續時間、期間", tag: "TOEIC", ex: "Record the pulse duration in nanoseconds." },
-    { word: "endure", ipa: "/ɪnˈdʊr/", blocks: [["P","en (使)"],["R","dure (持久)"]], meaning: "忍受、持久", tag: "Daily", ex: "Good habits endure over years." }
+    { word: "durability", ipa: "/ˌdʊrəˈbɪləti/", blocks: [["R","dur (持久)"],["S","ability (性)"]], meaning: "耐用性、持久力", tag: "Tech", ex: "Test component durability under heat.", exZh: "在高溫下測試零件的耐用性。" },
+    { word: "duration", ipa: "/dʊˈreɪʃən/", blocks: [["R","dur (持續)"],["S","ation (名)"]], meaning: "持續時間、期間", tag: "TOEIC", ex: "Record the pulse duration in nanoseconds.", exZh: "以奈秒為單位記錄脈衝持續時間。" },
+    { word: "endure", ipa: "/ɪnˈdʊr/", blocks: [["P","en (使)"],["R","dure (持久)"]], meaning: "忍受、持久", tag: "Daily", ex: "Good habits endure over years.", exZh: "好習慣能長久維持多年。" }
   ]},
   { root: "dyn / dynam", meaning: "力量、動力 (power)", origin: "Greek", words: [
-    { word: "dynamic", ipa: "/daɪˈnæmɪk/", blocks: [["R","dynam (動力)"],["S","ic (的)"]], meaning: "動態的、有活力的", tag: "Tech", ex: "Monitor dynamic pressure changes." },
-    { word: "aerodynamics", ipa: "/ˌɛroʊdaɪˈnæmɪks/", blocks: [["R","aero (空氣)"],["R","dynam (力)"],["S","ics (學)"]], meaning: "空氣動力學", tag: "Tech", ex: "Airflow follows aerodynamics rules." },
-    { word: "dynamo", ipa: "/ˈdaɪnəmoʊ/", blocks: [["R","dynam (動力)"],["S","o (物)"]], meaning: "發電機、精力充沛的人", tag: "Daily", ex: "She is a real dynamo on the floor." }
+    { word: "dynamic", ipa: "/daɪˈnæmɪk/", blocks: [["R","dynam (動力)"],["S","ic (的)"]], meaning: "動態的、有活力的", tag: "Tech", ex: "Monitor dynamic pressure changes.", exZh: "監控動態壓力的變化。" },
+    { word: "aerodynamics", ipa: "/ˌɛroʊdaɪˈnæmɪks/", blocks: [["R","aero (空氣)"],["R","dynam (力)"],["S","ics (學)"]], meaning: "空氣動力學", tag: "Tech", ex: "Airflow follows aerodynamics rules.", exZh: "氣流遵循空氣動力學原理。" },
+    { word: "dynamo", ipa: "/ˈdaɪnəmoʊ/", blocks: [["R","dynam (動力)"],["S","o (物)"]], meaning: "發電機、精力充沛的人", tag: "Daily", ex: "She is a real dynamo on the floor.", exZh: "她在現場是個精力充沛的行動派。" }
   ]},
   { root: "err", meaning: "犯錯、漫遊 (wander, mistake)", origin: "Latin", words: [
-    { word: "erroneous", ipa: "/ɪˈroʊniəs/", blocks: [["R","err (錯誤)"],["S","oneous (的)"]], meaning: "錯誤的、不正確的", tag: "Tech", ex: "Filter out erroneous sensor readings." },
-    { word: "erratic", ipa: "/ɪˈrætɪk/", blocks: [["R","err (漫遊/偏離)"],["S","atic (的)"]], meaning: "不穩定的、古怪的", tag: "Tech", ex: "Erratic motor speed signals wear." },
-    { word: "error", ipa: "/ˈɛrər/", blocks: [["R","err (錯)"],["S","or (名)"]], meaning: "錯誤、誤差", tag: "Tech", ex: "Log the exact error code first." }
+    { word: "erroneous", ipa: "/ɪˈroʊniəs/", blocks: [["R","err (錯誤)"],["S","oneous (的)"]], meaning: "錯誤的、不正確的", tag: "Tech", ex: "Filter out erroneous sensor readings.", exZh: "過濾掉錯誤的感測器讀值。" },
+    { word: "erratic", ipa: "/ɪˈrætɪk/", blocks: [["R","err (漫遊/偏離)"],["S","atic (的)"]], meaning: "不穩定的、古怪的", tag: "Tech", ex: "Erratic motor speed signals wear.", exZh: "馬達轉速忽快忽慢代表可能磨損。" },
+    { word: "error", ipa: "/ˈɛrər/", blocks: [["R","err (錯)"],["S","or (名)"]], meaning: "錯誤、誤差", tag: "Tech", ex: "Log the exact error code first.", exZh: "先記錄下確切的錯誤代碼。" }
   ]},
   { root: "fid", meaning: "信任、忠誠 (faith, trust)", origin: "Latin", words: [
-    { word: "confidential", ipa: "/ˌkɒnfɪˈdɛnʃl/", blocks: [["P","con (完全)"],["R","fid (信任)"],["S","ential (的)"]], meaning: "機密的、保密的", tag: "TOEIC", ex: "Keep process recipes strictly confidential." },
-    { word: "confidence", ipa: "/ˈkɒnfɪdəns/", blocks: [["P","con (完全)"],["R","fid (信任)"],["S","ence (名)"]], meaning: "信心、信任", tag: "Daily", ex: "Preparation builds quiet confidence." },
-    { word: "fidelity", ipa: "/fɪˈdɛləti/", blocks: [["R","fid (忠誠)"],["S","elity (度/性)"]], meaning: "忠誠度、傳真度（高保真）", tag: "Daily", ex: "High-fidelity audio captures vocal detail." }
+    { word: "confidential", ipa: "/ˌkɒnfɪˈdɛnʃl/", blocks: [["P","con (完全)"],["R","fid (信任)"],["S","ential (的)"]], meaning: "機密的、保密的", tag: "TOEIC", ex: "Keep process recipes strictly confidential.", exZh: "製程配方必須嚴格保密。" },
+    { word: "confidence", ipa: "/ˈkɒnfɪdəns/", blocks: [["P","con (完全)"],["R","fid (信任)"],["S","ence (名)"]], meaning: "信心、信任", tag: "Daily", ex: "Preparation builds quiet confidence.", exZh: "充分準備能建立沉穩的自信。" },
+    { word: "fidelity", ipa: "/fɪˈdɛləti/", blocks: [["R","fid (忠誠)"],["S","elity (度/性)"]], meaning: "忠誠度、傳真度（高保真）", tag: "Daily", ex: "High-fidelity audio captures vocal detail.", exZh: "高保真音訊能捕捉人聲細節。" }
   ]},
   { root: "fix", meaning: "固定 (fasten)", origin: "Latin", words: [
-    { word: "fixture", ipa: "/ˈfɪkstʃər/", blocks: [["R","fix (固定)"],["S","ture (物)"]], meaning: "治具、夾具、固定裝置", tag: "Tech", ex: "Clamp the wafer onto the fixture." },
-    { word: "prefix", ipa: "/ˈpriːfɪks/", blocks: [["P","pre (在前)"],["R","fix (固定)"]], meaning: "字首、前綴", tag: "Daily", ex: "A prefix changes a word's direction." },
-    { word: "affix", ipa: "/əˈfɪks/", blocks: [["P","af (向)"],["R","fix (貼上/固定)"]], meaning: "貼上、詞綴", tag: "TOEIC", ex: "Affix the barcode label cleanly." }
+    { word: "fixture", ipa: "/ˈfɪkstʃər/", blocks: [["R","fix (固定)"],["S","ture (物)"]], meaning: "治具、夾具、固定裝置", tag: "Tech", ex: "Clamp the wafer onto the fixture.", exZh: "把晶圓固定在治具上。" },
+    { word: "prefix", ipa: "/ˈpriːfɪks/", blocks: [["P","pre (在前)"],["R","fix (固定)"]], meaning: "字首、前綴", tag: "Daily", ex: "A prefix changes a word's direction.", exZh: "字首會改變單字的方向或含義。" },
+    { word: "affix", ipa: "/əˈfɪks/", blocks: [["P","af (向)"],["R","fix (貼上/固定)"]], meaning: "貼上、詞綴", tag: "TOEIC", ex: "Affix the barcode label cleanly.", exZh: "把條碼標籤貼整齊。" }
   ]},
   { root: "flect / flex", meaning: "彎曲 (bend)", origin: "Latin", words: [
-    { word: "reflection", ipa: "/rɪˈflɛkʃən/", blocks: [["P","re (回)"],["R","flect (彎曲/折)"],["S","ion (名)"]], meaning: "反射、倒影、反思", tag: "Tech", ex: "Reduce optical reflection on the lens." },
-    { word: "flexibility", ipa: "/ˌflɛksəˈbɪləti/", blocks: [["R","flex (彎曲)"],["S","ibility (性)"]], meaning: "靈活性、彈性", tag: "TOEIC", ex: "Schedule flexibility helps shift balance." },
-    { word: "deflect", ipa: "/dɪˈflɛkt/", blocks: [["P","de (偏離)"],["R","flect (彎曲)"]], meaning: "使偏轉、轉移", tag: "Tech", ex: "Mirrors deflect the laser beam." }
+    { word: "reflection", ipa: "/rɪˈflɛkʃən/", blocks: [["P","re (回)"],["R","flect (彎曲/折)"],["S","ion (名)"]], meaning: "反射、倒影、反思", tag: "Tech", ex: "Reduce optical reflection on the lens.", exZh: "降低鏡頭上的光學反射。" },
+    { word: "flexibility", ipa: "/ˌflɛksəˈbɪləti/", blocks: [["R","flex (彎曲)"],["S","ibility (性)"]], meaning: "靈活性、彈性", tag: "TOEIC", ex: "Schedule flexibility helps shift balance.", exZh: "排班彈性有助於輪班生活平衡。" },
+    { word: "deflect", ipa: "/dɪˈflɛkt/", blocks: [["P","de (偏離)"],["R","flect (彎曲)"]], meaning: "使偏轉、轉移", tag: "Tech", ex: "Mirrors deflect the laser beam.", exZh: "反射鏡讓雷射光束產生偏轉。" }
   ]},
   { root: "frag / fract", meaning: "破碎 (break)", origin: "Latin", words: [
-    { word: "fragment", ipa: "/ˈfræɡmənt/", blocks: [["R","frag (碎)"],["S","ment (物)"]], meaning: "碎片、片段", tag: "Tech", ex: "Clean any silicon fragment immediately." },
-    { word: "refraction", ipa: "/rɪˈfrækʃən/", blocks: [["P","re (回/折)"],["R","fract (破/折)"],["S","ion (名)"]], meaning: "折射", tag: "Tech", ex: "Account for lens refraction index." },
-    { word: "fragile", ipa: "/ˈfrædʒl/", blocks: [["R","frag (碎)"],["S","ile (易...的)"]], meaning: "易碎的、脆弱的", tag: "TOEIC", ex: "Handle fragile wafers with care." }
+    { word: "fragment", ipa: "/ˈfræɡmənt/", blocks: [["R","frag (碎)"],["S","ment (物)"]], meaning: "碎片、片段", tag: "Tech", ex: "Clean any silicon fragment immediately.", exZh: "立即清理任何矽晶碎片。" },
+    { word: "refraction", ipa: "/rɪˈfrækʃən/", blocks: [["P","re (回/折)"],["R","fract (破/折)"],["S","ion (名)"]], meaning: "折射", tag: "Tech", ex: "Account for lens refraction index.", exZh: "將鏡片折射率納入考量。" },
+    { word: "fragile", ipa: "/ˈfrædʒl/", blocks: [["R","frag (碎)"],["S","ile (易...的)"]], meaning: "易碎的、脆弱的", tag: "TOEIC", ex: "Handle fragile wafers with care.", exZh: "拿取易碎的晶圓時要小心。" }
   ]},
   { root: "fund / found", meaning: "底部、基礎 (bottom, base)", origin: "Latin", words: [
-    { word: "fundamental", ipa: "/ˌfʌndəˈmɛntl/", blocks: [["R","fund (基礎)"],["S","amental (的)"]], meaning: "基本的、根本的", tag: "TOEIC", ex: "Master fundamental root words first." },
-    { word: "foundation", ipa: "/faʊnˈdeɪʃən/", blocks: [["R","found (基礎)"],["S","ation (名)"]], meaning: "地基、基礎、基金會", tag: "TOEIC", ex: "Strong basics form a solid foundation." },
-    { word: "profound", ipa: "/prəˈfaʊnd/", blocks: [["P","pro (向前/深)"],["R","found (底)"]], meaning: "深刻的、深遠的", tag: "Daily", ex: "Small daily steps have profound impact." }
+    { word: "fundamental", ipa: "/ˌfʌndəˈmɛntl/", blocks: [["R","fund (基礎)"],["S","amental (的)"]], meaning: "基本的、根本的", tag: "TOEIC", ex: "Master fundamental root words first.", exZh: "先掌握基本的詞根。" },
+    { word: "foundation", ipa: "/faʊnˈdeɪʃən/", blocks: [["R","found (基礎)"],["S","ation (名)"]], meaning: "地基、基礎、基金會", tag: "TOEIC", ex: "Strong basics form a solid foundation.", exZh: "紮實的基礎能打穩根基。" },
+    { word: "profound", ipa: "/prəˈfaʊnd/", blocks: [["P","pro (向前/深)"],["R","found (底)"]], meaning: "深刻的、深遠的", tag: "Daily", ex: "Small daily steps have profound impact.", exZh: "每天的小進步會帶來深遠影響。" }
   ]},
   { root: "fus", meaning: "傾倒、融合 (pour, melt)", origin: "Latin", words: [
-    { word: "diffusion", ipa: "/dɪˈfjuːʒən/", blocks: [["P","dif (散開)"],["R","fus (流/倒)"],["S","ion (名)"]], meaning: "擴散、傳播", tag: "Tech", ex: "Thermal diffusion spreads heat evenly." },
-    { word: "confusion", ipa: "/kənˈfjuːʒən/", blocks: [["P","con (共同/混)"],["R","fus (倒)"],["S","ion (名)"]], meaning: "混淆、困惑", tag: "Daily", ex: "Clear labels prevent confusion." },
-    { word: "infuse", ipa: "/ɪnˈfjuːz/", blocks: [["P","in (向內)"],["R","fuse (注入)"]], meaning: "注入、灌輸、泡", tag: "Daily", ex: "Infuse energy into your practice." }
+    { word: "diffusion", ipa: "/dɪˈfjuːʒən/", blocks: [["P","dif (散開)"],["R","fus (流/倒)"],["S","ion (名)"]], meaning: "擴散、傳播", tag: "Tech", ex: "Thermal diffusion spreads heat evenly.", exZh: "熱擴散讓熱量均勻傳開。" },
+    { word: "confusion", ipa: "/kənˈfjuːʒən/", blocks: [["P","con (共同/混)"],["R","fus (倒)"],["S","ion (名)"]], meaning: "混淆、困惑", tag: "Daily", ex: "Clear labels prevent confusion.", exZh: "清楚的標示能避免混淆。" },
+    { word: "infuse", ipa: "/ɪnˈfjuːz/", blocks: [["P","in (向內)"],["R","fuse (注入)"]], meaning: "注入、灌輸、泡", tag: "Daily", ex: "Infuse energy into your practice.", exZh: "為你的練習注入活力。" }
   ]},
   { root: "gen", meaning: "產生、種類 (birth, produce, kind)", origin: "Greek / Latin", words: [
-    { word: "generate", ipa: "/ˈdʒɛnəreɪt/", blocks: [["R","gen (產生)"],["S","erate (動)"]], meaning: "產生、發電、生成", tag: "Tech", ex: "The script generates daily alerts." },
-    { word: "homogeneous", ipa: "/ˌhoʊməˈdʒiːniəs/", blocks: [["R","homo (相同)"],["R","gen (種類)"],["S","eous (的)"]], meaning: "同質的、均勻的", tag: "Tech", ex: "Ensure a homogeneous coating layer." },
-    { word: "generation", ipa: "/ˌdʒɛnəˈreɪʃən/", blocks: [["R","gen (產生)"],["S","eration (名)"]], meaning: "世代、產生、發電", tag: "TOEIC", ex: "Next-generation tools run faster." }
+    { word: "generate", ipa: "/ˈdʒɛnəreɪt/", blocks: [["R","gen (產生)"],["S","erate (動)"]], meaning: "產生、發電、生成", tag: "Tech", ex: "The script generates daily alerts.", exZh: "這支腳本每天會產生警示。" },
+    { word: "homogeneous", ipa: "/ˌhoʊməˈdʒiːniəs/", blocks: [["R","homo (相同)"],["R","gen (種類)"],["S","eous (的)"]], meaning: "同質的、均勻的", tag: "Tech", ex: "Ensure a homogeneous coating layer.", exZh: "確保塗層均勻一致。" },
+    { word: "generation", ipa: "/ˌdʒɛnəˈreɪʃən/", blocks: [["R","gen (產生)"],["S","eration (名)"]], meaning: "世代、產生、發電", tag: "TOEIC", ex: "Next-generation tools run faster.", exZh: "下一代機台運作得更快。" }
   ]},
   { root: "geo", meaning: "地球、土地 (earth)", origin: "Greek", words: [
-    { word: "geometry", ipa: "/dʒiˈɒmətri/", blocks: [["R","geo (地)"],["R","metr (測量)"],["S","y (名)"]], meaning: "幾何形狀、幾何學", tag: "Tech", ex: "Verify beam spot geometry." },
-    { word: "geographical", ipa: "/ˌdʒiːəˈɡræfɪkl/", blocks: [["R","geo (地)"],["R","graph (畫)"],["S","ical (的)"]], meaning: "地理的", tag: "TOEIC", ex: "Check geographical shipping zones." },
-    { word: "geothermal", ipa: "/ˌdʒiːoʊˈθɜːrml/", blocks: [["R","geo (地)"],["R","therm (熱)"],["S","al (的)"]], meaning: "地熱的", tag: "Tech", ex: "Geothermal energy is renewable." }
+    { word: "geometry", ipa: "/dʒiˈɒmətri/", blocks: [["R","geo (地)"],["R","metr (測量)"],["S","y (名)"]], meaning: "幾何形狀、幾何學", tag: "Tech", ex: "Verify beam spot geometry.", exZh: "確認光斑的幾何形狀。" },
+    { word: "geographical", ipa: "/ˌdʒiːəˈɡræfɪkl/", blocks: [["R","geo (地)"],["R","graph (畫)"],["S","ical (的)"]], meaning: "地理的", tag: "TOEIC", ex: "Check geographical shipping zones.", exZh: "確認地理運送區域。" },
+    { word: "geothermal", ipa: "/ˌdʒiːoʊˈθɜːrml/", blocks: [["R","geo (地)"],["R","therm (熱)"],["S","al (的)"]], meaning: "地熱的", tag: "Tech", ex: "Geothermal energy is renewable.", exZh: "地熱是一種再生能源。" }
   ]},
   { root: "hydr", meaning: "水 (water)", origin: "Greek", words: [
-    { word: "hydraulic", ipa: "/haɪˈdrɔːlɪk/", blocks: [["R","hydr (水/液)"],["S","aulic (的)"]], meaning: "液壓的、水力的", tag: "Tech", ex: "Inspect hydraulic line pressure." },
-    { word: "dehydrate", ipa: "/ˌdiːˈhaɪdreɪt/", blocks: [["P","de (去除)"],["R","hydr (水)"],["S","ate (動)"]], meaning: "脫水", tag: "Daily", ex: "Drink water so you do not dehydrate." },
-    { word: "hydrate", ipa: "/ˈhaɪdreɪt/", blocks: [["R","hydr (水)"],["S","ate (動/名)"]], meaning: "補水、水合物", tag: "Daily", ex: "Hydrate well after strength workouts." }
+    { word: "hydraulic", ipa: "/haɪˈdrɔːlɪk/", blocks: [["R","hydr (水/液)"],["S","aulic (的)"]], meaning: "液壓的、水力的", tag: "Tech", ex: "Inspect hydraulic line pressure.", exZh: "檢查液壓管路壓力。" },
+    { word: "dehydrate", ipa: "/ˌdiːˈhaɪdreɪt/", blocks: [["P","de (去除)"],["R","hydr (水)"],["S","ate (動)"]], meaning: "脫水", tag: "Daily", ex: "Drink water so you do not dehydrate.", exZh: "多喝水以免脫水。" },
+    { word: "hydrate", ipa: "/ˈhaɪdreɪt/", blocks: [["R","hydr (水)"],["S","ate (動/名)"]], meaning: "補水、水合物", tag: "Daily", ex: "Hydrate well after strength workouts.", exZh: "肌力訓練後要好好補充水分。" }
   ]},
   { root: "ident", meaning: "相同 (same)", origin: "Latin", words: [
-    { word: "identification", ipa: "/aɪˌdɛntɪfɪˈkeɪʃən/", blocks: [["R","ident (相同)"],["S","ification (名)"]], meaning: "辨識、身分證明", tag: "Tech", ex: "Wafer ID identification is automatic." },
-    { word: "identical", ipa: "/aɪˈdɛntɪkl/", blocks: [["R","ident (相同)"],["S","ical (的)"]], meaning: "完全相同的", tag: "Tech", ex: "Both chambers use identical specs." },
-    { word: "identify", ipa: "/aɪˈdɛntɪfaɪ/", blocks: [["R","ident (相同)"],["S","ify (使...化)"]], meaning: "識別、找出", tag: "TOEIC", ex: "Identify the root cause quickly." }
+    { word: "identification", ipa: "/aɪˌdɛntɪfɪˈkeɪʃən/", blocks: [["R","ident (相同)"],["S","ification (名)"]], meaning: "辨識、身分證明", tag: "Tech", ex: "Wafer ID identification is automatic.", exZh: "晶圓編號辨識是自動執行的。" },
+    { word: "identical", ipa: "/aɪˈdɛntɪkl/", blocks: [["R","ident (相同)"],["S","ical (的)"]], meaning: "完全相同的", tag: "Tech", ex: "Both chambers use identical specs.", exZh: "兩個腔體使用完全相同的規格。" },
+    { word: "identify", ipa: "/aɪˈdɛntɪfaɪ/", blocks: [["R","ident (相同)"],["S","ify (使...化)"]], meaning: "識別、找出", tag: "TOEIC", ex: "Identify the root cause quickly.", exZh: "盡快找出根本原因。" }
   ]},
   { root: "jud / jur / jus", meaning: "法律、判斷、正義 (law, judge)", origin: "Latin", words: [
-    { word: "justify", ipa: "/ˈdʒʌstɪfaɪ/", blocks: [["R","just (正當)"],["S","ify (使...化)"]], meaning: "證明...正當、辯護", tag: "TOEIC", ex: "Data justifies the parameter change." },
-    { word: "judgment", ipa: "/ˈdʒʌdʒmənt/", blocks: [["R","judg (判斷)"],["S","ment (名)"]], meaning: "判斷力、裁決", tag: "Daily", ex: "Trust calm, data-backed judgment." },
-    { word: "jurisdiction", ipa: "/ˌdʒʊrɪsˈdɪkʃən/", blocks: [["R","juris (法律)"],["R","dict (宣告)"],["S","ion (名)"]], meaning: "管轄權", tag: "TOEIC", ex: "Check local regulatory jurisdiction." }
+    { word: "justify", ipa: "/ˈdʒʌstɪfaɪ/", blocks: [["R","just (正當)"],["S","ify (使...化)"]], meaning: "證明...正當、辯護", tag: "TOEIC", ex: "Data justifies the parameter change.", exZh: "數據證明這項參數調整是合理的。" },
+    { word: "judgment", ipa: "/ˈdʒʌdʒmənt/", blocks: [["R","judg (判斷)"],["S","ment (名)"]], meaning: "判斷力、裁決", tag: "Daily", ex: "Trust calm, data-backed judgment.", exZh: "相信冷靜且有數據支持的判斷。" },
+    { word: "jurisdiction", ipa: "/ˌdʒʊrɪsˈdɪkʃən/", blocks: [["R","juris (法律)"],["R","dict (宣告)"],["S","ion (名)"]], meaning: "管轄權", tag: "TOEIC", ex: "Check local regulatory jurisdiction.", exZh: "確認當地的法規管轄權。" }
   ]},
   { root: "labor", meaning: "勞動、工作 (work)", origin: "Latin", words: [
-    { word: "collaborate", ipa: "/kəˈlæbəreɪt/", blocks: [["P","col (共同)"],["R","labor (工作)"],["S","ate (動)"]], meaning: "合作、協作", tag: "TOEIC", ex: "Teams collaborate across shifts." },
-    { word: "elaborate", ipa: "/ɪˈlæbərət/", blocks: [["P","e (出/精)"],["R","labor (做工)"],["S","ate (的/動)"]], meaning: "詳盡說明、精心製作的", tag: "TOEIC", ex: "Please elaborate on that step." },
-    { word: "laboratory", ipa: "/ˈlæbrətɔːri/", blocks: [["R","labor (工作/實驗)"],["S","atory (場所)"]], meaning: "實驗室", tag: "Tech", ex: "Send samples to the failure lab." }
+    { word: "collaborate", ipa: "/kəˈlæbəreɪt/", blocks: [["P","col (共同)"],["R","labor (工作)"],["S","ate (動)"]], meaning: "合作、協作", tag: "TOEIC", ex: "Teams collaborate across shifts.", exZh: "團隊在不同班別之間協作。" },
+    { word: "elaborate", ipa: "/ɪˈlæbərət/", blocks: [["P","e (出/精)"],["R","labor (做工)"],["S","ate (的/動)"]], meaning: "詳盡說明、精心製作的", tag: "TOEIC", ex: "Please elaborate on that step.", exZh: "請詳細說明那個步驟。" },
+    { word: "laboratory", ipa: "/ˈlæbrətɔːri/", blocks: [["R","labor (工作/實驗)"],["S","atory (場所)"]], meaning: "實驗室", tag: "Tech", ex: "Send samples to the failure lab.", exZh: "把樣品送到失效分析實驗室。" }
   ]},
   { root: "lev", meaning: "輕、舉起 (light, lift)", origin: "Latin", words: [
-    { word: "alleviate", ipa: "/əˈliːvieɪt/", blocks: [["P","al (向)"],["R","lev (輕)"],["S","iate (動)"]], meaning: "減輕、緩和", tag: "Daily", ex: "Stretching alleviates shoulder tightness." },
-    { word: "elevate", ipa: "/ˈɛlɪveɪt/", blocks: [["P","e (向上)"],["R","lev (舉起)"],["S","ate (動)"]], meaning: "提升、舉高", tag: "Tech", ex: "Elevate the stage to load height." },
-    { word: "leverage", ipa: "/ˈlɛvərɪdʒ/", blocks: [["R","lev (舉起/槓桿)"],["S","erage (名/動)"]], meaning: "槓桿作用、善用", tag: "TOEIC", ex: "Leverage Python scripts to save time." }
+    { word: "alleviate", ipa: "/əˈliːvieɪt/", blocks: [["P","al (向)"],["R","lev (輕)"],["S","iate (動)"]], meaning: "減輕、緩和", tag: "Daily", ex: "Stretching alleviates shoulder tightness.", exZh: "伸展有助於舒緩肩膀緊繃。" },
+    { word: "elevate", ipa: "/ˈɛlɪveɪt/", blocks: [["P","e (向上)"],["R","lev (舉起)"],["S","ate (動)"]], meaning: "提升、舉高", tag: "Tech", ex: "Elevate the stage to load height.", exZh: "將載台升至進料高度。" },
+    { word: "leverage", ipa: "/ˈlɛvərɪdʒ/", blocks: [["R","lev (舉起/槓桿)"],["S","erage (名/動)"]], meaning: "槓桿作用、善用", tag: "TOEIC", ex: "Leverage Python scripts to save time.", exZh: "善用 Python 腳本來節省時間。" }
   ]},
   { root: "loc", meaning: "地方、位置 (place)", origin: "Latin", words: [
-    { word: "allocation", ipa: "/ˌæləˈkeɪʃən/", blocks: [["P","al (向)"],["R","loc (放置)"],["S","ation (名)"]], meaning: "分配、配置", tag: "TOEIC", ex: "Review budget and resource allocation." },
-    { word: "relocate", ipa: "/ˌriːˈloʊkeɪt/", blocks: [["P","re (再/移)"],["R","loc (地方)"],["S","ate (動)"]], meaning: "搬遷、調動", tag: "Daily", ex: "Relocate closer to shorten commute." },
-    { word: "localize", ipa: "/ˈloʊkəlaɪz/", blocks: [["R","loc (地方)"],["S","alize (動)"]], meaning: "定位、本土化", tag: "Tech", ex: "Localize the fault to one sensor." }
+    { word: "allocation", ipa: "/ˌæləˈkeɪʃən/", blocks: [["P","al (向)"],["R","loc (放置)"],["S","ation (名)"]], meaning: "分配、配置", tag: "TOEIC", ex: "Review budget and resource allocation.", exZh: "檢視預算與資源配置。" },
+    { word: "relocate", ipa: "/ˌriːˈloʊkeɪt/", blocks: [["P","re (再/移)"],["R","loc (地方)"],["S","ate (動)"]], meaning: "搬遷、調動", tag: "Daily", ex: "Relocate closer to shorten commute.", exZh: "搬到離工作地點近一點以縮短通勤。" },
+    { word: "localize", ipa: "/ˈloʊkəlaɪz/", blocks: [["R","loc (地方)"],["S","alize (動)"]], meaning: "定位、本土化", tag: "Tech", ex: "Localize the fault to one sensor.", exZh: "將故障範圍鎖定在單一感測器。" }
   ]},
   { root: "lumin / luc", meaning: "光、明亮 (light, shine)", origin: "Latin", words: [
-    { word: "illumination", ipa: "/ɪˌluːmɪˈneɪʃən/", blocks: [["P","il (向/使)"],["R","lumin (光)"],["S","ation (名)"]], meaning: "照明、亮度、闡明", tag: "Tech", ex: "Adjust ring illumination for AOI." },
-    { word: "translucent", ipa: "/trænzˈluːsnt/", blocks: [["P","trans (穿透)"],["R","luc (光)"],["S","ent (的)"]], meaning: "半透明的", tag: "Tech", ex: "Use a translucent protective cover." },
-    { word: "elucidate", ipa: "/ɪˈluːsɪdeɪt/", blocks: [["P","e (出)"],["R","luc (光/明)"],["S","idate (動)"]], meaning: "闡明、解釋清楚", tag: "Daily", ex: "Diagrams elucidate complex steps." }
+    { word: "illumination", ipa: "/ɪˌluːmɪˈneɪʃən/", blocks: [["P","il (向/使)"],["R","lumin (光)"],["S","ation (名)"]], meaning: "照明、亮度、闡明", tag: "Tech", ex: "Adjust ring illumination for AOI.", exZh: "為 AOI 檢測調整環形光源亮度。" },
+    { word: "translucent", ipa: "/trænzˈluːsnt/", blocks: [["P","trans (穿透)"],["R","luc (光)"],["S","ent (的)"]], meaning: "半透明的", tag: "Tech", ex: "Use a translucent protective cover.", exZh: "使用半透明的防護蓋。" },
+    { word: "elucidate", ipa: "/ɪˈluːsɪdeɪt/", blocks: [["P","e (出)"],["R","luc (光/明)"],["S","idate (動)"]], meaning: "闡明、解釋清楚", tag: "Daily", ex: "Diagrams elucidate complex steps.", exZh: "圖解能把複雜步驟解釋清楚。" }
   ]},
   { root: "mand / mend", meaning: "命令、託付 (order, entrust)", origin: "Latin", words: [
-    { word: "mandatory", ipa: "/ˈmændətɔːri/", blocks: [["R","mand (命令)"],["S","atory (的)"]], meaning: "強制的、必修的", tag: "TOEIC", ex: "Safety goggles are mandatory inside." },
-    { word: "recommendation", ipa: "/ˌrɛkəmɛnˈdeɪʃən/", blocks: [["P","re (再)"],["P","com (共同)"],["R","mend (託付)"],["S","ation (名)"]], meaning: "推薦、建議", tag: "TOEIC", ex: "Follow vendor recommendations." },
-    { word: "command", ipa: "/kəˈmænd/", blocks: [["P","com (完全)"],["R","mand (命令)"]], meaning: "指令、指揮、掌握", tag: "Tech", ex: "Enter the command in the terminal." }
+    { word: "mandatory", ipa: "/ˈmændətɔːri/", blocks: [["R","mand (命令)"],["S","atory (的)"]], meaning: "強制的、必修的", tag: "TOEIC", ex: "Safety goggles are mandatory inside.", exZh: "內部區域強制配戴護目鏡。" },
+    { word: "recommendation", ipa: "/ˌrɛkəmɛnˈdeɪʃən/", blocks: [["P","re (再)"],["P","com (共同)"],["R","mend (託付)"],["S","ation (名)"]], meaning: "推薦、建議", tag: "TOEIC", ex: "Follow vendor recommendations.", exZh: "參考原廠建議做法。" },
+    { word: "command", ipa: "/kəˈmænd/", blocks: [["P","com (完全)"],["R","mand (命令)"]], meaning: "指令、指揮、掌握", tag: "Tech", ex: "Enter the command in the terminal.", exZh: "在終端機輸入指令。" }
   ]},
   { root: "manu", meaning: "手 (hand)", origin: "Latin", words: [
-    { word: "manual", ipa: "/ˈmænjuəl/", blocks: [["R","manu (手)"],["S","al (的/名)"]], meaning: "手動的、使用手冊", tag: "Tech", ex: "Switch from auto to manual mode." },
-    { word: "manufacture", ipa: "/ˌmænjuˈfæktʃər/", blocks: [["R","manu (手)"],["R","fact (做)"],["S","ure (名/動)"]], meaning: "製造、生產", tag: "TOEIC", ex: "They manufacture power supplies." },
-    { word: "manipulate", ipa: "/məˈnɪpjuleɪt/", blocks: [["R","manu (手)"],["R","pul (推/填)"],["S","ate (動)"]], meaning: "操作、操控、處理", tag: "Tech", ex: "Manipulate the wafer arm gently." }
+    { word: "manual", ipa: "/ˈmænjuəl/", blocks: [["R","manu (手)"],["S","al (的/名)"]], meaning: "手動的、使用手冊", tag: "Tech", ex: "Switch from auto to manual mode.", exZh: "從自動模式切換為手動模式。" },
+    { word: "manufacture", ipa: "/ˌmænjuˈfæktʃər/", blocks: [["R","manu (手)"],["R","fact (做)"],["S","ure (名/動)"]], meaning: "製造、生產", tag: "TOEIC", ex: "They manufacture power supplies.", exZh: "他們製造電源供應器。" },
+    { word: "manipulate", ipa: "/məˈnɪpjuleɪt/", blocks: [["R","manu (手)"],["R","pul (推/填)"],["S","ate (動)"]], meaning: "操作、操控、處理", tag: "Tech", ex: "Manipulate the wafer arm gently.", exZh: "輕柔地操作晶圓手臂。" }
   ]},
   { root: "medi", meaning: "中間 (middle)", origin: "Latin", words: [
-    { word: "intermediate", ipa: "/ˌɪntərˈmiːdiət/", blocks: [["P","inter (在中間)"],["R","medi (中)"],["S","ate (的)"]], meaning: "中級的、中間的", tag: "Daily", ex: "Move from basic to intermediate words." },
-    { word: "mediate", ipa: "/ˈmiːdieɪt/", blocks: [["R","medi (中間)"],["S","ate (動)"]], meaning: "調解、仲介", tag: "TOEIC", ex: "Mediate disputes calmly." },
-    { word: "medium", ipa: "/ˈmiːdiəm/", blocks: [["R","medi (中)"],["S","um (名)"]], meaning: "媒介、中等的", tag: "Tech", ex: "Air or nitrogen acts as a cooling medium." }
+    { word: "intermediate", ipa: "/ˌɪntərˈmiːdiət/", blocks: [["P","inter (在中間)"],["R","medi (中)"],["S","ate (的)"]], meaning: "中級的、中間的", tag: "Daily", ex: "Move from basic to intermediate words.", exZh: "從基礎單字進階到中級單字。" },
+    { word: "mediate", ipa: "/ˈmiːdieɪt/", blocks: [["R","medi (中間)"],["S","ate (動)"]], meaning: "調解、仲介", tag: "TOEIC", ex: "Mediate disputes calmly.", exZh: "冷靜地調解紛爭。" },
+    { word: "medium", ipa: "/ˈmiːdiəm/", blocks: [["R","medi (中)"],["S","um (名)"]], meaning: "媒介、中等的", tag: "Tech", ex: "Air or nitrogen acts as a cooling medium.", exZh: "空氣或氮氣可作為冷卻媒介。" }
   ]},
   { root: "memor", meaning: "記憶 (mindful, remember)", origin: "Latin", words: [
-    { word: "memorize", ipa: "/ˈmɛməraɪz/", blocks: [["R","memor (記憶)"],["S","ize (動)"]], meaning: "背誦、記住", tag: "Daily", ex: "Memorize roots instead of random letters." },
-    { word: "memorable", ipa: "/ˈmɛmərəbl/", blocks: [["R","memor (記憶)"],["S","able (可...的)"]], meaning: "難忘的、值得紀念的", tag: "Daily", ex: "A clear example makes a word memorable." },
-    { word: "commemorate", ipa: "/kəˈmɛməreɪt/", blocks: [["P","com (共同)"],["R","memor (記憶)"],["S","ate (動)"]], meaning: "紀念", tag: "TOEIC", ex: "Commemorate the plant's anniversary." }
+    { word: "memorize", ipa: "/ˈmɛməraɪz/", blocks: [["R","memor (記憶)"],["S","ize (動)"]], meaning: "背誦、記住", tag: "Daily", ex: "Memorize roots instead of random letters.", exZh: "記住字根而不是死背零散字母。" },
+    { word: "memorable", ipa: "/ˈmɛmərəbl/", blocks: [["R","memor (記憶)"],["S","able (可...的)"]], meaning: "難忘的、值得紀念的", tag: "Daily", ex: "A clear example makes a word memorable.", exZh: "清楚的例句能讓單字更容易記住。" },
+    { word: "commemorate", ipa: "/kəˈmɛməreɪt/", blocks: [["P","com (共同)"],["R","memor (記憶)"],["S","ate (動)"]], meaning: "紀念", tag: "TOEIC", ex: "Commemorate the plant's anniversary.", exZh: "紀念廠區週年慶。" }
   ]},
   { root: "ment", meaning: "心智、思考 (mind)", origin: "Latin", words: [
-    { word: "mentality", ipa: "/mɛnˈtæləti/", blocks: [["R","ment (心智)"],["S","ality (性)"]], meaning: "心態、思維方式", tag: "Daily", ex: "A pragmatic mentality solves problems." },
-    { word: "mental", ipa: "/ˈmɛntl/", blocks: [["R","ment (心智)"],["S","al (的)"]], meaning: "心理的、智力的", tag: "Daily", ex: "Stay sharp with mental exercises." },
-    { word: "comment", ipa: "/ˈkɒmɛnt/", blocks: [["P","com (共同)"],["R","ment (思考)"]], meaning: "評論、註解", tag: "Tech", ex: "Add comments to explain code lines." }
+    { word: "mentality", ipa: "/mɛnˈtæləti/", blocks: [["R","ment (心智)"],["S","ality (性)"]], meaning: "心態、思維方式", tag: "Daily", ex: "A pragmatic mentality solves problems.", exZh: "務實的心態有助於解決問題。" },
+    { word: "mental", ipa: "/ˈmɛntl/", blocks: [["R","ment (心智)"],["S","al (的)"]], meaning: "心理的、智力的", tag: "Daily", ex: "Stay sharp with mental exercises.", exZh: "透過動腦練習保持敏銳。" },
+    { word: "comment", ipa: "/ˈkɒmɛnt/", blocks: [["P","com (共同)"],["R","ment (思考)"]], meaning: "評論、註解", tag: "Tech", ex: "Add comments to explain code lines.", exZh: "加上註解說明程式碼的功能。" }
   ]},
   { root: "meter / metr", meaning: "測量 (measure)", origin: "Greek", words: [
-    { word: "parameter", ipa: "/pəˈræmɪtər/", blocks: [["P","para (旁/輔助)"],["R","meter (測量)"]], meaning: "參數、規格範圍", tag: "Tech", ex: "Tune laser power and speed parameters." },
-    { word: "diameter", ipa: "/daɪˈæmɪtər/", blocks: [["P","dia (貫穿)"],["R","meter (測量)"]], meaning: "直徑", tag: "Tech", ex: "Measure the 300mm wafer diameter." },
-    { word: "symmetry", ipa: "/ˈsɪmətri/", blocks: [["P","sym (共同)"],["R","metr (測量)"],["S","y (名)"]], meaning: "對稱", tag: "Tech", ex: "Check beam profile symmetry." }
+    { word: "parameter", ipa: "/pəˈræmɪtər/", blocks: [["P","para (旁/輔助)"],["R","meter (測量)"]], meaning: "參數、規格範圍", tag: "Tech", ex: "Tune laser power and speed parameters.", exZh: "調整雷射功率與掃描速度參數。" },
+    { word: "diameter", ipa: "/daɪˈæmɪtər/", blocks: [["P","dia (貫穿)"],["R","meter (測量)"]], meaning: "直徑", tag: "Tech", ex: "Measure the 300mm wafer diameter.", exZh: "量測 300mm 晶圓直徑。" },
+    { word: "symmetry", ipa: "/ˈsɪmətri/", blocks: [["P","sym (共同)"],["R","metr (測量)"],["S","y (名)"]], meaning: "對稱", tag: "Tech", ex: "Check beam profile symmetry.", exZh: "檢查光束輪廓的對稱性。" }
   ]},
   { root: "min", meaning: "小、少 (small, less)", origin: "Latin", words: [
-    { word: "minimize", ipa: "/ˈmɪnɪmaɪz/", blocks: [["R","min (小)"],["S","imize (使...化)"]], meaning: "使最小化、減到最少", tag: "Tech", ex: "Minimize machine idle time." },
-    { word: "diminish", ipa: "/dɪˈmɪnɪʃ/", blocks: [["P","di (分開)"],["R","min (小)"],["S","ish (動)"]], meaning: "減少、削弱", tag: "TOEIC", ex: "Noise diminishes signal clarity." },
-    { word: "minor", ipa: "/ˈmaɪnər/", blocks: [["R","min (小)"],["S","or (的)"]], meaning: "次要的、輕微的", tag: "Tech", ex: "It was only a minor warning." }
+    { word: "minimize", ipa: "/ˈmɪnɪmaɪz/", blocks: [["R","min (小)"],["S","imize (使...化)"]], meaning: "使最小化、減到最少", tag: "Tech", ex: "Minimize machine idle time.", exZh: "盡量減少機台閒置時間。" },
+    { word: "diminish", ipa: "/dɪˈmɪnɪʃ/", blocks: [["P","di (分開)"],["R","min (小)"],["S","ish (動)"]], meaning: "減少、削弱", tag: "TOEIC", ex: "Noise diminishes signal clarity.", exZh: "雜訊會削弱訊號清晰度。" },
+    { word: "minor", ipa: "/ˈmaɪnər/", blocks: [["R","min (小)"],["S","or (的)"]], meaning: "次要的、輕微的", tag: "Tech", ex: "It was only a minor warning.", exZh: "那只是個輕微的警告。" }
   ]},
   { root: "mod", meaning: "方式、尺度、模型 (measure, manner)", origin: "Latin", words: [
-    { word: "modification", ipa: "/ˌmɒdɪfɪˈkeɪʃən/", blocks: [["R","mod (方式)"],["R","fic (做)"],["S","ation (名)"]], meaning: "修改、變更", tag: "Tech", ex: "Log every hardware modification." },
-    { word: "module", ipa: "/ˈmɒdʒuːl/", blocks: [["R","mod (尺度/模)"],["S","ule (小東西)"]], meaning: "模組、組件", tag: "Tech", ex: "Replace the faulty optical module." },
-    { word: "moderate", ipa: "/ˈmɒdərət/", blocks: [["R","mod (尺度)"],["S","erate (的/動)"]], meaning: "適度的、溫和的", tag: "Daily", ex: "Keep moderate workout volume." }
+    { word: "modification", ipa: "/ˌmɒdɪfɪˈkeɪʃən/", blocks: [["R","mod (方式)"],["R","fic (做)"],["S","ation (名)"]], meaning: "修改、變更", tag: "Tech", ex: "Log every hardware modification.", exZh: "記錄每一次硬體修改。" },
+    { word: "module", ipa: "/ˈmɒdʒuːl/", blocks: [["R","mod (尺度/模)"],["S","ule (小東西)"]], meaning: "模組、組件", tag: "Tech", ex: "Replace the faulty optical module.", exZh: "更換故障的光學模組。" },
+    { word: "moderate", ipa: "/ˈmɒdərət/", blocks: [["R","mod (尺度)"],["S","erate (的/動)"]], meaning: "適度的、溫和的", tag: "Daily", ex: "Keep moderate workout volume.", exZh: "保持適度的訓練量。" }
   ]},
   { root: "norm", meaning: "標準、規範 (rule, pattern)", origin: "Latin", words: [
-    { word: "abnormal", ipa: "/æbˈnɔːrml/", blocks: [["P","ab (偏離)"],["R","norm (標準)"],["S","al (的)"]], meaning: "異常的、不正常的", tag: "Tech", ex: "Stop the line if abnormal sound occurs." },
-    { word: "normalize", ipa: "/ˈnɔːrməlaɪz/", blocks: [["R","norm (標準)"],["S","alize (使...化)"]], meaning: "使正常化、標準化", tag: "Tech", ex: "Normalize sensor data before plotting." },
-    { word: "enormous", ipa: "/ɪˈnɔːrməs/", blocks: [["P","e (超出)"],["R","norm (標準)"],["S","ous (的)"]], meaning: "巨大的、龐大的", tag: "TOEIC", ex: "The upgrade saved enormous effort." }
+    { word: "abnormal", ipa: "/æbˈnɔːrml/", blocks: [["P","ab (偏離)"],["R","norm (標準)"],["S","al (的)"]], meaning: "異常的、不正常的", tag: "Tech", ex: "Stop the line if abnormal sound occurs.", exZh: "出現異常聲響時請停止產線。" },
+    { word: "normalize", ipa: "/ˈnɔːrməlaɪz/", blocks: [["R","norm (標準)"],["S","alize (使...化)"]], meaning: "使正常化、標準化", tag: "Tech", ex: "Normalize sensor data before plotting.", exZh: "繪圖前先將感測器資料標準化。" },
+    { word: "enormous", ipa: "/ɪˈnɔːrməs/", blocks: [["P","e (超出)"],["R","norm (標準)"],["S","ous (的)"]], meaning: "巨大的、龐大的", tag: "TOEIC", ex: "The upgrade saved enormous effort.", exZh: "這次升級省下了龐大的人力。" }
   ]},
   { root: "not", meaning: "標記、知道 (mark, know)", origin: "Latin", words: [
-    { word: "notification", ipa: "/ˌnoʊtɪfɪˈkeɪʃən/", blocks: [["R","not (標記/知)"],["R","fic (做)"],["S","ation (名)"]], meaning: "通知、公告", tag: "Tech", ex: "Send alert notifications to mobile." },
-    { word: "notable", ipa: "/ˈnoʊtəbl/", blocks: [["R","not (注意)"],["S","able (值得...的)"]], meaning: "顯著的、值得注意的", tag: "TOEIC", ex: "Highlight each notable feature." },
-    { word: "denote", ipa: "/dɪˈnoʊt/", blocks: [["P","de (明確)"],["R","note (標記)"]], meaning: "表示、意指", tag: "Tech", ex: "Red LEDs denote an alarm state." }
+    { word: "notification", ipa: "/ˌnoʊtɪfɪˈkeɪʃən/", blocks: [["R","not (標記/知)"],["R","fic (做)"],["S","ation (名)"]], meaning: "通知、公告", tag: "Tech", ex: "Send alert notifications to mobile.", exZh: "將警報通知發送到手機。" },
+    { word: "notable", ipa: "/ˈnoʊtəbl/", blocks: [["R","not (注意)"],["S","able (值得...的)"]], meaning: "顯著的、值得注意的", tag: "TOEIC", ex: "Highlight each notable feature.", exZh: "標出每一項值得注意的特點。" },
+    { word: "denote", ipa: "/dɪˈnoʊt/", blocks: [["P","de (明確)"],["R","note (標記)"]], meaning: "表示、意指", tag: "Tech", ex: "Red LEDs denote an alarm state.", exZh: "紅色指示燈代表處於警報狀態。" }
   ]},
   { root: "nov", meaning: "新 (new)", origin: "Latin", words: [
-    { word: "innovation", ipa: "/ˌɪnəˈveɪʃən/", blocks: [["P","in (向內)"],["R","nov (新)"],["S","ation (名)"]], meaning: "創新、革新", tag: "TOEIC", ex: "Continuous innovation drives growth." },
-    { word: "renovate", ipa: "/ˈrɛnəveɪt/", blocks: [["P","re (再)"],["R","nov (新)"],["S","ate (動)"]], meaning: "翻新、整修", tag: "TOEIC", ex: "They renovated the cleanroom bay." },
-    { word: "novelty", ipa: "/ˈnɒvlti/", blocks: [["R","nov (新)"],["S","elty (名)"]], meaning: "新奇、新穎事物", tag: "Daily", ex: "Try novel exercises to break plateaus." }
+    { word: "innovation", ipa: "/ˌɪnəˈveɪʃən/", blocks: [["P","in (向內)"],["R","nov (新)"],["S","ation (名)"]], meaning: "創新、革新", tag: "TOEIC", ex: "Continuous innovation drives growth.", exZh: "持續創新能推動成長。" },
+    { word: "renovate", ipa: "/ˈrɛnəveɪt/", blocks: [["P","re (再)"],["R","nov (新)"],["S","ate (動)"]], meaning: "翻新、整修", tag: "TOEIC", ex: "They renovated the cleanroom bay.", exZh: "他們翻新了無塵室工作區。" },
+    { word: "novelty", ipa: "/ˈnɒvlti/", blocks: [["R","nov (新)"],["S","elty (名)"]], meaning: "新奇、新穎事物", tag: "Daily", ex: "Try novel exercises to break plateaus.", exZh: "嘗試新動作來突破停滯期。" }
   ]},
   { root: "opt", meaning: "選擇、最佳 (choose, best)", origin: "Latin", words: [
-    { word: "optimize", ipa: "/ˈɒptɪmaɪz/", blocks: [["R","optim (最佳)"],["S","ize (使...化)"]], meaning: "最佳化、優化", tag: "Tech", ex: "Optimize laser pulse energy." },
-    { word: "optional", ipa: "/ˈɒpʃənl/", blocks: [["R","opt (選擇)"],["S","ional (的)"]], meaning: "可選的、非強制的", tag: "TOEIC", ex: "The description field is optional." },
-    { word: "adopt", ipa: "/əˈdɒpt/", blocks: [["P","ad (向)"],["R","opt (選擇)"]], meaning: "採用、採納、收養", tag: "TOEIC", ex: "Adopt a structured study routine." }
+    { word: "optimize", ipa: "/ˈɒptɪmaɪz/", blocks: [["R","optim (最佳)"],["S","ize (使...化)"]], meaning: "最佳化、優化", tag: "Tech", ex: "Optimize laser pulse energy.", exZh: "最佳化雷射脈衝能量。" },
+    { word: "optional", ipa: "/ˈɒpʃənl/", blocks: [["R","opt (選擇)"],["S","ional (的)"]], meaning: "可選的、非強制的", tag: "TOEIC", ex: "The description field is optional.", exZh: "說明欄位為選填。" },
+    { word: "adopt", ipa: "/əˈdɒpt/", blocks: [["P","ad (向)"],["R","opt (選擇)"]], meaning: "採用、採納、收養", tag: "TOEIC", ex: "Adopt a structured study routine.", exZh: "採用有條理的學習作息。" }
   ]},
   { root: "ordin", meaning: "順序、命令 (order)", origin: "Latin", words: [
-    { word: "coordinate", ipa: "/koʊˈɔːrdɪneɪt/", blocks: [["P","co (共同)"],["R","ordin (順序)"],["S","ate (動)"]], meaning: "協調、配合、座標", tag: "Tech", ex: "Check X-Y stage coordinates." },
-    { word: "subordinate", ipa: "/səˈbɔːrdɪnət/", blocks: [["P","sub (在下)"],["R","ordin (等級)"],["S","ate (的/人)"]], meaning: "下屬、次要的", tag: "TOEIC", ex: "Clear communication helps subordinates." },
-    { word: "extraordinary", ipa: "/ɪkˈstrɔːrdnɛri/", blocks: [["P","extra (超出)"],["R","ordin (常規)"],["S","ary (的)"]], meaning: "非凡的、特別的", tag: "Daily", ex: "Consistency yields extraordinary gains." }
+    { word: "coordinate", ipa: "/koʊˈɔːrdɪneɪt/", blocks: [["P","co (共同)"],["R","ordin (順序)"],["S","ate (動)"]], meaning: "協調、配合、座標", tag: "Tech", ex: "Check X-Y stage coordinates.", exZh: "確認 X-Y 載台座標。" },
+    { word: "subordinate", ipa: "/səˈbɔːrdɪnət/", blocks: [["P","sub (在下)"],["R","ordin (等級)"],["S","ate (的/人)"]], meaning: "下屬、次要的", tag: "TOEIC", ex: "Clear communication helps subordinates.", exZh: "清楚的溝通能協助部屬。" },
+    { word: "extraordinary", ipa: "/ɪkˈstrɔːrdnɛri/", blocks: [["P","extra (超出)"],["R","ordin (常規)"],["S","ary (的)"]], meaning: "非凡的、特別的", tag: "Daily", ex: "Consistency yields extraordinary gains.", exZh: "持之以恆會帶來非凡的收穫。" }
   ]},
   { root: "path", meaning: "感受、情感、病痛 (feeling, disease)", origin: "Greek", words: [
-    { word: "empathy", ipa: "/ˈɛmpəθi/", blocks: [["P","em (進入)"],["R","path (感受)"],["S","y (名)"]], meaning: "同理心、共情", tag: "Daily", ex: "Empathy improves communication." },
-    { word: "compatible", ipa: "/kəmˈpætəbl/", blocks: [["P","com (共同)"],["R","pat (承受/適應)"],["S","ible (能...的)"]], meaning: "相容的、合得來的", tag: "Tech", ex: "Ensure the lens is compatible." },
-    { word: "sympathy", ipa: "/ˈsɪmpəθi/", blocks: [["P","sym (共同)"],["R","path (感受)"],["S","y (名)"]], meaning: "同情、慰問", tag: "Daily", ex: "Express sincere sympathy." }
+    { word: "empathy", ipa: "/ˈɛmpəθi/", blocks: [["P","em (進入)"],["R","path (感受)"],["S","y (名)"]], meaning: "同理心、共情", tag: "Daily", ex: "Empathy improves communication.", exZh: "同理心能讓溝通更順暢。" },
+    { word: "compatible", ipa: "/kəmˈpætəbl/", blocks: [["P","com (共同)"],["R","pat (承受/適應)"],["S","ible (能...的)"]], meaning: "相容的、合得來的", tag: "Tech", ex: "Ensure the lens is compatible.", exZh: "確認鏡頭規格是否相容。" },
+    { word: "sympathy", ipa: "/ˈsɪmpəθi/", blocks: [["P","sym (共同)"],["R","path (感受)"],["S","y (名)"]], meaning: "同情、慰問", tag: "Daily", ex: "Express sincere sympathy.", exZh: "表達誠摯的慰問與同情。" }
   ]},
   { root: "phon", meaning: "聲音 (sound)", origin: "Greek", words: [
-    { word: "phonetic", ipa: "/fəˈnɛtɪk/", blocks: [["R","phon (聲音)"],["S","etic (的)"]], meaning: "語音的、音標的", tag: "Daily", ex: "Check phonetic symbols for pronunciation." },
-    { word: "microphone", ipa: "/ˈmaɪkrəfoʊn/", blocks: [["P","micro (微)"],["R","phon (聲音)"],["S","e"]], meaning: "麥克風", tag: "Daily", ex: "Test the microphone before recording." },
-    { word: "symphony", ipa: "/ˈsɪmfəni/", blocks: [["P","sym (共同)"],["R","phon (聲音)"],["S","y (名)"]], meaning: "交響樂、和諧", tag: "Daily", ex: "The backing track sounds like a symphony." }
+    { word: "phonetic", ipa: "/fəˈnɛtɪk/", blocks: [["R","phon (聲音)"],["S","etic (的)"]], meaning: "語音的、音標的", tag: "Daily", ex: "Check phonetic symbols for pronunciation.", exZh: "查看音標來確認發音。" },
+    { word: "microphone", ipa: "/ˈmaɪkrəfoʊn/", blocks: [["P","micro (微)"],["R","phon (聲音)"],["S","e"]], meaning: "麥克風", tag: "Daily", ex: "Test the microphone before recording.", exZh: "錄音前先測試麥克風。" },
+    { word: "symphony", ipa: "/ˈsɪmfəni/", blocks: [["P","sym (共同)"],["R","phon (聲音)"],["S","y (名)"]], meaning: "交響樂、和諧", tag: "Daily", ex: "The backing track sounds like a symphony.", exZh: "這段伴奏聽起來就像交響樂一樣。" }
   ]},
   { root: "photo", meaning: "光 (light)", origin: "Greek", words: [
-    { word: "photolithography", ipa: "/ˌfoʊtoʊlɪˈθɒɡrəfi/", blocks: [["R","photo (光)"],["R","litho (石/晶圓)"],["R","graph (刻畫)"],["S","y"]], meaning: "微影製程（光刻）", tag: "Tech", ex: "Photolithography defines circuit patterns." },
-    { word: "photosensitive", ipa: "/ˌfoʊtoʊˈsɛnsətɪv/", blocks: [["R","photo (光)"],["R","sens (感應)"],["S","itive (的)"]], meaning: "光敏的、感光的", tag: "Tech", ex: "Store photosensitive materials in dark." },
-    { word: "photograph", ipa: "/ˈfoʊtəɡræf/", blocks: [["R","photo (光)"],["R","graph (畫)"]], meaning: "照片、拍照", tag: "Daily", ex: "Retouch the background of the photograph." }
+    { word: "photolithography", ipa: "/ˌfoʊtoʊlɪˈθɒɡrəfi/", blocks: [["R","photo (光)"],["R","litho (石/晶圓)"],["R","graph (刻畫)"],["S","y"]], meaning: "微影製程（光刻）", tag: "Tech", ex: "Photolithography defines circuit patterns.", exZh: "微影製程用來定義電路圖案。" },
+    { word: "photosensitive", ipa: "/ˌfoʊtoʊˈsɛnsətɪv/", blocks: [["R","photo (光)"],["R","sens (感應)"],["S","itive (的)"]], meaning: "光敏的、感光的", tag: "Tech", ex: "Store photosensitive materials in dark.", exZh: "將感光材料存放在避光環境。" },
+    { word: "photograph", ipa: "/ˈfoʊtəɡræf/", blocks: [["R","photo (光)"],["R","graph (畫)"]], meaning: "照片、拍照", tag: "Daily", ex: "Retouch the background of the photograph.", exZh: "修整這張照片的背景。" }
   ]},
   { root: "reg / rect", meaning: "直、管理、規則 (straight, rule)", origin: "Latin", words: [
-    { word: "regulation", ipa: "/ˌrɛɡjuˈleɪʃən/", blocks: [["R","regul (規則)"],["S","ation (名)"]], meaning: "規定、法規、調節", tag: "TOEIC", ex: "Follow cleanroom safety regulations." },
-    { word: "rectify", ipa: "/ˈrɛktɪfaɪ/", blocks: [["R","rect (直/正)"],["S","ify (使...化)"]], meaning: "矯正、修正、整流", tag: "Tech", ex: "Rectify the alignment offset." },
-    { word: "directory", ipa: "/dəˈrɛktəri/", blocks: [["P","di (分開/指)"],["R","rect (直)"],["S","ory (名)"]], meaning: "目錄、資料夾", tag: "Tech", ex: "Save the script in the root directory." }
+    { word: "regulation", ipa: "/ˌrɛɡjuˈleɪʃən/", blocks: [["R","regul (規則)"],["S","ation (名)"]], meaning: "規定、法規、調節", tag: "TOEIC", ex: "Follow cleanroom safety regulations.", exZh: "遵守無塵室安全規定。" },
+    { word: "rectify", ipa: "/ˈrɛktɪfaɪ/", blocks: [["R","rect (直/正)"],["S","ify (使...化)"]], meaning: "矯正、修正、整流", tag: "Tech", ex: "Rectify the alignment offset.", exZh: "修正對位偏移。" },
+    { word: "directory", ipa: "/dəˈrɛktəri/", blocks: [["P","di (分開/指)"],["R","rect (直)"],["S","ory (名)"]], meaning: "目錄、資料夾", tag: "Tech", ex: "Save the script in the root directory.", exZh: "把腳本存放在根目錄下。" }
   ]},
   { root: "sal / sult", meaning: "跳躍 (leap, jump)", origin: "Latin", words: [
-    { word: "resilient", ipa: "/rɪˈzɪliənt/", blocks: [["P","re (回)"],["R","sil (跳)"],["S","ient (的)"]], meaning: "有彈性的、能迅速恢復的", tag: "Daily", ex: "Stay resilient through shift changes." },
-    { word: "resultant", ipa: "/rɪˈzʌltənt/", blocks: [["P","re (回)"],["R","sult (跳)"],["S","ant (的)"]], meaning: "由此產生的、合力的", tag: "Tech", ex: "Measure the resultant laser power." },
-    { word: "insult", ipa: "/ˈɪnsʌlt/", blocks: [["P","in (向/對)"],["R","sult (跳)"]], meaning: "侮辱、冒犯", tag: "Daily", ex: "Never insult colleagues during debates." }
+    { word: "resilient", ipa: "/rɪˈzɪliənt/", blocks: [["P","re (回)"],["R","sil (跳)"],["S","ient (的)"]], meaning: "有彈性的、能迅速恢復的", tag: "Daily", ex: "Stay resilient through shift changes.", exZh: "在輪班轉換中保持彈性與韌性。" },
+    { word: "resultant", ipa: "/rɪˈzʌltənt/", blocks: [["P","re (回)"],["R","sult (跳)"],["S","ant (的)"]], meaning: "由此產生的、合力的", tag: "Tech", ex: "Measure the resultant laser power.", exZh: "量測最終合成的雷射功率。" },
+    { word: "insult", ipa: "/ˈɪnsʌlt/", blocks: [["P","in (向/對)"],["R","sult (跳)"]], meaning: "侮辱、冒犯", tag: "Daily", ex: "Never insult colleagues during debates.", exZh: "討論時切勿人身攻擊或冒犯同事。" }
   ]},
   { root: "scend / scale", meaning: "攀登、階梯 (climb, ladder)", origin: "Latin", words: [
-    { word: "ascend", ipa: "/əˈsɛnd/", blocks: [["P","a (向上)"],["R","scend (攀登)"]], meaning: "上升、攀登", tag: "Daily", ex: "Watch the stock trend ascend." },
-    { word: "descend", ipa: "/dɪˈsɛnd/", blocks: [["P","de (向下)"],["R","scend (攀登)"]], meaning: "下降、下來", tag: "Tech", ex: "The chuck descends to loading level." },
-    { word: "escalate", ipa: "/ˈɛskəleɪt/", blocks: [["P","e (出)"],["R","scal (階梯)"],["S","ate (動)"]], meaning: "升級、擴大、上報", tag: "TOEIC", ex: "Escalate unresolved alarms promptly." }
+    { word: "ascend", ipa: "/əˈsɛnd/", blocks: [["P","a (向上)"],["R","scend (攀登)"]], meaning: "上升、攀登", tag: "Daily", ex: "Watch the stock trend ascend.", exZh: "觀察股價走勢往上爬升。" },
+    { word: "descend", ipa: "/dɪˈsɛnd/", blocks: [["P","de (向下)"],["R","scend (攀登)"]], meaning: "下降、下來", tag: "Tech", ex: "The chuck descends to loading level.", exZh: "吸盤載台下降至取放料高度。" },
+    { word: "escalate", ipa: "/ˈɛskəleɪt/", blocks: [["P","e (出)"],["R","scal (階梯)"],["S","ate (動)"]], meaning: "升級、擴大、上報", tag: "TOEIC", ex: "Escalate unresolved alarms promptly.", exZh: "未解決的警報應及時往上回報。" }
   ]},
   { root: "scop", meaning: "觀察、鏡 (look, examine)", origin: "Greek", words: [
-    { word: "microscope", ipa: "/ˈmaɪkrəskoʊp/", blocks: [["P","micro (微)"],["R","scop (觀察)"],["S","e"]], meaning: "顯微鏡", tag: "Tech", ex: "Inspect the mark under a microscope." },
-    { word: "scope", ipa: "/skoʊp/", blocks: [["R","scop (觀察範圍)"],["S","e"]], meaning: "範圍、示波器", tag: "Tech", ex: "Check the waveform on the scope." },
-    { word: "oscilloscope", ipa: "/əˈsɪləskoʊp/", blocks: [["R","oscillo (振盪)"],["R","scop (觀察)"],["S","e"]], meaning: "示波器", tag: "Tech", ex: "Measure pulse width with an oscilloscope." }
+    { word: "microscope", ipa: "/ˈmaɪkrəskoʊp/", blocks: [["P","micro (微)"],["R","scop (觀察)"],["S","e"]], meaning: "顯微鏡", tag: "Tech", ex: "Inspect the mark under a microscope.", exZh: "在顯微鏡下檢查刻字品質。" },
+    { word: "scope", ipa: "/skoʊp/", blocks: [["R","scop (觀察範圍)"],["S","e"]], meaning: "範圍、示波器", tag: "Tech", ex: "Check the waveform on the scope.", exZh: "在示波器上查看波形。" },
+    { word: "oscilloscope", ipa: "/əˈsɪləskoʊp/", blocks: [["R","oscillo (振盪)"],["R","scop (觀察)"],["S","e"]], meaning: "示波器", tag: "Tech", ex: "Measure pulse width with an oscilloscope.", exZh: "用示波器量測脈衝寬度。" }
   ]},
   { root: "sens / sent", meaning: "感覺、意念 (feel, think)", origin: "Latin", words: [
-    { word: "sensor", ipa: "/ˈsɛnsər/", blocks: [["R","sens (感覺)"],["S","or (器)"]], meaning: "感測器", tag: "Tech", ex: "Clean the optical sensor window." },
-    { word: "consensus", ipa: "/kənˈsɛnsəs/", blocks: [["P","con (共同)"],["R","sens (感覺/意見)"],["S","us (名)"]], meaning: "共識、一致意見", tag: "TOEIC", ex: "Reach consensus before changing SOP." },
-    { word: "resent", ipa: "/rɪˈzɛnt/", blocks: [["P","re (反)"],["R","sent (感覺)"]], meaning: "怨恨、不滿", tag: "Daily", ex: "Let go of things you resent." }
+    { word: "sensor", ipa: "/ˈsɛnsər/", blocks: [["R","sens (感覺)"],["S","or (器)"]], meaning: "感測器", tag: "Tech", ex: "Clean the optical sensor window.", exZh: "清潔光學感測器視窗。" },
+    { word: "consensus", ipa: "/kənˈsɛnsəs/", blocks: [["P","con (共同)"],["R","sens (感覺/意見)"],["S","us (名)"]], meaning: "共識、一致意見", tag: "TOEIC", ex: "Reach consensus before changing SOP.", exZh: "變更標準作業程序前先達成共識。" },
+    { word: "resent", ipa: "/rɪˈzɛnt/", blocks: [["P","re (反)"],["R","sent (感覺)"]], meaning: "怨恨、不滿", tag: "Daily", ex: "Let go of things you resent.", exZh: "放下那些讓你心生不滿的事。" }
   ]},
   { root: "sid / sed / sess", meaning: "坐、停留 (sit, settle)", origin: "Latin", words: [
-    { word: "residue", ipa: "/ˈrɛzɪduː/", blocks: [["P","re (留下)"],["R","sid (坐/沉澱)"],["S","ue (名)"]], meaning: "殘留物、殘渣、餘額", tag: "Tech", ex: "Wipe off any flux or tin residue." },
-    { word: "session", ipa: "/ˈsɛʃən/", blocks: [["R","sess (坐/會期)"],["S","ion (名)"]], meaning: "會議、時段、課程", tag: "TOEIC", ex: "Complete a 20-minute study session." },
-    { word: "reside", ipa: "/rɪˈzaɪd/", blocks: [["P","re (回/停留)"],["R","side (坐)"]], meaning: "居住、存在於", tag: "Daily", ex: "He resides in Zhongli near the plant." }
+    { word: "residue", ipa: "/ˈrɛzɪduː/", blocks: [["P","re (留下)"],["R","sid (坐/沉澱)"],["S","ue (名)"]], meaning: "殘留物、殘渣、餘額", tag: "Tech", ex: "Wipe off any flux or tin residue.", exZh: "擦除任何助焊劑或錫渣殘留物。" },
+    { word: "session", ipa: "/ˈsɛʃən/", blocks: [["R","sess (坐/會期)"],["S","ion (名)"]], meaning: "會議、時段、課程", tag: "TOEIC", ex: "Complete a 20-minute study session.", exZh: "完成一段 20 分鐘的學習時段。" },
+    { word: "reside", ipa: "/rɪˈzaɪd/", blocks: [["P","re (回/停留)"],["R","side (坐)"]], meaning: "居住、存在於", tag: "Daily", ex: "He resides in Zhongli near the plant.", exZh: "他住在廠區附近的中壢。" }
   ]},
   { root: "sign", meaning: "記號、簽署 (mark, sign)", origin: "Latin", words: [
-    { word: "resignation", ipa: "/ˌrɛzɪɡˈneɪʃən/", blocks: [["P","re (回/退)"],["R","sign (簽署)"],["S","ation (名)"]], meaning: "辭職、辭呈、順從", tag: "TOEIC", ex: "Plan resignation timing carefully." },
-    { word: "signal", ipa: "/ˈsɪɡnl/", blocks: [["R","sign (記號)"],["S","al (名/動)"]], meaning: "訊號、信號", tag: "Tech", ex: "Verify trigger signal timing." },
-    { word: "designate", ipa: "/ˈdɛzɪɡneɪt/", blocks: [["P","de (明確)"],["R","sign (標記)"],["S","ate (動)"]], meaning: "指定、指派", tag: "TOEIC", ex: "Designate a staging area for trays." }
+    { word: "resignation", ipa: "/ˌrɛzɪɡˈneɪʃən/", blocks: [["P","re (回/退)"],["R","sign (簽署)"],["S","ation (名)"]], meaning: "辭職、辭呈、順從", tag: "TOEIC", ex: "Plan resignation timing carefully.", exZh: "審慎規劃離職時機。" },
+    { word: "signal", ipa: "/ˈsɪɡnl/", blocks: [["R","sign (記號)"],["S","al (名/動)"]], meaning: "訊號、信號", tag: "Tech", ex: "Verify trigger signal timing.", exZh: "確認觸發訊號時序。" },
+    { word: "designate", ipa: "/ˈdɛzɪɡneɪt/", blocks: [["P","de (明確)"],["R","sign (標記)"],["S","ate (動)"]], meaning: "指定、指派", tag: "TOEIC", ex: "Designate a staging area for trays.", exZh: "指定放置料盤的暫存區。" }
   ]},
   { root: "sol", meaning: "單獨；太陽 (alone; sun)", origin: "Latin", words: [
-    { word: "isolate", ipa: "/ˈaɪsəleɪt/", blocks: [["R","isol (單獨)"],["S","ate (動)"]], meaning: "隔離、分離（如分離乳清）", tag: "Tech", ex: "Isolate the faulty circuit branch." },
-    { word: "solitary", ipa: "/ˈsɒlɪtɛri/", blocks: [["R","sol (單獨)"],["S","itary (的)"]], meaning: "獨自的、孤獨的", tag: "Daily", ex: "He enjoys solitary focus time." },
-    { word: "consolidate", ipa: "/kənˈsɒlɪdeɪt/", blocks: [["P","con (共同)"],["R","solid (堅固/單一)"],["S","ate (動)"]], meaning: "鞏固、合併", tag: "TOEIC", ex: "Consolidate notes into one app." }
+    { word: "isolate", ipa: "/ˈaɪsəleɪt/", blocks: [["R","isol (單獨)"],["S","ate (動)"]], meaning: "隔離、分離（如分離乳清）", tag: "Tech", ex: "Isolate the faulty circuit branch.", exZh: "隔離故障的電路分支。" },
+    { word: "solitary", ipa: "/ˈsɒlɪtɛri/", blocks: [["R","sol (單獨)"],["S","itary (的)"]], meaning: "獨自的、孤獨的", tag: "Daily", ex: "He enjoys solitary focus time.", exZh: "他喜歡一個人專注的時間。" },
+    { word: "consolidate", ipa: "/kənˈsɒlɪdeɪt/", blocks: [["P","con (共同)"],["R","solid (堅固/單一)"],["S","ate (動)"]], meaning: "鞏固、合併", tag: "TOEIC", ex: "Consolidate notes into one app.", exZh: "把筆記整合到同一個 App 中。" }
   ]},
   { root: "son", meaning: "聲音 (sound)", origin: "Latin", words: [
-    { word: "resonate", ipa: "/ˈrɛzəneɪt/", blocks: [["P","re (回)"],["R","son (聲音)"],["S","ate (動)"]], meaning: "共鳴、迴響、產生共感", tag: "Daily", ex: "Honest lyrics resonate with listeners." },
-    { word: "ultrasonic", ipa: "/ˌʌltrəˈsɒnɪk/", blocks: [["P","ultra (超越)"],["R","son (聲音)"],["S","ic (的)"]], meaning: "超音波的", tag: "Tech", ex: "Clean nozzles in an ultrasonic bath." },
-    { word: "resonance", ipa: "/ˈrɛzənəns/", blocks: [["P","re (回)"],["R","son (聲音)"],["S","ance (名)"]], meaning: "共振、共鳴", tag: "Tech", ex: "Avoid mechanical resonance frequencies." }
+    { word: "resonate", ipa: "/ˈrɛzəneɪt/", blocks: [["P","re (回)"],["R","son (聲音)"],["S","ate (動)"]], meaning: "共鳴、迴響、產生共感", tag: "Daily", ex: "Honest lyrics resonate with listeners.", exZh: "真誠的歌詞能引起聽眾共鳴。" },
+    { word: "ultrasonic", ipa: "/ˌʌltrəˈsɒnɪk/", blocks: [["P","ultra (超越)"],["R","son (聲音)"],["S","ic (的)"]], meaning: "超音波的", tag: "Tech", ex: "Clean nozzles in an ultrasonic bath.", exZh: "在超音波槽中清洗噴嘴。" },
+    { word: "resonance", ipa: "/ˈrɛzənəns/", blocks: [["P","re (回)"],["R","son (聲音)"],["S","ance (名)"]], meaning: "共振、共鳴", tag: "Tech", ex: "Avoid mechanical resonance frequencies.", exZh: "避開機械共振頻率。" }
   ]},
   { root: "speci", meaning: "種類、外觀 (kind, appearance)", origin: "Latin", words: [
-    { word: "specification", ipa: "/ˌspɛsɪfɪˈkeɪʃən/", blocks: [["R","speci (種類/規格)"],["R","fic (做)"],["S","ation (名)"]], meaning: "規格、規範說明書", tag: "Tech", ex: "Check tolerances in the specification." },
-    { word: "specialist", ipa: "/ˈspɛʃəlɪst/", blocks: [["R","speci (專門)"],["S","alist (人)"]], meaning: "專家、專員", tag: "TOEIC", ex: "Consult an equipment specialist." },
-    { word: "specify", ipa: "/ˈspɛsɪfaɪ/", blocks: [["R","speci (明確)"],["S","fy (使...化)"]], meaning: "具體說明、指定", tag: "TOEIC", ex: "Specify the exact part number." }
+    { word: "specification", ipa: "/ˌspɛsɪfɪˈkeɪʃən/", blocks: [["R","speci (種類/規格)"],["R","fic (做)"],["S","ation (名)"]], meaning: "規格、規範說明書", tag: "Tech", ex: "Check tolerances in the specification.", exZh: "查看規格書中的公差範圍。" },
+    { word: "specialist", ipa: "/ˈspɛʃəlɪst/", blocks: [["R","speci (專門)"],["S","alist (人)"]], meaning: "專家、專員", tag: "TOEIC", ex: "Consult an equipment specialist.", exZh: "向設備專員請教確認。" },
+    { word: "specify", ipa: "/ˈspɛsɪfaɪ/", blocks: [["R","speci (明確)"],["S","fy (使...化)"]], meaning: "具體說明、指定", tag: "TOEIC", ex: "Specify the exact part number.", exZh: "明確指定確切的料號。" }
   ]},
   { root: "tail", meaning: "切、剪 (cut)", origin: "Latin / French", words: [
-    { word: "retailer", ipa: "/ˈriːteɪlər/", blocks: [["P","re (再/轉)"],["R","tail (切/零賣)"],["S","er (人/商)"]], meaning: "零售商", tag: "TOEIC", ex: "Online retailers ship directly." },
-    { word: "detail", ipa: "/ˈdiːteɪl/", blocks: [["P","de (完全)"],["R","tail (切分)"]], meaning: "細節、詳情", tag: "Daily", ex: "Verify every detail on the checklist." },
-    { word: "curtail", ipa: "/kərˈteɪl/", blocks: [["R","cur (短)"],["R","tail (剪)"]], meaning: "縮減、限制", tag: "TOEIC", ex: "Curtail unnecessary expenses." }
+    { word: "retailer", ipa: "/ˈriːteɪlər/", blocks: [["P","re (再/轉)"],["R","tail (切/零賣)"],["S","er (人/商)"]], meaning: "零售商", tag: "TOEIC", ex: "Online retailers ship directly.", exZh: "網路零售商直接出貨。" },
+    { word: "detail", ipa: "/ˈdiːteɪl/", blocks: [["P","de (完全)"],["R","tail (切分)"]], meaning: "細節、詳情", tag: "Daily", ex: "Verify every detail on the checklist.", exZh: "核對檢查表上的每一個細節。" },
+    { word: "curtail", ipa: "/kərˈteɪl/", blocks: [["R","cur (短)"],["R","tail (剪)"]], meaning: "縮減、限制", tag: "TOEIC", ex: "Curtail unnecessary expenses.", exZh: "縮減不必要的開支。" }
   ]},
   { root: "tali", meaning: "報復、對等回報 (retaliation, like)", origin: "Latin", words: [
-    { word: "retaliate", ipa: "/rɪˈtælieɪt/", blocks: [["P","re (回)"],["R","tali (回報)"],["S","ate (動)"]], meaning: "報復、反擊", tag: "TOEIC", ex: "Never retaliate impulsively; step back." },
-    { word: "retaliation", ipa: "/rɪˌtæliˈeɪʃən/", blocks: [["P","re (回)"],["R","tali (回報)"],["S","ation (名)"]], meaning: "報復、反擊行為", tag: "TOEIC", ex: "Company policy bans retaliation." },
-    { word: "retaliatory", ipa: "/rɪˈtæliətɔːri/", blocks: [["P","re (回)"],["R","tali (回報)"],["S","atory (的)"]], meaning: "報復性的", tag: "TOEIC", ex: "Avoid retaliatory tariffs or moves." }
+    { word: "retaliate", ipa: "/rɪˈtælieɪt/", blocks: [["P","re (回)"],["R","tali (回報)"],["S","ate (動)"]], meaning: "報復、反擊", tag: "TOEIC", ex: "Never retaliate impulsively; step back.", exZh: "切勿衝動反擊，先退一步冷靜。" },
+    { word: "retaliation", ipa: "/rɪˌtæliˈeɪʃən/", blocks: [["P","re (回)"],["R","tali (回報)"],["S","ation (名)"]], meaning: "報復、反擊行為", tag: "TOEIC", ex: "Company policy bans retaliation.", exZh: "公司政策禁止任何報復行為。" },
+    { word: "retaliatory", ipa: "/rɪˈtæliətɔːri/", blocks: [["P","re (回)"],["R","tali (回報)"],["S","atory (的)"]], meaning: "報復性的", tag: "TOEIC", ex: "Avoid retaliatory tariffs or moves.", exZh: "避免採取報復性關稅或手段。" }
   ]},
   { root: "tempor", meaning: "時間 (time)", origin: "Latin", words: [
-    { word: "temporary", ipa: "/ˈtɛmpərɛri/", blocks: [["R","tempor (時間)"],["S","ary (的)"]], meaning: "暫時的、臨時的", tag: "Tech", ex: "Apply a temporary workaround first." },
-    { word: "contemporary", ipa: "/kənˈtɛmpərɛri/", blocks: [["P","con (共同)"],["R","tempor (時間)"],["S","ary (的)"]], meaning: "當代的、同時代的", tag: "Daily", ex: "Contemporary pop blends acoustic beats." },
-    { word: "temporarily", ipa: "/ˌtɛmpəˈrɛrəli/", blocks: [["R","tempor (時間)"],["S","arily (副詞)"]], meaning: "暫時地", tag: "Tech", ex: "Pause the line temporarily." }
+    { word: "temporary", ipa: "/ˈtɛmpərɛri/", blocks: [["R","tempor (時間)"],["S","ary (的)"]], meaning: "暫時的、臨時的", tag: "Tech", ex: "Apply a temporary workaround first.", exZh: "先採取臨時替代方案處置。" },
+    { word: "contemporary", ipa: "/kənˈtɛmpərɛri/", blocks: [["P","con (共同)"],["R","tempor (時間)"],["S","ary (的)"]], meaning: "當代的、同時代的", tag: "Daily", ex: "Contemporary pop blends acoustic beats.", exZh: "當代流行樂融合了原聲節奏。" },
+    { word: "temporarily", ipa: "/ˌtɛmpəˈrɛrəli/", blocks: [["R","tempor (時間)"],["S","arily (副詞)"]], meaning: "暫時地", tag: "Tech", ex: "Pause the line temporarily.", exZh: "暫時將產線停機。" }
   ]},
   { root: "termin", meaning: "界限、終點 (boundary, end)", origin: "Latin", words: [
-    { word: "terminal", ipa: "/ˈtɜːrmɪnl/", blocks: [["R","termin (終點)"],["S","al (的/名)"]], meaning: "終端機、端子、末端的", tag: "Tech", ex: "Tighten the loose power terminal." },
-    { word: "determine", ipa: "/dɪˈtɜːrmɪn/", blocks: [["P","de (完全)"],["R","termin (界定)"],["S","e"]], meaning: "決定、測定、查明", tag: "Tech", ex: "Determine the cause of laser drift." },
-    { word: "terminate", ipa: "/ˈtɜːrmɪneɪt/", blocks: [["R","termin (結束)"],["S","ate (動)"]], meaning: "終止、結束", tag: "TOEIC", ex: "Terminate unused background tasks." }
+    { word: "terminal", ipa: "/ˈtɜːrmɪnl/", blocks: [["R","termin (終點)"],["S","al (的/名)"]], meaning: "終端機、端子、末端的", tag: "Tech", ex: "Tighten the loose power terminal.", exZh: "鎖緊鬆動的電源端子。" },
+    { word: "determine", ipa: "/dɪˈtɜːrmɪn/", blocks: [["P","de (完全)"],["R","termin (界定)"],["S","e"]], meaning: "決定、測定、查明", tag: "Tech", ex: "Determine the cause of laser drift.", exZh: "查明雷射偏移的原因。" },
+    { word: "terminate", ipa: "/ˈtɜːrmɪneɪt/", blocks: [["R","termin (結束)"],["S","ate (動)"]], meaning: "終止、結束", tag: "TOEIC", ex: "Terminate unused background tasks.", exZh: "結束未使用的背景工作。" }
   ]},
   { root: "test", meaning: "見證、測試 (witness)", origin: "Latin", words: [
-    { word: "testify", ipa: "/ˈtɛstɪfaɪ/", blocks: [["R","test (見證)"],["S","ify (動)"]], meaning: "作證、證明", tag: "TOEIC", ex: "Log numbers testify to stability." },
-    { word: "attest", ipa: "/əˈtɛst/", blocks: [["P","at (向)"],["R","test (見證)"]], meaning: "證明、證實", tag: "TOEIC", ex: "Dummy runs attest to alignment." },
-    { word: "contest", ipa: "/ˈkɒntɛst/", blocks: [["P","con (共同)"],["R","test (見證/較量)"]], meaning: "競賽、爭辯", tag: "Daily", ex: "Enter a songwriting contest." }
+    { word: "testify", ipa: "/ˈtɛstɪfaɪ/", blocks: [["R","test (見證)"],["S","ify (動)"]], meaning: "作證、證明", tag: "TOEIC", ex: "Log numbers testify to stability.", exZh: "數據紀錄證明了系統的穩定性。" },
+    { word: "attest", ipa: "/əˈtɛst/", blocks: [["P","at (向)"],["R","test (見證)"]], meaning: "證明、證實", tag: "TOEIC", ex: "Dummy runs attest to alignment.", exZh: "試跑結果證實對位精準。" },
+    { word: "contest", ipa: "/ˈkɒntɛst/", blocks: [["P","con (共同)"],["R","test (見證/較量)"]], meaning: "競賽、爭辯", tag: "Daily", ex: "Enter a songwriting contest.", exZh: "參加詞曲創作比賽。" }
   ]},
   { root: "tic / tac", meaning: "沉默、安靜 (silent)", origin: "Latin", words: [
-    { word: "reticent", ipa: "/ˈrɛtɪsnt/", blocks: [["P","re (向後/內斂)"],["R","tic (沉默)"],["S","ent (的)"]], meaning: "沉默寡言的、不願多說的", tag: "TOEIC", ex: "He is reticent about personal plans." },
-    { word: "tacit", ipa: "/ˈtæsɪt/", blocks: [["R","tac (沉默)"],["S","it (的)"]], meaning: "默許的、心照不宣的", tag: "Daily", ex: "They had a tacit understanding." },
-    { word: "taciturn", ipa: "/ˈtæsɪtɜːrn/", blocks: [["R","tac (沉默)"],["S","iturn (的)"]], meaning: "寡言的、沉靜的", tag: "Daily", ex: "A taciturn engineer focused on work." }
+    { word: "reticent", ipa: "/ˈrɛtɪsnt/", blocks: [["P","re (向後/內斂)"],["R","tic (沉默)"],["S","ent (的)"]], meaning: "沉默寡言的、不願多說的", tag: "TOEIC", ex: "He is reticent about personal plans.", exZh: "他對個人計畫相當低調少言。" },
+    { word: "tacit", ipa: "/ˈtæsɪt/", blocks: [["R","tac (沉默)"],["S","it (的)"]], meaning: "默許的、心照不宣的", tag: "Daily", ex: "They had a tacit understanding.", exZh: "他們之間有一種心照不宣的默契。" },
+    { word: "taciturn", ipa: "/ˈtæsɪtɜːrn/", blocks: [["R","tac (沉默)"],["S","iturn (的)"]], meaning: "寡言的、沉靜的", tag: "Daily", ex: "A taciturn engineer focused on work.", exZh: "一位專注於工作的沉靜工程師。" }
   ]},
   { root: "trieve / trouv", meaning: "尋找、發現 (find)", origin: "Old French", words: [
-    { word: "retrieve", ipa: "/rɪˈtriːv/", blocks: [["P","re (回)"],["R","trieve (尋找/取)"]], meaning: "取回、檢索、挽回", tag: "Tech", ex: "Retrieve historical error logs." },
-    { word: "retrieval", ipa: "/rɪˈtriːvl/", blocks: [["P","re (回)"],["R","triev (尋找)"],["S","al (名)"]], meaning: "檢索、取回、恢復", tag: "Tech", ex: "Fast data retrieval aids analysis." },
-    { word: "irretrievable", ipa: "/ˌɪrɪˈtriːvəbl/", blocks: [["P","ir (不)"],["P","re (回)"],["R","triev (找)"],["S","able (可...的)"]], meaning: "無法挽回的、無法復原的", tag: "Daily", ex: "Back up files before they become irretrievable." }
+    { word: "retrieve", ipa: "/rɪˈtriːv/", blocks: [["P","re (回)"],["R","trieve (尋找/取)"]], meaning: "取回、檢索、挽回", tag: "Tech", ex: "Retrieve historical error logs.", exZh: "調出歷史錯誤紀錄。" },
+    { word: "retrieval", ipa: "/rɪˈtriːvl/", blocks: [["P","re (回)"],["R","triev (尋找)"],["S","al (名)"]], meaning: "檢索、取回、恢復", tag: "Tech", ex: "Fast data retrieval aids analysis.", exZh: "快速的資料檢索有助於分析。" },
+    { word: "irretrievable", ipa: "/ˌɪrɪˈtriːvəbl/", blocks: [["P","ir (不)"],["P","re (回)"],["R","triev (找)"],["S","able (可...的)"]], meaning: "無法挽回的、無法復原的", tag: "Daily", ex: "Back up files before they become irretrievable.", exZh: "趁檔案還沒無法復原前先備份。" }
   ]},
   { root: "util / us", meaning: "使用、有用 (use)", origin: "Latin", words: [
-    { word: "utilization", ipa: "/ˌjuːtələˈzeɪʃən/", blocks: [["R","util (使用)"],["S","ization (名)"]], meaning: "利用率、稼動率", tag: "Tech", ex: "Track daily equipment utilization." },
-    { word: "utility", ipa: "/juːˈtɪləti/", blocks: [["R","util (有用)"],["S","ity (名)"]], meaning: "實用性、公用事業（水電氣）", tag: "Tech", ex: "Check facility utility supply." },
-    { word: "usage", ipa: "/ˈjuːsɪdʒ/", blocks: [["R","us (使用)"],["S","age (名)"]], meaning: "用法、使用量", tag: "Daily", ex: "Learn natural English word usage." }
+    { word: "utilization", ipa: "/ˌjuːtələˈzeɪʃən/", blocks: [["R","util (使用)"],["S","ization (名)"]], meaning: "利用率、稼動率", tag: "Tech", ex: "Track daily equipment utilization.", exZh: "追蹤每日設備稼動率。" },
+    { word: "utility", ipa: "/juːˈtɪləti/", blocks: [["R","util (有用)"],["S","ity (名)"]], meaning: "實用性、公用事業（水電氣）", tag: "Tech", ex: "Check facility utility supply.", exZh: "確認廠務水電氣供應狀況。" },
+    { word: "usage", ipa: "/ˈjuːsɪdʒ/", blocks: [["R","us (使用)"],["S","age (名)"]], meaning: "用法、使用量", tag: "Daily", ex: "Learn natural English word usage.", exZh: "學習自然的英文單字用法。" }
   ]},
   { root: "vac / van", meaning: "空 (empty)", origin: "Latin", words: [
-    { word: "vacuum", ipa: "/ˈvækjuːm/", blocks: [["R","vacu (空)"],["S","um (名)"]], meaning: "真空、吸塵器", tag: "Tech", ex: "Verify wafer chuck vacuum pressure." },
-    { word: "evacuate", ipa: "/ɪˈvækjueɪt/", blocks: [["P","e (向外)"],["R","vacu (空)"],["S","ate (動)"]], meaning: "撤離、抽空", tag: "Tech", ex: "Evacuate the chamber before bonding." },
-    { word: "vacancy", ipa: "/ˈveɪkənsi/", blocks: [["R","vac (空)"],["S","ancy (名)"]], meaning: "空缺、職缺", tag: "TOEIC", ex: "Check engineering job vacancies." }
+    { word: "vacuum", ipa: "/ˈvækjuːm/", blocks: [["R","vacu (空)"],["S","um (名)"]], meaning: "真空、吸塵器", tag: "Tech", ex: "Verify wafer chuck vacuum pressure.", exZh: "確認晶圓吸盤真空壓力。" },
+    { word: "evacuate", ipa: "/ɪˈvækjueɪt/", blocks: [["P","e (向外)"],["R","vacu (空)"],["S","ate (動)"]], meaning: "撤離、抽空", tag: "Tech", ex: "Evacuate the chamber before bonding.", exZh: "接合前先將腔體抽真空。" },
+    { word: "vacancy", ipa: "/ˈveɪkənsi/", blocks: [["R","vac (空)"],["S","ancy (名)"]], meaning: "空缺、職缺", tag: "TOEIC", ex: "Check engineering job vacancies.", exZh: "查看工程類職缺。" }
   ]},
   { root: "volv / volut", meaning: "捲、轉動 (roll, turn)", origin: "Latin", words: [
-    { word: "evolution", ipa: "/ˌɛvəˈluːʃən/", blocks: [["P","e (向外)"],["R","volut (轉/展)"],["S","ion (名)"]], meaning: "演變、進化、發展", tag: "Daily", ex: "Observe the evolution of your skills." },
-    { word: "involve", ipa: "/ɪnˈvɒlv/", blocks: [["P","in (向內)"],["R","volve (捲)"]], meaning: "包含、牽涉、需要", tag: "TOEIC", ex: "The role involves optical alignment." },
-    { word: "revolve", ipa: "/rɪˈvɒlv/", blocks: [["P","re (再/回)"],["R","volve (轉)"]], meaning: "旋轉、圍繞", tag: "Tech", ex: "The turret revolves to the next tip." }
+    { word: "evolution", ipa: "/ˌɛvəˈluːʃən/", blocks: [["P","e (向外)"],["R","volut (轉/展)"],["S","ion (名)"]], meaning: "演變、進化、發展", tag: "Daily", ex: "Observe the evolution of your skills.", exZh: "觀察自己能力的演變與成長。" },
+    { word: "involve", ipa: "/ɪnˈvɒlv/", blocks: [["P","in (向內)"],["R","volve (捲)"]], meaning: "包含、牽涉、需要", tag: "TOEIC", ex: "The role involves optical alignment.", exZh: "這個職務涉及光學對位。" },
+    { word: "revolve", ipa: "/rɪˈvɒlv/", blocks: [["P","re (再/回)"],["R","volve (轉)"]], meaning: "旋轉、圍繞", tag: "Tech", ex: "The turret revolves to the next tip.", exZh: "轉塔旋轉至下一個工位。" }
   ]}
 ];
 
@@ -935,7 +937,177 @@ const SUFFIX_DATA = [
   { code: "-graph / -graphy", speakText: "graph", mean: "【名詞】圖表、記錄儀、寫法", ex: "photograph (照片), photolithography (微影製程)" }
 ];
 
-const STORAGE_KEY = "sam_custom_vocab_v4";
+const ROOT_SPEAK_MAP = {
+  "spect": "spekt",
+  "spic": "spik",
+  "struct": "strukt",
+  "tract": "trakt",
+  "duct": "dukt",
+  "duc": "duk",
+  "scrib": "skrib",
+  "script": "skript",
+  "rupt": "rupt",
+  "ject": "jekt",
+  "fac": "fak",
+  "fect": "fekt",
+  "fic": "fik",
+  "sist": "sist",
+  "ag": "ag",
+  "act": "akt",
+  "cap": "kap",
+  "cept": "sept",
+  "ceive": "seev",
+  "ced": "sed",
+  "cess": "ses",
+  "cid": "sid",
+  "cis": "sis",
+  "clud": "klud",
+  "clus": "klus",
+  "cord": "kord",
+  "cred": "kred",
+  "cur": "kur",
+  "curr": "kur",
+  "dic": "dik",
+  "dict": "dikt",
+  "equ": "ekwu",
+  "fin": "fin",
+  "flu": "flu",
+  "flux": "fluks",
+  "form": "form",
+  "grad": "grad",
+  "gress": "gres",
+  "graph": "graf",
+  "gram": "gram",
+  "greg": "greg",
+  "habit": "habit",
+  "hibit": "hibit",
+  "join": "join",
+  "junct": "junkt",
+  "lect": "lekt",
+  "leg": "leg",
+  "log": "log",
+  "logue": "log",
+  "migr": "migr",
+  "mov": "moov",
+  "mot": "mot",
+  "nat": "nat",
+  "pel": "pel",
+  "puls": "puls",
+  "ply": "pli",
+  "plic": "plik",
+  "seq": "sek",
+  "sec": "sek",
+  "sta": "sta",
+  "stat": "stat",
+  "strain": "strayn",
+  "strict": "strikt",
+  "tact": "takt",
+  "tang": "tang",
+  "tens": "tens",
+  "tend": "tend",
+  "tent": "tent",
+  "therm": "therm",
+  "val": "val",
+  "vail": "vayl",
+  "aud": "awd",
+  "audit": "awdit",
+  "auto": "awto",
+  "bene": "bene",
+  "bon": "bon",
+  "bio": "bio",
+  "chron": "kron",
+  "claim": "klaym",
+  "clam": "klam",
+  "cogn": "kogn",
+  "gnos": "nos",
+  "corp": "korp",
+  "corpor": "korpor",
+  "cre": "kre",
+  "cresc": "kres",
+  "cult": "kult",
+  "dem": "dem",
+  "dent": "dent",
+  "dom": "dom",
+  "don": "don",
+  "dot": "dot",
+  "dow": "dow",
+  "dur": "dur",
+  "dyn": "din",
+  "dynam": "dinam",
+  "err": "er",
+  "fid": "fid",
+  "fix": "fiks",
+  "flect": "flekt",
+  "flex": "fleks",
+  "frag": "frag",
+  "fract": "frakt",
+  "fund": "fund",
+  "found": "found",
+  "fus": "fuz",
+  "gen": "jen",
+  "geo": "jeo",
+  "hydr": "hidr",
+  "ident": "ident",
+  "jud": "jud",
+  "jur": "jur",
+  "jus": "jus",
+  "labor": "labor",
+  "lev": "lev",
+  "loc": "lok",
+  "lumin": "lumin",
+  "luc": "luk",
+  "mand": "mand",
+  "mend": "mend",
+  "manu": "manu",
+  "medi": "medi",
+  "memor": "memor",
+  "ment": "ment",
+  "meter": "meter",
+  "metr": "metr",
+  "min": "min",
+  "mod": "mod",
+  "norm": "norm",
+  "not": "not",
+  "nov": "nov",
+  "opt": "opt",
+  "ordin": "ordin",
+  "path": "path",
+  "phon": "fon",
+  "photo": "foto",
+  "reg": "reg",
+  "rect": "rekt",
+  "sal": "sal",
+  "sult": "sult",
+  "scend": "send",
+  "scale": "skayl",
+  "scop": "skop",
+  "sens": "sens",
+  "sent": "sent",
+  "sid": "sid",
+  "sed": "sed",
+  "sess": "ses",
+  "sign": "sin",
+  "sol": "sol",
+  "son": "son",
+  "speci": "speshi",
+  "tail": "tayl",
+  "tali": "tali",
+  "tempor": "tempor",
+  "termin": "termin",
+  "test": "test",
+  "tic": "tik",
+  "tac": "tak",
+  "trieve": "treev",
+  "trouv": "troov",
+  "util": "util",
+  "us": "us",
+  "vac": "vak",
+  "van": "van",
+  "volv": "volv",
+  "volut": "volut"
+};
+
+const STORAGE_KEY = "sam_custom_vocab_v5";
 const MASTERED_KEY = "sam_mastered_words_v1";
 let customWords = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let masteredSet = new Set(JSON.parse(localStorage.getItem(MASTERED_KEY) || "[]"));
@@ -981,6 +1153,7 @@ function getMergedRoots() {
       meaning: cw.meaning,
       tag: cw.tag || "Custom",
       ex: cw.ex || "",
+      exZh: cw.exZh || "",
       isCustom: true,
       customIndex: idx
     });
@@ -992,17 +1165,28 @@ function getMergedRoots() {
 function speak(text, customRate) {
   if (!text || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const normalized = String(text).toLowerCase();
+  const u = new SpeechSynthesisUtterance(normalized);
   u.lang = "en-US";
   u.rate = customRate || speechRate;
   window.speechSynthesis.speak(u);
 }
 
+function speakRoot(rawRoot) {
+  const firstPart = String(rawRoot).split("/")[0].trim().toLowerCase();
+  const mapped = ROOT_SPEAK_MAP[firstPart] || firstPart;
+  speak(mapped, Math.max(0.68, speechRate - 0.04));
+}
+
 function extractSpeakPart(label, type) {
-  const beforeParen = String(label).split("(")[0].trim();
+  const beforeParen = String(label).split("(")[0].trim().toLowerCase();
   const match = beforeParen.match(/[a-zA-Z]+/);
-  if (match) return match[0];
-  if (type === "S") return "tion";
+  if (match) {
+    const token = match[0];
+    if (type === "R" && ROOT_SPEAK_MAP[token]) return ROOT_SPEAK_MAP[token];
+    return token;
+  }
+  if (type === "S") return "shun";
   return beforeParen;
 }
 
@@ -1052,6 +1236,8 @@ function renderRoots() {
         w.word.toLowerCase().includes(kw) ||
         (w.ipa && w.ipa.toLowerCase().includes(kw)) ||
         w.meaning.toLowerCase().includes(kw) ||
+        (w.ex && w.ex.toLowerCase().includes(kw)) ||
+        (w.exZh && w.exZh.toLowerCase().includes(kw)) ||
         blockText.includes(kw);
       return tagOk && kwOk;
     });
@@ -1059,12 +1245,13 @@ function renderRoots() {
     if (matchedWords.length === 0) return;
     shownWordsCount += matchedWords.length;
 
+    const safeRoot = item.root.replace(/'/g, "\\'");
     const card = document.createElement("div");
     card.className = "root-card";
     card.innerHTML = `
       <div class="root-header">
         <div>
-          <span class="root-title" onclick="speak('${item.root.split('/')[0].trim()}')">${item.root}</span>
+          <span class="root-title" onclick="speakRoot('${safeRoot}')">${item.root}</span>
           <span class="origin-badge">${item.origin}</span>
         </div>
         <div class="root-meaning">${item.meaning}</div>
@@ -1072,6 +1259,7 @@ function renderRoots() {
       ${matchedWords.map(w => {
         const isMast = masteredSet.has(w.word.toLowerCase());
         const safeWord = w.word.replace(/'/g, "\\'");
+        const safeEx = (w.ex || "").replace(/'/g, "\\'");
         return `
         <div class="word-item ${isMast ? 'mastered' : ''}">
           <div class="word-top">
@@ -1090,7 +1278,11 @@ function renderRoots() {
             ${(w.blocks || []).map(renderBlockChip).join("")}
           </div>
           <div class="word-meaning">${w.meaning}</div>
-          ${w.ex ? `<div class="example" onclick="speak('${w.ex.replace(/'/g, "\\'")}')">💬 ${w.ex}</div>` : ""}
+          ${w.ex ? `
+            <div class="example" onclick="speak('${safeEx}')">
+              💬 ${w.ex}
+              ${w.exZh ? `<div class="example-zh">${w.exZh}</div>` : ""}
+            </div>` : ""}
         </div>`;
       }).join("")}
     `;
@@ -1145,6 +1337,7 @@ function addCustomWord() {
   const blocksRaw = document.getElementById("fBlocks").value.trim();
   const tag = document.getElementById("fTag").value;
   const ex = document.getElementById("fEx").value.trim();
+  const exZh = document.getElementById("fExZh").value.trim();
 
   if (!word || !meaning) {
     alert("請至少填寫「英文單字」與「中文意思」。");
@@ -1159,11 +1352,12 @@ function addCustomWord() {
     meaning,
     blocks: parseCustomBlocks(blocksRaw, root),
     tag,
-    ex
+    ex,
+    exZh
   });
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(customWords));
-  ["fRoot", "fRootMeaning", "fWord", "fIpa", "fMeaning", "fBlocks", "fEx"].forEach(id => {
+  ["fRoot", "fRootMeaning", "fWord", "fIpa", "fMeaning", "fBlocks", "fEx", "fExZh"].forEach(id => {
     document.getElementById(id).value = "";
   });
 
@@ -1181,7 +1375,7 @@ function deleteCustom(index) {
 
 function exportData() {
   const payload = {
-    version: 4,
+    version: 5,
     exportedAt: new Date().toISOString(),
     customWords,
     masteredWords: Array.from(masteredSet)
@@ -1232,6 +1426,7 @@ function renderCustomList() {
           <button class="del-btn" onclick="deleteCustom(${i})">刪除</button>
         </div>
         <div class="word-meaning">${w.meaning}</div>
+        ${w.ex ? `<div class="example" onclick="speak('${w.ex.replace(/'/g, "\\'")}')">💬 ${w.ex}${w.exZh ? `<div class="example-zh">${w.exZh}</div>` : ""}</div>` : ""}
       </div>
     `).join("") + `</div>`;
 }
